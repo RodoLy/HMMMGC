@@ -40,10 +40,10 @@ bool fullscreen();
 bool widescreen();
 unsigned frame_rate();          // 30, 60 or 120
 unsigned volume_percent();      // 0 (silent) to 100 (the game's own)
-bool show_frame_rate();
+bool show_frame_rate();         // over the game, at the top right (in_game_menu.h)
 // The HD textures, and saving the game's textures (shared/settings.h), as the game started with.
 bool hd_textures();
-bool save_textures();         // over the game, at the top right (in_game_menu.h)
+bool save_textures();
 bool hide_touch_buttons();      // while a controller is connected (input/touch_buttons.h)
 bool hide_touch_turbo();        // TURBO only, among the touch buttons
 // Whether the mod `id` is on: in the command line's list, or not turned off in settings.json.

@@ -73,7 +73,7 @@ la app te pide el disco la primera vez que la abres.
 | Botones táctiles | Solo en Android: **Sin botones táctiles con control** los quita mientras haya un control conectado (vuelven si se desconecta), y **Sin botón TURBO táctil** quita solo TURBO. |
 | Pantalla completa | También con Alt+Enter mientras juegas. |
 | Contador de cuadros y volumen | Los cuadros por segundo sobre el juego, y el volumen de 0 a 100%. |
-| Texturas HD | Usa los paquetes de texturas hechos para Dolphin (archivos `tex1_...` en `.png` o `.dds`). En el launcher, **Abrir la carpeta de texturas HD** abre la carpeta donde va el paquete, tal como viene (puede tener subcarpetas); luego prende **Texturas HD**. Cambia al abrir el juego. Solo en PC por ahora. |
+| Texturas HD | Usa los paquetes de texturas hechos para Dolphin (archivos `tex1_...` en `.png` o `.dds`). En el launcher, **Abrir la carpeta de texturas HD** abre la carpeta donde va el paquete, tal como viene (puede tener subcarpetas); luego prende **Texturas HD**. En Android, **Elegir la carpeta de un paquete** o **Elegir el .zip de un paquete** copia a la app un paquete que tengas en el celular y las prende (**Quitar las texturas HD copiadas** lo borra de la app). Cambia al abrir el juego. |
 | Guardar las texturas del juego | Para hacer un paquete: el juego guarda cada textura que dibuja, con el nombre que lleva su reemplazo (**Abrir las texturas guardadas**). Edita las que quieras, guárdalas como `.png` y ponlas en la carpeta de texturas HD. Hace el juego un poco más lento. |
 
 ### El launcher

@@ -9,4 +9,8 @@
     <string name="not_read">No se pudo leer la imagen del disco. Inténtalo otra vez, o vuelve a copiarla al celular.</string>
     <string name="send_log">Enviar el registro del juego</string>
     <string name="no_space">No hay suficiente espacio libre: la imagen del disco necesita unos 1.5 GB.</string>
+    <string name="textures_copying">Copiando las texturas HD…</string>
+    <string name="textures_copying_count">Copiando las texturas HD… %1$d archivos</string>
+    <string name="textures_copied">Texturas HD copiadas: %1$d archivos. Se ven la próxima vez que se abra el juego.</string>
+    <string name="textures_not_copied">No se pudieron copiar las texturas HD. Revisa que sea la carpeta o el .zip del paquete y que haya espacio libre.</string>
 </resources>

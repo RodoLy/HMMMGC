@@ -186,6 +186,22 @@ constexpr Translation TRANSLATIONS[] = {
      "de texturas HD.",
      "The textures the game saved (.dds). Edit the ones you want, save them as .png and put them in the HD "
      "textures folder."},
+    {Text::HdTexturesChooseFolder, "Elegir la carpeta de un paquete", "Choose a pack's folder"},
+    {Text::HdTexturesChooseFolderHint,
+     "Copia a la app un paquete de texturas HD que tengas en el celular, tal como viene (con sus subcarpetas), "
+     "y prende Texturas HD. Cambia al abrir el juego.",
+     "Copies into the app an HD texture pack you have on the phone, as it comes (with its folders), and turns on "
+     "HD textures. Changes when the game opens."},
+    {Text::HdTexturesChooseZip, "Elegir el .zip de un paquete", "Choose a pack's .zip"},
+    {Text::HdTexturesChooseZipHint,
+     "Copia a la app lo que tiene el .zip de un paquete de texturas HD, sin descomprimirlo antes, y prende Texturas "
+     "HD. Cambia al abrir el juego.",
+     "Copies into the app what an HD texture pack's .zip has, with no need to unzip it first, and turns on HD "
+     "textures. Changes when the game opens."},
+    {Text::HdTexturesRemove, "Quitar las texturas HD copiadas", "Remove the copied HD textures"},
+    {Text::HdTexturesRemoveHint,
+     "Borra de la app los paquetes que copiaste (los tuyos, en el celular, se quedan). Cambia al abrir el juego.",
+     "Deletes from the app the packs you copied (yours, on the phone, stay). Changes when the game opens."},
     {Text::HideTouchButtons, "Sin botones t\xC3\xA1" "ctiles con control", "No touch buttons with a controller"},
     {Text::HideTouchButtonsHint,
      "Mientras haya un control conectado no salen en la pantalla; si se desconecta, vuelven.",

@@ -11,4 +11,10 @@ namespace android_app {
 // where no file manager reaches it: the player can send it by mail, a chat or to a GitHub issue.
 void share_log();
 
+// Opens Android's picker for an HD texture pack the player has on the phone: a folder, or a .zip
+// when `zip`. The app copies it on a thread of its own into the player's folder's
+// texture_replacements (shared/settings.h), saying how it went on the screen; the game reads it
+// the next time it opens.
+void choose_hd_textures(bool zip);
+
 }  // namespace android_app

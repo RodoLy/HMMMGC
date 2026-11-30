@@ -38,8 +38,11 @@ void share_log() {
     std::fflush(stderr);  // the log goes to native.log (main.cpp); all of it is in the file first
     call_activity("shareLog");
 }
+
+void choose_hd_textures(bool zip) { call_activity(zip ? "chooseHdTextureZip" : "chooseHdTextureFolder"); }
 #else
 void share_log() {}
+void choose_hd_textures(bool) {}
 #endif
 
 }  // namespace android_app

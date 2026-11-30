@@ -672,9 +672,42 @@ std::vector<App::Row> App::options_rows() {
     flag(settings::HIDE_TOUCH_TURBO, Text::HideTouchTurbo, Text::HideTouchTurboHint);
     percent(settings::VOLUME, 100, 0, 100, 10, Text::Volume, Text::VolumeHint);
 
-    // The HD textures (shared/settings.h), and a row that opens the folder where each goes. Not in
-    // the Android app yet: its folder is the app's own, where no files can be put by hand.
-    if (!in_app_) {
+    // The HD textures (shared/settings.h). On a computer, a row opens the folder where each goes;
+    // in the Android app, whose folder is its own and takes no files by hand, the app copies a pack
+    // the player chooses into it (android/.../GameActivity.java), and a row deletes what it copied.
+    if (in_app_) {
+        flag(settings::HD_TEXTURES, Text::HdTextures, Text::HdTexturesHint);
+        const auto choose_row = [&](bool zip, Text label, Text hint) {
+            Row row;
+            row.symbol = "\xE2\x89\xA1";  // ≡, as the log's
+            row.label = text(label);
+            row.hint = text(hint);
+            row.activate = [this, zip, changed] {
+                // Choosing a pack is wanting it: the switch goes on with it.
+                settings_.set(settings::HD_TEXTURES, true);
+                changed();
+                if (in_app_->choose_hd_textures) {
+                    in_app_->choose_hd_textures(zip);
+                }
+            };
+            rows.push_back(std::move(row));
+        };
+        choose_row(false, Text::HdTexturesChooseFolder, Text::HdTexturesChooseFolderHint);
+        choose_row(true, Text::HdTexturesChooseZip, Text::HdTexturesChooseZipHint);
+        const std::filesystem::path copied = player_.native / settings::HD_TEXTURES_FOLDER;
+        std::error_code error;
+        if (std::filesystem::directory_iterator(copied, error) != std::filesystem::directory_iterator()) {
+            Row row;
+            row.symbol = "\xE2\x89\xA1";
+            row.label = text(Text::HdTexturesRemove);
+            row.hint = text(Text::HdTexturesRemoveHint);
+            row.activate = [copied] {
+                std::error_code ignored;
+                std::filesystem::remove_all(copied, ignored);
+            };
+            rows.push_back(std::move(row));
+        }
+    } else {
         const auto folder_row = [&](const char* folder, Text label, Text hint) {
             Row row;
             row.symbol = "\xE2\x89\xA1";  // ≡, as the log's

@@ -47,6 +47,9 @@ struct InApp {
     std::vector<std::string> mods;         // the mods compiled into the game
     std::function<std::string(const std::string& id)> manifest;  // each one's mod.json
     std::function<void()> send_log;        // shares the log of the last time the game ran
+    // Has the app copy an HD texture pack the player chooses (a folder, or a .zip when `zip`) into the
+    // player's folder's texture_replacements (shared/settings.h).
+    std::function<void(bool zip)> choose_hd_textures;
     bool in_game = false;  // over the game, which waits where it was (launcher_overlay.h)
 };
 

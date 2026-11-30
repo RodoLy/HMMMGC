@@ -155,7 +155,8 @@ bool the_launcher_says_play(const Options& options) {
     InApp in_app{.player = paths::player_in(options.user_folder),
                  .mods = native_mods::compiled_in(),
                  .manifest = in_app::mod_manifest,
-                 .send_log = android_app::share_log};
+                 .send_log = android_app::share_log,
+                 .choose_hd_textures = android_app::choose_hd_textures};
     const in_app::Result result = in_app::run(std::move(in_app));
     // The mods' settings, which they read from their variables, as the launcher gives them on a
     // computer.

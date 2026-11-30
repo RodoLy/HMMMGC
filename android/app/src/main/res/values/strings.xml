@@ -11,4 +11,8 @@
     <string name="not_read">The disc image could not be read. Try again, or copy it to the phone again.</string>
     <string name="send_log">Send the game\'s log</string>
     <string name="no_space">There is not enough free space: the disc image needs about 1.5 GB.</string>
+    <string name="textures_copying">Copying the HD textures…</string>
+    <string name="textures_copying_count">Copying the HD textures… %1$d files</string>
+    <string name="textures_copied">HD textures copied: %1$d files. They show the next time the game opens.</string>
+    <string name="textures_not_copied">The HD textures could not be copied. Check that it is the pack\'s folder or .zip, and that there is free space.</string>
 </resources>

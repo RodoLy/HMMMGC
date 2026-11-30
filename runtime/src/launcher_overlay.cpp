@@ -80,6 +80,7 @@ bool show() {
                      .mods = native_mods::compiled_in(),
                      .manifest = in_app::mod_manifest,
                      .send_log = android_app::share_log,
+                     .choose_hd_textures = android_app::choose_hd_textures,
                      .in_game = true};
         App app(window, std::move(in_app), false);
         while (!app.wants_to_quit() && !app.wants_to_play()) {
