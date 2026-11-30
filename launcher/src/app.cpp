@@ -671,6 +671,30 @@ std::vector<App::Row> App::options_rows() {
     flag(settings::HIDE_TOUCH_BUTTONS, Text::HideTouchButtons, Text::HideTouchButtonsHint);
     flag(settings::HIDE_TOUCH_TURBO, Text::HideTouchTurbo, Text::HideTouchTurboHint);
     percent(settings::VOLUME, 100, 0, 100, 10, Text::Volume, Text::VolumeHint);
+
+    // The HD textures (shared/settings.h), and a row that opens the folder where each goes. Not in
+    // the Android app yet: its folder is the app's own, where no files can be put by hand.
+    if (!in_app_) {
+        const auto folder_row = [&](const char* folder, Text label, Text hint) {
+            Row row;
+            row.symbol = "\xE2\x89\xA1";  // ≡, as the log's
+            row.label = text(label);
+            row.hint = text(hint);
+            row.activate = [this, folder] {
+                const std::filesystem::path path = player_.native / folder;
+                std::error_code error;
+                std::filesystem::create_directories(path, error);
+                paths::open_in_system(path);
+            };
+            rows.push_back(std::move(row));
+        };
+        flag(settings::HD_TEXTURES, Text::HdTextures, Text::HdTexturesHint);
+        folder_row(settings::HD_TEXTURES_FOLDER, Text::HdTexturesFolder, Text::HdTexturesFolderHint);
+        flag(settings::SAVE_TEXTURES, Text::SaveTextures, Text::SaveTexturesHint);
+        if (settings_.flag(settings::SAVE_TEXTURES, false)) {
+            folder_row(settings::SAVED_TEXTURES_FOLDER, Text::SavedTexturesFolder, Text::SavedTexturesFolderHint);
+        }
+    }
     return rows;
 }
 

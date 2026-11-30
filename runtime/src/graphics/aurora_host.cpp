@@ -172,6 +172,10 @@ void initialize() {
     // has a colon, and Windows does not allow one in a folder name.
     config.userPath = g_user_folder.c_str();
     config.cachePath = g_cache_folder.c_str();
+    // The HD textures (shared/settings.h): aurora reads the packs in texture_replacements when it
+    // starts, and saves the game's textures in the cache folder's texture_dumps.
+    config.allowTextureReplacements = player_options::hd_textures();
+    config.allowTextureDumps = player_options::save_textures();
 
     const AuroraInfo info = aurora_initialize(0, nullptr, &config);
     if (info.initializationStatus != AURORA_INITIALIZATION_SUCCESS) {

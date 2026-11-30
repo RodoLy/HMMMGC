@@ -42,6 +42,16 @@ inline constexpr const char* SHOW_FRAME_RATE = "showFrameRate";  // over the gam
 inline constexpr const char* HIDE_TOUCH_BUTTONS = "hideTouchButtons";
 // No TURBO among the touch buttons (the turbo stays on its key, Tab, and its gamepad button).
 inline constexpr const char* HIDE_TOUCH_TURBO = "hideTouchTurbo";
+// HD textures: texture packs made for Dolphin (files named tex1_<width>x<height>_<hash>_<format>,
+// .png or .dds, in any folders) put in the game's folder's texture_replacements take the place of
+// the game's own (aurora does it, runtime/src/graphics/aurora_host.h). Read when the game starts.
+inline constexpr const char* HD_TEXTURES = "hdTextures";
+// The game's textures saved as it draws them, with those names, in the game's folder's
+// Cache/texture_dumps: what a pack is made from.
+inline constexpr const char* SAVE_TEXTURES = "saveTextures";
+// The folders of the two, in the game's folder.
+inline constexpr const char* HD_TEXTURES_FOLDER = "texture_replacements";
+inline constexpr const char* SAVED_TEXTURES_FOLDER = "Cache/texture_dumps";
 inline constexpr const char* LANGUAGE = "language";  // of the game's dialogues, the launcher and the menu
 inline constexpr const char* DISC_IMAGE = "discImage";   // the player's disc image, as UTF-8
 

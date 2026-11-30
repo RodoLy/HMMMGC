@@ -164,6 +164,28 @@ constexpr Translation TRANSLATIONS[] = {
      "30 is as the game; higher makes frames in between."},
     {Text::ShowFrameRate, "Mostrar los FPS", "Show the FPS"},
     {Text::ShowFrameRateHint, "Arriba a la derecha, sobre el juego.", "At the top right, over the game."},
+    {Text::HdTextures, "Texturas HD", "HD textures"},
+    {Text::HdTexturesHint,
+     "Usa los paquetes de texturas hechos para Dolphin (archivos tex1_...png o .dds) que pongas en la carpeta de "
+     "texturas HD. Cambia al abrir el juego.",
+     "Uses the texture packs made for Dolphin (tex1_...png or .dds files) you put in the HD textures folder. "
+     "Changes when the game opens."},
+    {Text::HdTexturesFolder, "Abrir la carpeta de texturas HD", "Open the HD textures folder"},
+    {Text::HdTexturesFolderHint,
+     "Pon aquí la carpeta del paquete tal como viene (puede tener subcarpetas) y prende Texturas HD.",
+     "Put the pack's folder here as it comes (it can have folders inside) and turn on HD textures."},
+    {Text::SaveTextures, "Guardar las texturas del juego", "Save the game's textures"},
+    {Text::SaveTexturesHint,
+     "Para hacer un paquete: guarda cada textura que dibuja el juego, con el nombre que usa su reemplazo. Hace el "
+     "juego un poco más lento. Cambia al abrir el juego.",
+     "To make a pack: saves each texture the game draws, under the name its replacement takes. Makes the game a "
+     "little slower. Changes when the game opens."},
+    {Text::SavedTexturesFolder, "Abrir las texturas guardadas", "Open the saved textures"},
+    {Text::SavedTexturesFolderHint,
+     "Las texturas que guardó el juego (.dds). Edita las que quieras, guárdalas como .png y ponlas en la carpeta "
+     "de texturas HD.",
+     "The textures the game saved (.dds). Edit the ones you want, save them as .png and put them in the HD "
+     "textures folder."},
     {Text::HideTouchButtons, "Sin botones t\xC3\xA1" "ctiles con control", "No touch buttons with a controller"},
     {Text::HideTouchButtonsHint,
      "Mientras haya un control conectado no salen en la pantalla; si se desconecta, vuelven.",

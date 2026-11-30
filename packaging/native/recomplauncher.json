@@ -107,6 +107,24 @@
       "defaults": { "showFrameRate": "false" }
     },
     {
+      "id": "hd_textures",
+      "label": "HD textures (Dolphin packs in the texture_replacements folder)",
+      "choices": [
+        { "label": "Off", "set": { "hdTextures": "false" } },
+        { "label": "On", "set": { "hdTextures": "true" } }
+      ],
+      "defaults": { "hdTextures": "false" }
+    },
+    {
+      "id": "save_textures",
+      "label": "Save the game's textures (to make a pack)",
+      "choices": [
+        { "label": "Off", "set": { "saveTextures": "false" } },
+        { "label": "On", "set": { "saveTextures": "true" } }
+      ],
+      "defaults": { "saveTextures": "false" }
+    },
+    {
       "id": "hide_touch_buttons",
       "label": "No touch buttons with a controller",
       "choices": [
