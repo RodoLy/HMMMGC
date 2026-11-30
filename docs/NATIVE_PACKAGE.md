@@ -97,6 +97,17 @@ Dónde queda cada cosa del jugador: `%LOCALAPPDATA%\HarvestMoonMM` en Windows
 partidas, `native.log`, `prepare.log` y, en `Native/Game`, el programa
 preparado, `prepared.json` y, si hizo falta convertir el disco, su ISO.
 
+Texturas HD (`shared/settings.h`, `runtime/src/graphics/aurora_host.cpp`): con
+`hdTextures` prendido, aurora lee al empezar los paquetes de la carpeta
+`texture_replacements` de la carpeta del juego (`Native` en la del jugador), con
+subcarpetas, con los nombres de Dolphin (`tex1_<ancho>x<alto>_<hash>_<formato>`,
+y el hash de la paleta para las texturas con paleta), en `.png` o `.dds`, de
+cualquier tamaño; cada uno toma el lugar de la textura del juego que tiene ese
+hash. Con `saveTextures`, aurora guarda cada textura que dibuja el juego, con
+ese nombre, en `Cache/texture_dumps`. Las dos se leen al abrir el juego. El
+launcher abre las dos carpetas; la app de Android todavía no, porque su carpeta
+es la de la app y ahí no se pueden poner archivos a mano.
+
 Actualizarse (`launcher/src/updater.h`, solo en PC): al abrirse, el launcher
 le pregunta a GitHub en segundo plano cuál es la versión publicada más nueva
 (`releases/latest`), con el `curl` del sistema (Windows 10 y más nuevos, macOS
@@ -501,6 +512,17 @@ Where the player's things go: `%LOCALAPPDATA%\HarvestMoonMM` on Windows
 (`~/.local/share/HarvestMoonMM` on Linux): `settings.json`, and in `Native` the
 saves, `native.log`, `prepare.log` and, in `Native/Game`, the prepared
 program, `prepared.json` and, if the disc had to be converted, its ISO.
+
+HD textures (`shared/settings.h`, `runtime/src/graphics/aurora_host.cpp`): with
+`hdTextures` on, aurora reads at the start the packs in the game folder's
+`texture_replacements` (`Native` in the player's), with folders inside, under
+Dolphin's names (`tex1_<width>x<height>_<hash>_<format>`, and the palette's hash
+for textures with a palette), `.png` or `.dds`, of any size; each takes the
+place of the game's texture with that hash. With `saveTextures`, aurora saves
+each texture the game draws, under that name, in `Cache/texture_dumps`. Both
+are read when the game opens. The launcher opens both folders; the Android app
+does not yet, since its folder is the app's own and no files can be put there by
+hand.
 
 Updating itself (`launcher/src/updater.h`, PC only): when it opens, the
 launcher asks GitHub in the background which is the newest published version

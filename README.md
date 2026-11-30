@@ -74,6 +74,8 @@ the disc the first time you open it.
 | Touch buttons | Only on Android: **No touch buttons with a controller** takes them away while a controller is connected (they come back if it is disconnected), and **No TURBO touch button** takes away only TURBO. |
 | Full screen | Also with Alt+Enter while playing. |
 | Frame counter and volume | The frames per second over the game, and the volume from 0 to 100%. |
+| HD textures | Uses the texture packs made for Dolphin (`tex1_...` files, `.png` or `.dds`). In the launcher, **Open the HD textures folder** opens the folder the pack goes in, as it comes (it can have folders inside); then turn on **HD textures**. Changes when the game opens. PC only for now. |
+| Save the game's textures | To make a pack: the game saves each texture it draws, under the name its replacement takes (**Open the saved textures**). Edit the ones you want, save them as `.png` and put them in the HD textures folder. Makes the game a little slower. |
 
 ### The launcher
 
