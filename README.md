@@ -14,9 +14,12 @@ compiled into a Windows, Linux or Mac program, or an Android app, that runs on
 your processor, Intel, AMD or ARM, with no emulator in between. It plays in
 widescreen, at your screen's resolution (up to 4K) and at 60 or 120 frames a
 second, with
-a launcher, an options menu inside the game, cheats and mods, among them one
-that lets the game go on after marrying Jamie. On a phone it plays with a
-controller or with touch buttons.
+a launcher, an options menu inside the game, HD textures, cheats and mods:
+one lets the game go on after marrying Jamie, and another lets you
+[marry anyone](#mods) of the twenty bachelors and bachelorettes, whichever
+character you chose, also someone of your own sex, who can adopt a baby with
+the Harvest Goddess's help. On a phone it plays with a controller or with
+touch buttons.
 
 The game is not included: you need your own disc. On a computer, the launcher
 makes the game from it the first time you play; on Android, the app asks for

@@ -13,9 +13,12 @@ Android. El código del propio juego se traduce por adelantado a C++ y se
 compila en un programa de Windows, Linux o Mac, o en una app de Android, que
 corre en tu procesador, Intel, AMD o ARM, sin ningún emulador de por medio. Se
 juega en pantalla ancha, a la resolución de tu pantalla (hasta 4K) y a 60 o 120
-cuadros por segundo, con un launcher, un menú de opciones dentro del juego, trucos y
-mods, entre ellos uno con el que el juego sigue después de casarte con Jamie.
-En el celular se juega con control o con botones táctiles.
+cuadros por segundo, con un launcher, un menú de opciones dentro del juego,
+texturas HD, trucos y mods: uno hace que el juego siga después de casarte con
+Jamie, y otro te deja [casarte con quien quieras](#mods) de los veinte solteros y
+solteras, sea cual sea el personaje que elegiste, también con alguien de tu
+mismo sexo, que puede adoptar un bebé con ayuda de la Diosa de la Cosecha. En
+el celular se juega con control o con botones táctiles.
 
 El juego no viene incluido: necesitas tu propio disco. En la computadora, el
 launcher arma el juego a partir de él la primera vez que juegas; en Android,
