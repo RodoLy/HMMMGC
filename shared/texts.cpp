@@ -188,20 +188,31 @@ constexpr Translation TRANSLATIONS[] = {
      "textures folder."},
     {Text::HdTexturesChooseFolder, "Elegir la carpeta de un paquete", "Choose a pack's folder"},
     {Text::HdTexturesChooseFolderHint,
-     "Copia a la app un paquete de texturas HD que tengas en el celular, tal como viene (con sus subcarpetas), "
-     "y prende Texturas HD. Cambia al abrir el juego.",
-     "Copies into the app an HD texture pack you have on the phone, as it comes (with its folders), and turns on "
-     "HD textures. Changes when the game opens."},
+     "Elige la carpeta del paquete de texturas HD tal como lo bajaste (con sus subcarpetas): se copia al juego y "
+     "se prende Texturas HD. Se ve al abrir el juego.",
+     "Choose the HD texture pack's folder as you downloaded it (with its folders): it is copied into the game "
+     "and HD textures turn on. It shows when the game opens."},
     {Text::HdTexturesChooseZip, "Elegir el .zip de un paquete", "Choose a pack's .zip"},
     {Text::HdTexturesChooseZipHint,
-     "Copia a la app lo que tiene el .zip de un paquete de texturas HD, sin descomprimirlo antes, y prende Texturas "
-     "HD. Cambia al abrir el juego.",
-     "Copies into the app what an HD texture pack's .zip has, with no need to unzip it first, and turns on HD "
-     "textures. Changes when the game opens."},
+     "Elige el .zip del paquete de texturas HD tal como lo bajaste, sin descomprimirlo: se copia al juego y se "
+     "prende Texturas HD. Se ve al abrir el juego.",
+     "Choose the HD texture pack's .zip as you downloaded it, without unzipping it: it is copied into the game "
+     "and HD textures turn on. It shows when the game opens."},
     {Text::HdTexturesRemove, "Quitar las texturas HD copiadas", "Remove the copied HD textures"},
     {Text::HdTexturesRemoveHint,
-     "Borra de la app los paquetes que copiaste (los tuyos, en el celular, se quedan). Cambia al abrir el juego.",
-     "Deletes from the app the packs you copied (yours, on the phone, stay). Changes when the game opens."},
+     "Borra del juego los paquetes que copiaste (el original que elegiste se queda). Se ve al abrir el juego.",
+     "Deletes from the game the packs you copied (the one you chose stays). It shows when the game opens."},
+    {Text::HdTexturesRemoved, "Texturas HD quitadas. Se ve al abrir el juego.",
+     "HD textures removed. It shows when the game opens."},
+    {Text::HdTexturesZipFilter, "Paquete de texturas (.zip)", "Texture pack (.zip)"},
+    {Text::HdTexturesCopying, "Copiando las texturas HD\xE2\x80\xA6", "Copying the HD textures\xE2\x80\xA6"},
+    {Text::HdTexturesCopied, "Texturas HD listas: %s texturas. Se ven al abrir el juego.",
+     "HD textures ready: %s textures. They show when the game opens."},
+    {Text::HdTexturesNoTextures,
+     "Eso no es un paquete de texturas de Dolphin: no tiene archivos tex1_. Elige la carpeta o el .zip del paquete.",
+     "That is not a Dolphin texture pack: it has no tex1_ files. Choose the pack's folder or .zip."},
+    {Text::HdTexturesCopyFailed, "No se pudieron copiar las texturas HD. Revisa que haya espacio libre.",
+     "The HD textures could not be copied. Check that there is free space."},
     {Text::HideTouchButtons, "Sin botones t\xC3\xA1" "ctiles con control", "No touch buttons with a controller"},
     {Text::HideTouchButtonsHint,
      "Mientras haya un control conectado no salen en la pantalla; si se desconecta, vuelven.",

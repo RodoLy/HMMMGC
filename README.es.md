@@ -73,7 +73,7 @@ la app te pide el disco la primera vez que la abres.
 | Botones táctiles | Solo en Android: **Sin botones táctiles con control** los quita mientras haya un control conectado (vuelven si se desconecta), y **Sin botón TURBO táctil** quita solo TURBO. |
 | Pantalla completa | También con Alt+Enter mientras juegas. |
 | Contador de cuadros y volumen | Los cuadros por segundo sobre el juego, y el volumen de 0 a 100%. |
-| Texturas HD | Usa los paquetes de texturas hechos para Dolphin (archivos `tex1_...` en `.png` o `.dds`). En el launcher, **Abrir la carpeta de texturas HD** abre la carpeta donde va el paquete, tal como viene (puede tener subcarpetas); luego prende **Texturas HD**. En Android, **Elegir la carpeta de un paquete** o **Elegir el .zip de un paquete** copia a la app un paquete que tengas en el celular y las prende (**Quitar las texturas HD copiadas** lo borra de la app). Cambia al abrir el juego. |
+| Texturas HD | Paquetes de texturas hechos para Dolphin, elegidos tal como los bajaste (carpeta o `.zip`). Ver [Texturas HD](#texturas-hd). |
 | Guardar las texturas del juego | Para hacer un paquete: el juego guarda cada textura que dibuja, con el nombre que lleva su reemplazo (**Abrir las texturas guardadas**). Edita las que quieras, guárdalas como `.png` y ponlas en la carpeta de texturas HD. Hace el juego un poco más lento. |
 
 ### El launcher
@@ -333,6 +333,51 @@ acelera el juego mientras lo mantienes. Se pueden apretar varios a la vez.
 Desaparecen cuando usas un control o el teclado, y vuelven al tocar la
 pantalla o al desconectar el control. Con las opciones de la tabla de arriba
 se quitan mientras haya un control, o se quita solo TURBO.
+
+### Texturas HD
+
+El juego puede usar los **paquetes de texturas HD hechos para Dolphin** para
+Harvest Moon: Magical Melody (EE. UU., `G4AEE9`). Un paquete es una carpeta, o
+un `.zip`, llena de archivos que se llaman `tex1_...png` o `tex1_...dds`. No
+hace falta descomprimir ni renombrar nada: lo eliges tal como lo bajaste.
+
+**En PC (el launcher)** — desde la v0.4.6; en la v0.4.5, hazlo a mano como se explica abajo.
+
+1. Baja el paquete (una carpeta o un `.zip`).
+2. Abre `HarvestMoonMM`, ve a **Opciones** y elige
+   **Elegir el .zip de un paquete** (o **Elegir la carpeta de un paquete** si
+   ya lo descomprimiste).
+3. Escoge el paquete. El launcher lo copia al juego y prende **Texturas HD**;
+   el mensaje de abajo dice cuántas texturas encontró.
+4. Pulsa **Jugar**. Las texturas se ven al abrir el juego.
+
+Para quitarlas, **Quitar las texturas HD copiadas**, o apaga **Texturas HD**
+para jugar sin ellas y conservarlas. Puedes tener varios paquetes a la vez:
+cada uno va en su propia carpeta.
+
+Si prefieres hacerlo a mano, **Abrir la carpeta de texturas HD** abre la
+carpeta donde van los paquetes (`texture_replacements` dentro de `Native`, ver
+[Tus partidas](#tus-partidas)): pon ahí la carpeta del paquete y prende
+**Texturas HD**. Con RecompLauncher es la misma carpeta, y el interruptor está
+en sus opciones.
+
+**En Android (la app)**
+
+1. Baja el paquete al celular (una carpeta o un `.zip`; el `.zip` es más fácil).
+2. Abre la app; en el launcher, ve a **Opciones** y toca
+   **Elegir el .zip de un paquete** (o **Elegir la carpeta de un paquete**).
+3. Escógelo en el selector de archivos de Android. La app lo copia (un aviso
+   dice cómo va y cuántos archivos copió) y prende **Texturas HD**.
+4. Toca **Jugar**. Las texturas se ven al abrir el juego.
+
+El paquete se copia a la app, así que el de tus descargas lo puedes borrar.
+**Quitar las texturas HD copiadas** lo borra de la app.
+
+**Hacer tu propio paquete (PC)**: prende **Guardar las texturas del juego** y
+juega: cada textura que dibuja el juego se guarda en `.dds` con el nombre que
+lleva su reemplazo (**Abrir las texturas guardadas**). Edita las que quieras,
+guárdalas como `.png` con el mismo nombre y ponlas en una carpeta que eliges
+como paquete. Guardarlas hace el juego un poco más lento; apágalo al terminar.
 
 ### Tus partidas
 

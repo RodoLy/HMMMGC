@@ -74,7 +74,7 @@ the disc the first time you open it.
 | Touch buttons | Only on Android: **No touch buttons with a controller** takes them away while a controller is connected (they come back if it is disconnected), and **No TURBO touch button** takes away only TURBO. |
 | Full screen | Also with Alt+Enter while playing. |
 | Frame counter and volume | The frames per second over the game, and the volume from 0 to 100%. |
-| HD textures | Uses the texture packs made for Dolphin (`tex1_...` files, `.png` or `.dds`). In the launcher, **Open the HD textures folder** opens the folder the pack goes in, as it comes (it can have folders inside); then turn on **HD textures**. On Android, **Choose a pack's folder** or **Choose a pack's .zip** copies a pack you have on the phone into the app and turns them on (**Remove the copied HD textures** deletes it from the app). Changes when the game opens. |
+| HD textures | Texture packs made for Dolphin, chosen as you downloaded them (folder or `.zip`). See [HD textures](#hd-textures). |
 | Save the game's textures | To make a pack: the game saves each texture it draws, under the name its replacement takes (**Open the saved textures**). Edit the ones you want, save them as `.png` and put them in the HD textures folder. Makes the game a little slower. |
 
 ### The launcher
@@ -333,6 +333,51 @@ at once. They go away when you use a controller or the keyboard, and come back
 when the screen is touched or the controller is disconnected. With the options
 in the table above they stay away while a controller is connected, or only
 TURBO is taken away.
+
+### HD textures
+
+The game can use the **HD texture packs made for Dolphin** for Harvest Moon:
+Magical Melody (USA, `G4AEE9`). A pack is a folder, or a `.zip`, full of files
+named `tex1_...png` or `tex1_...dds`. You do not need to unzip or rename
+anything: you choose it as you downloaded it.
+
+**On PC (the launcher)** — from v0.4.6; in v0.4.5, do it by hand as below.
+
+1. Download the pack (a folder or a `.zip`).
+2. Open `HarvestMoonMM`, go to **Options** and choose
+   **Choose a pack's .zip** (or **Choose a pack's folder** if you already
+   unzipped it).
+3. Pick the pack. The launcher copies it into the game and turns on
+   **HD textures**; the message at the bottom says how many textures it found.
+4. Press **Play**. The textures show when the game opens.
+
+To take them away, **Remove the copied HD textures**, or turn off
+**HD textures** to play without them and keep them. You can have several packs
+at once: each one goes into its own folder.
+
+If you prefer to do it by hand, **Open the HD textures folder** opens the
+folder where the packs go (`texture_replacements` inside `Native`, see
+[Your saves](#your-saves)): put the pack's folder there and turn on
+**HD textures**. With RecompLauncher it is the same folder, and the switch is
+in its options.
+
+**On Android (the app)**
+
+1. Download the pack to the phone (a folder or a `.zip`; the `.zip` is easier).
+2. Open the app; in the launcher, go to **Options** and touch
+   **Choose a pack's .zip** (or **Choose a pack's folder**).
+3. Pick it in Android's file picker. The app copies it (a message says how it
+   goes and how many files it copied) and turns on **HD textures**.
+4. Touch **Play**. The textures show when the game opens.
+
+The pack is copied into the app, so the one in your downloads can be deleted.
+**Remove the copied HD textures** deletes it from the app.
+
+**Making your own pack (PC)**: turn on **Save the game's textures** and play:
+each texture the game draws is saved as `.dds` under the name its replacement
+takes (**Open the saved textures**). Edit the ones you want, save them as
+`.png` with the same name, and put them in a folder that you choose as a pack.
+Saving them makes the game a little slower; turn it off when you are done.
 
 ### Your saves
 

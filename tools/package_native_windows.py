@@ -78,6 +78,7 @@ PREPARATION_TOOLS = (
     "size_ground_mesh.py",
     "insert_mod_hooks.py",
     "make_android_app.py",  # the Android app, when the Android package is unpacked beside it
+    "install_texture_pack.py",  # the launcher's "Choose a pack's folder" and "Choose a pack's .zip"
 )
 # What of the repository the tools read, relative to its root.
 REPOSITORY_FILES = ("config/G4AEE9/symbols.txt",)

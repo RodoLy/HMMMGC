@@ -105,7 +105,8 @@ y el hash de la paleta para las texturas con paleta), en `.png` o `.dds`, de
 cualquier tamaño; cada uno toma el lugar de la textura del juego que tiene ese
 hash. Con `saveTextures`, aurora guarda cada textura que dibuja el juego, con
 ese nombre, en `Cache/texture_dumps`. Las dos se leen al abrir el juego. El
-launcher abre las dos carpetas. En la app de Android, cuya carpeta es la de la
+launcher abre las dos carpetas, y también copia un paquete que el jugador elige (su carpeta o su
+`.zip`, con `tools/install_texture_pack.py`) a `texture_replacements/<nombre del paquete>`. En la app de Android, cuya carpeta es la de la
 app y no admite archivos a mano, el launcher le pide a la app
 (`runtime/src/android_app.h`, `GameActivity.java`, `HdTextures.java`) el
 selector de Android de una carpeta o de un `.zip`, y la app copia el paquete en
@@ -525,7 +526,9 @@ Dolphin's names (`tex1_<width>x<height>_<hash>_<format>`, and the palette's hash
 for textures with a palette), `.png` or `.dds`, of any size; each takes the
 place of the game's texture with that hash. With `saveTextures`, aurora saves
 each texture the game draws, under that name, in `Cache/texture_dumps`. Both
-are read when the game opens. The launcher opens both folders. In the Android
+are read when the game opens. The launcher opens both folders, and also copies a pack the player
+chooses (its folder or its `.zip`, with `tools/install_texture_pack.py`) into
+`texture_replacements/<the pack's name>`. In the Android
 app, whose folder is the app's own and takes no files by hand, the launcher asks
 the app (`runtime/src/android_app.h`, `GameActivity.java`, `HdTextures.java`)
 for Android's picker of a folder or a `.zip`, and the app copies the pack on a

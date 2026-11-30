@@ -202,6 +202,17 @@ private:
     std::string filter_name_;
     SDL_DialogFileFilter filter_{};
 
+    // An HD texture pack the player chooses (a folder or a .zip), which tools/install_texture_pack.py
+    // copies into the game's texture_replacements; inside the Android app, the app copies it.
+    void choose_texture_pack(bool zip);
+    static void SDLCALL texture_pack_chosen(void* user_data, const char* const* files, int filter);
+    void install_texture_pack(const std::string& pack);
+    void watch_texture_pack();
+    std::optional<std::string> chosen_pack_;  // guarded by dialog_mutex_, as chosen_disc_
+    std::string zip_filter_name_;
+    SDL_DialogFileFilter zip_filter_{};
+    std::unique_ptr<ChildProcess> pack_install_;
+
     std::vector<mods::Mod> mods_;
     controls::Gamepads gamepads_;
     controls_profile::Profile controls_;

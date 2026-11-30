@@ -135,6 +135,79 @@ void App::choose_disc() {
     SDL_ShowOpenFileDialog(disc_chosen, this, window_, &filter_, 1, nullptr, false);
 }
 
+void App::choose_texture_pack(bool zip) {
+    if (dialog_open_ || pack_install_ != nullptr) {
+        return;
+    }
+    if (package_.python.empty() || !file_exists(package_.builder / "tools" / "install_texture_pack.py")) {
+        toast_ = text(Text::HdTexturesCopyFailed);
+        return;
+    }
+    dialog_open_ = true;
+    if (zip) {
+        zip_filter_name_ = text(Text::HdTexturesZipFilter);
+        zip_filter_ = {zip_filter_name_.c_str(), "zip"};
+        SDL_ShowOpenFileDialog(texture_pack_chosen, this, window_, &zip_filter_, 1, nullptr, false);
+    } else {
+        SDL_ShowOpenFolderDialog(texture_pack_chosen, this, window_, nullptr, false);
+    }
+}
+
+void SDLCALL App::texture_pack_chosen(void* user_data, const char* const* files, int /*filter*/) {
+    App* app = static_cast<App*>(user_data);
+    const std::lock_guard lock(app->dialog_mutex_);
+    app->chosen_pack_ = files != nullptr && files[0] != nullptr ? std::string(files[0]) : std::string();
+}
+
+void App::install_texture_pack(const std::string& pack) {
+    const std::filesystem::path into = player_.native / settings::HD_TEXTURES_FOLDER;
+    std::error_code ignored;
+    std::filesystem::create_directories(into, ignored);
+    ChildProcess::Options options;
+    options.arguments = {paths::utf8(package_.python),
+                         paths::utf8(package_.builder / "tools" / "install_texture_pack.py"),
+                         "--pack", pack, "--into", paths::utf8(into)};
+    options.output_file = paths::utf8(player_.native / "texture_pack.log");
+    std::string error;
+    pack_install_ = ChildProcess::start(options, error);
+    if (pack_install_ == nullptr) {
+        toast_ = text(Text::HdTexturesCopyFailed);
+        return;
+    }
+    // Choosing a pack is wanting it: the switch goes on with it.
+    settings_.set(settings::HD_TEXTURES, true);
+    save_settings();
+    toast_ = text(Text::HdTexturesCopying);
+}
+
+// When the copy ends: how many textures it put, or what went wrong (its last line, "@done <n>" or
+// "@error <reason>").
+void App::watch_texture_pack() {
+    if (pack_install_ == nullptr) {
+        return;
+    }
+    const std::optional<int> code = pack_install_->exit_code();
+    if (!code) {
+        return;
+    }
+    pack_install_.reset();
+    std::ifstream log(player_.native / "texture_pack.log");
+    std::string line;
+    std::string last;
+    while (std::getline(log, line)) {
+        if (line.starts_with("@")) {
+            last = line;
+        }
+    }
+    if (*code == 0 && last.starts_with("@done ")) {
+        toast_ = texts::format(Text::HdTexturesCopied, last.substr(6).c_str());
+    } else if (last == "@error no_textures") {
+        toast_ = text(Text::HdTexturesNoTextures);
+    } else {
+        toast_ = text(Text::HdTexturesCopyFailed);
+    }
+}
+
 void App::start_preparation(const std::string& disc) {
     if (!missing_.empty()) {
         return;
@@ -220,6 +293,7 @@ void App::open_log() {
 }
 
 void App::update() {
+    watch_texture_pack();
     // The update is in place: the new launcher opens and this one closes.
     if (updater_.state() == Updater::State::Installed) {
         if (updater_.restart(package_)) {
@@ -672,56 +746,67 @@ std::vector<App::Row> App::options_rows() {
     flag(settings::HIDE_TOUCH_TURBO, Text::HideTouchTurbo, Text::HideTouchTurboHint);
     percent(settings::VOLUME, 100, 0, 100, 10, Text::Volume, Text::VolumeHint);
 
-    // The HD textures (shared/settings.h). On a computer, a row opens the folder where each goes;
-    // in the Android app, whose folder is its own and takes no files by hand, the app copies a pack
-    // the player chooses into it (android/.../GameActivity.java), and a row deletes what it copied.
-    if (in_app_) {
-        flag(settings::HD_TEXTURES, Text::HdTextures, Text::HdTexturesHint);
-        const auto choose_row = [&](bool zip, Text label, Text hint) {
-            Row row;
-            row.symbol = "\xE2\x89\xA1";  // ≡, as the log's
-            row.label = text(label);
-            row.hint = text(hint);
-            row.activate = [this, zip, changed] {
+    // The HD textures (shared/settings.h): the switch, two rows that choose a pack (its folder or
+    // its .zip) and copy it into the game's texture_replacements, and one that deletes what was
+    // copied. On a computer tools/install_texture_pack.py copies it and two more rows open the
+    // folders; in the Android app, whose folder takes no files by hand, the app copies it
+    // (android/.../GameActivity.java).
+    const auto folder_symbol = "\xE2\x89\xA1";  // ≡, as the log's
+    flag(settings::HD_TEXTURES, Text::HdTextures, Text::HdTexturesHint);
+    const auto choose_row = [&](bool zip, Text label, Text hint) {
+        Row row;
+        row.symbol = folder_symbol;
+        row.label = text(label);
+        row.hint = text(hint);
+        if (pack_install_ != nullptr) {
+            row.value = "...";
+            row.tone = Tone::Value;
+        }
+        row.activate = [this, zip, changed] {
+            if (in_app_) {
                 // Choosing a pack is wanting it: the switch goes on with it.
                 settings_.set(settings::HD_TEXTURES, true);
                 changed();
                 if (in_app_->choose_hd_textures) {
                     in_app_->choose_hd_textures(zip);
                 }
-            };
-            rows.push_back(std::move(row));
+            } else {
+                choose_texture_pack(zip);
+            }
         };
-        choose_row(false, Text::HdTexturesChooseFolder, Text::HdTexturesChooseFolderHint);
-        choose_row(true, Text::HdTexturesChooseZip, Text::HdTexturesChooseZipHint);
-        const std::filesystem::path copied = player_.native / settings::HD_TEXTURES_FOLDER;
-        std::error_code error;
-        if (std::filesystem::directory_iterator(copied, error) != std::filesystem::directory_iterator()) {
-            Row row;
-            row.symbol = "\xE2\x89\xA1";
-            row.label = text(Text::HdTexturesRemove);
-            row.hint = text(Text::HdTexturesRemoveHint);
-            row.activate = [copied] {
-                std::error_code ignored;
-                std::filesystem::remove_all(copied, ignored);
-            };
-            rows.push_back(std::move(row));
-        }
-    } else {
+        rows.push_back(std::move(row));
+    };
+    choose_row(false, Text::HdTexturesChooseFolder, Text::HdTexturesChooseFolderHint);
+    choose_row(true, Text::HdTexturesChooseZip, Text::HdTexturesChooseZipHint);
+    const std::filesystem::path copied = player_.native / settings::HD_TEXTURES_FOLDER;
+    std::error_code error;
+    if (pack_install_ == nullptr &&
+        std::filesystem::directory_iterator(copied, error) != std::filesystem::directory_iterator()) {
+        Row row;
+        row.symbol = folder_symbol;
+        row.label = text(Text::HdTexturesRemove);
+        row.hint = text(Text::HdTexturesRemoveHint);
+        row.activate = [this, copied] {
+            std::error_code ignored;
+            std::filesystem::remove_all(copied, ignored);
+            toast_ = text(Text::HdTexturesRemoved);
+        };
+        rows.push_back(std::move(row));
+    }
+    if (!in_app_) {
         const auto folder_row = [&](const char* folder, Text label, Text hint) {
             Row row;
-            row.symbol = "\xE2\x89\xA1";  // ≡, as the log's
+            row.symbol = folder_symbol;
             row.label = text(label);
             row.hint = text(hint);
             row.activate = [this, folder] {
                 const std::filesystem::path path = player_.native / folder;
-                std::error_code error;
-                std::filesystem::create_directories(path, error);
+                std::error_code ignored;
+                std::filesystem::create_directories(path, ignored);
                 paths::open_in_system(path);
             };
             rows.push_back(std::move(row));
         };
-        flag(settings::HD_TEXTURES, Text::HdTextures, Text::HdTexturesHint);
         folder_row(settings::HD_TEXTURES_FOLDER, Text::HdTexturesFolder, Text::HdTexturesFolderHint);
         flag(settings::SAVE_TEXTURES, Text::SaveTextures, Text::SaveTexturesHint);
         if (settings_.flag(settings::SAVE_TEXTURES, false)) {
@@ -909,6 +994,17 @@ void App::frame(double seconds) {
         dialog_open_ = false;
         if (!chosen->empty()) {
             start_preparation(*chosen);
+        }
+    }
+    std::optional<std::string> pack;
+    {
+        const std::lock_guard lock(dialog_mutex_);
+        pack.swap(chosen_pack_);
+    }
+    if (pack) {
+        dialog_open_ = false;
+        if (!pack->empty()) {
+            install_texture_pack(*pack);
         }
     }
     preparation_.update();
