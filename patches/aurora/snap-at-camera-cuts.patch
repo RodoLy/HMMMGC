@@ -1,0 +1,51 @@
+diff --git a/lib/gx/frame_interpolation.cpp b/lib/gx/frame_interpolation.cpp
+index 619717d..a16be47 100644
+--- a/lib/gx/frame_interpolation.cpp
++++ b/lib/gx/frame_interpolation.cpp
+@@ -893,6 +893,10 @@ void finalize_frame_interpolation() noexcept {
+   static std::vector<size_t> groupPreviousIndices;
+   static std::vector<MatchEdge> edges;
+   static std::unordered_map<uint64_t, std::vector<uint32_t>> gridCells;
++  // The unique draws that paired up, and how many of them moved too far for their distance from
++  // the camera to be one thing moving: when most did, the camera cut (see after the matching).
++  size_t uniquePairs = 0;
++  size_t uniquePairsTooFar = 0;
+   currentToPrevious.assign(s_currentFrameTransforms.size(), SIZE_MAX);
+   previousMatched.assign(s_previousFrameTransforms.size(), 0);
+   currentMatched.assign(s_currentFrameTransforms.size(), 0);
+@@ -952,6 +956,17 @@ void finalize_frame_interpolation() noexcept {
+       // A unique draw has no identity ambiguity. Keep the conservative
+       // interpolation fallback for malformed/non-finite matrices.
+       if (groupPreviousIndices.size() == 1 && groupCurrentIndices.size() == 1) {
++        const auto& previousTransform = s_previousFrameTransforms[groupPreviousIndices.front()].transform;
++        const auto& currentTransform = s_currentFrameTransforms[groupCurrentIndices.front()].transform;
++        if (!previousTransform.indexedMatrices && !currentTransform.indexedMatrices) {
++          ++uniquePairs;
++          const auto& before = previousTransform.position;
++          const auto& after = currentTransform.position;
++          if (moved_too_far_for_its_distance({before.m0.w(), before.m1.w(), before.m2.w()},
++                                             {after.m0.w(), after.m1.w(), after.m2.w()})) {
++            ++uniquePairsTooFar;
++          }
++        }
+         currentToPrevious[groupCurrentIndices.front()] = groupPreviousIndices.front();
+         previousMatched[groupPreviousIndices.front()] = 1;
+         currentMatched[groupCurrentIndices.front()] = 1;
+@@ -1109,6 +1124,17 @@ void finalize_frame_interpolation() noexcept {
+   matchGroups(s_currentTransformIndices, s_previousTransformIndices, false);
+   matchGroups(s_currentStableTransformIndices, s_previousStableTransformIndices, true);
+ 
++  // A camera cut (a conversation's close-up, a scene that starts) moves every draw at once by far
++  // more than steady movement does. The unique draws (the ground, a house) then snap, as they
++  // should, but the many copies of one mesh (a field of crops, a row of fence posts) still find a
++  // partner nearby, the wrong one, and an inserted frame draws each of them on its way from
++  // another one's place: the crops flicker and copies show up where there are none. When most
++  // unique draws moved too far, nothing is paired: the frames in between show this frame as it is.
++  constexpr size_t kMinimumUniquePairsForCut = 3;
++  if (uniquePairs >= kMinimumUniquePairsForCut && uniquePairsTooFar * 2 > uniquePairs) {
++    std::fill(currentToPrevious.begin(), currentToPrevious.end(), SIZE_MAX);
++  }
++
+   s_perspectiveMatches = static_cast<uint32_t>(std::count_if(
+       currentToPrevious.begin(), currentToPrevious.end(),
+       [](size_t previousIndex) { return previousIndex != SIZE_MAX; }));

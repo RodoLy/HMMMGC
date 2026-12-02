@@ -471,6 +471,27 @@ git -C "$WIICOMPILED_DIR/aurora-main" apply "$PWD/patches/aurora/msaa-depth-copi
 
 **Quitar:** el mismo `git apply` con `-R`.
 
+### `aurora/snap-at-camera-cuts.patch`
+
+Para los cuadros intermedios (60 y 120 FPS), después de `reject-pairs-past-the-game-limit.patch`,
+que usa. Al hablar con alguien la cámara salta a un acercamiento, y aurora emparejaba cada dibujo
+con uno del cuadro anterior: los que son únicos (el suelo, una casa) se movían demasiado y salían
+tal cual, pero las muchas copias de una misma figura (un campo de verduras) encontraban cerca una
+pareja equivocada, y el cuadro intermedio dibujaba cada verdura a medio camino desde el lugar de
+otra: las verduras parpadeaban y salían copias donde no hay nada. Ahora, cuando la mayoría de los
+dibujos únicos se movió demasiado para su distancia a la cámara, el cuadro es un corte y no se
+empareja nada: los cuadros intermedios lo muestran tal cual.
+
+**Licencia:** MIT, como aurora.
+
+**Aplicar a mano:**
+
+```bash
+git -C "$WIICOMPILED_DIR/aurora-main" apply "$PWD/patches/aurora/snap-at-camera-cuts.patch"
+```
+
+**Quitar:** el mismo `git apply` con `-R`.
+
 ---
 
 ## English
@@ -931,6 +952,26 @@ go in cleanly with them in any order.
 ```bash
 git -C "$WIICOMPILED_DIR/aurora-main" apply "$PWD/patches/aurora/msaa-d3d12.patch"
 git -C "$WIICOMPILED_DIR/aurora-main" apply "$PWD/patches/aurora/msaa-depth-copies.patch"
+```
+
+**Remove:** the same `git apply` with `-R`.
+
+### `aurora/snap-at-camera-cuts.patch`
+
+For the frames in between (60 and 120 FPS), after `reject-pairs-past-the-game-limit.patch`, which it
+uses. When the player talks to someone the camera cuts to a close-up, and aurora paired every draw
+with one of the frame before: the unique ones (the ground, a house) moved too far and showed as
+they are, but the many copies of one mesh (a field of crops) found a wrong partner nearby, and the
+frame in between drew each crop halfway from another one's place: the crops flickered and copies
+showed up where there are none. Now, when most unique draws moved too far for their distance from
+the camera, the frame is a cut and nothing is paired: the frames in between show it as it is.
+
+**License:** MIT, like aurora.
+
+**Apply by hand:**
+
+```bash
+git -C "$WIICOMPILED_DIR/aurora-main" apply "$PWD/patches/aurora/snap-at-camera-cuts.patch"
 ```
 
 **Remove:** the same `git apply` with `-R`.
