@@ -678,16 +678,16 @@ std::vector<App::Row> App::options_rows() {
     const auto changed = [this] { save_settings(); };
 
     // A switch: Enter, a click, left and right turn it on or off.
-    const auto flag = [&](const char* key, Text label, Text hint) {
+    const auto flag = [&](const char* key, Text label, Text hint, bool fallback = false) {
         Row row;
-        const bool on = settings_.flag(key, false);
+        const bool on = settings_.flag(key, fallback);
         row.label = text(label);
         row.hint = text(hint);
         row.value = on ? text(Text::ModOn) : text(Text::ModOff);
         row.tone = on ? Tone::On : Tone::Off;
         row.arrows = true;
-        row.change = [this, key, changed](int) {
-            settings_.set(key, !settings_.flag(key, false));
+        row.change = [this, key, fallback, changed](int) {
+            settings_.set(key, !settings_.flag(key, fallback));
             changed();
         };
         row.activate = [change = row.change] { change(1); };
@@ -742,7 +742,7 @@ std::vector<App::Row> App::options_rows() {
     choice(settings::FRAME_RATE, settings::FRAME_RATES, {text(Text::FrameRateGame), "60", "120"}, Text::FrameRate,
            Text::FrameRateHint);
     flag(settings::SHOW_FRAME_RATE, Text::ShowFrameRate, Text::ShowFrameRateHint);
-    flag(settings::CONSOLE_FILTER, Text::ConsoleFilter, Text::ConsoleFilterHint);
+    flag(settings::SHARP_PICTURE, Text::SharpPicture, Text::SharpPictureHint, true);
     flag(settings::HIDE_TOUCH_BUTTONS, Text::HideTouchButtons, Text::HideTouchButtonsHint);
     flag(settings::HIDE_TOUCH_TURBO, Text::HideTouchTurbo, Text::HideTouchTurboHint);
     percent(settings::VOLUME, 100, 0, 100, 10, Text::Volume, Text::VolumeHint);

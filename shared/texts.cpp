@@ -164,12 +164,11 @@ constexpr Translation TRANSLATIONS[] = {
      "30 is as the game; higher makes frames in between."},
     {Text::ShowFrameRate, "Mostrar los FPS", "Show the FPS"},
     {Text::ShowFrameRateHint, "Arriba a la derecha, sobre el juego.", "At the top right, over the game."},
-    {Text::ConsoleFilter, "Imagen suave de la consola", "The console's soft picture"},
-    {Text::ConsoleFilterHint,
-     "La GameCube mezclaba cada l\xC3\xADnea con las de arriba y abajo para la tele. Apagado, la imagen se ve "
-     "n\xC3\xADtida, como en Dolphin. Cambia al abrir el juego.",
-     "The GameCube mixed each line with the ones above and below for a TV. Off, the picture is sharp, as in "
-     "Dolphin. Changes when the game opens."},
+    {Text::SharpPicture, "Imagen n\xC3\xADtida", "Sharp picture"},
+    {Text::SharpPictureHint,
+     "Prendida, cada l\xC3\xADnea se ve tal cual, como en Dolphin. Apagada, la imagen se suaviza como en la "
+     "GameCube en una tele.",
+     "On, each line shows as it is, as in Dolphin. Off, the picture is softened as the GameCube did on a TV."},
     {Text::HdTextures, "Texturas HD", "HD textures"},
     {Text::HdTexturesHint,
      "Usa los paquetes de texturas hechos para Dolphin (archivos tex1_...png o .dds) que pongas en la carpeta de "

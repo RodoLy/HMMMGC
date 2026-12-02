@@ -107,13 +107,13 @@
       "defaults": { "showFrameRate": "false" }
     },
     {
-      "id": "console_filter",
-      "label": "The console's soft picture (off: sharp, as in Dolphin)",
+      "id": "sharp_picture",
+      "label": "Sharp picture (off: the console's soft picture)",
       "choices": [
-        { "label": "Off", "set": { "consoleFilter": "false" } },
-        { "label": "On", "set": { "consoleFilter": "true" } }
+        { "label": "On", "set": { "sharpPicture": "true" } },
+        { "label": "Off", "set": { "sharpPicture": "false" } }
       ],
-      "defaults": { "consoleFilter": "false" }
+      "defaults": { "sharpPicture": "true" }
     },
     {
       "id": "hd_textures",

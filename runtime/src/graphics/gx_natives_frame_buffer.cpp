@@ -10,8 +10,11 @@
 #include "graphics/guest_values.h"
 #include "graphics/gx_draw.h"
 #include "native_functions.h"
+#include "player_options.h"
 
 #include <dolphin/gx.h>
+
+#include <cstring>
 
 namespace {
 
@@ -66,6 +69,32 @@ void GXSetCopyClearNative(uint32_t color_address, uint32_t depth) {
 PPC_NATIVE_OVERRIDE_VOID(80192680, GXSetCopyClearNative, (uint32_t color_address, uint32_t depth),
                          (color_address, depth));
 
+// The copy filter as the game last set it. The frame goes to the screen without its vertical
+// filter while the player wants a sharp picture (player_options::sharp_picture, which the options
+// menu changes at once); the texture copies, which the game builds its effects from, keep it.
+struct CopyFilter {
+    bool set = false;
+    GXBool antialias = GX_FALSE;
+    u8 pattern[SAMPLE_POINTS][2]{};
+    GXBool vertical_filter = GX_FALSE;
+    u8 taps[VERTICAL_TAPS]{};
+};
+CopyFilter g_filter;
+
+// Runs `copy` with the frame's filter: the game's own, or, for a sharp picture, the same without
+// the vertical filter (aurora then puts each line as it is), and the game's again after it.
+template <typename Copy>
+void with_frame_filter(Copy copy) {
+    const bool sharp = g_filter.set && g_filter.vertical_filter && player_options::sharp_picture();
+    if (sharp) {
+        GXSetCopyFilter(g_filter.antialias, g_filter.pattern, GX_FALSE, g_filter.taps);
+    }
+    copy();
+    if (sharp) {
+        GXSetCopyFilter(g_filter.antialias, g_filter.pattern, g_filter.vertical_filter, g_filter.taps);
+    }
+}
+
 // GXSetCopyFilter(GXBool antialias, u8 sample_pattern[12][2], GXBool vertical_filter,
 // u8 vertical_taps[7])
 void GXSetCopyFilterNative(uint32_t antialias, uint32_t pattern_address, uint32_t vertical_filter,
@@ -81,6 +110,12 @@ void GXSetCopyFilterNative(uint32_t antialias, uint32_t pattern_address, uint32_
         taps[tap] = guest_memory::read8(taps_address + static_cast<uint32_t>(tap));
     }
     GXSetCopyFilter(static_cast<GXBool>(antialias), pattern, static_cast<GXBool>(vertical_filter), taps);
+    // Kept for the frame's copy (sharp_picture_copy).
+    g_filter.antialias = static_cast<GXBool>(antialias);
+    std::memcpy(g_filter.pattern, pattern, sizeof(pattern));
+    g_filter.vertical_filter = static_cast<GXBool>(vertical_filter);
+    std::memcpy(g_filter.taps, taps, sizeof(taps));
+    g_filter.set = true;
 }
 PPC_NATIVE_OVERRIDE_VOID(801926F8, GXSetCopyFilterNative,
                          (uint32_t antialias, uint32_t pattern_address, uint32_t vertical_filter,
@@ -99,7 +134,9 @@ PPC_NATIVE_OVERRIDE_VOID(80192900, GXSetDispCopyGammaNative, (uint32_t gamma), (
 // and shows it when the frame ends, which is now.
 void GXCopyDispNative(uint32_t destination_address, uint32_t clear) {
     gx_draw::finish_primitive();
-    GXCopyDisp(const_cast<void*>(guest_values::host_data(destination_address, 1)), static_cast<GXBool>(clear));
+    with_frame_filter([&] {
+        GXCopyDisp(const_cast<void*>(guest_values::host_data(destination_address, 1)), static_cast<GXBool>(clear));
+    });
     aurora_host::present_frame();
 }
 PPC_NATIVE_OVERRIDE_VOID(80192914, GXCopyDispNative, (uint32_t destination_address, uint32_t clear),

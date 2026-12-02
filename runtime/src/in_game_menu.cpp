@@ -237,8 +237,8 @@ std::string frame_rate_label(int rate) {
 }
 
 // A switch of the settings, in a menu that stays open.
-bool flag_item(settings::Settings& settings, const char* name, Text label) {
-    bool value = settings.flag(name, false);
+bool flag_item(settings::Settings& settings, const char* name, Text label, bool fallback = false) {
+    bool value = settings.flag(name, fallback);
     if (!ImGui::Checkbox(text(label), &value)) {
         return false;
     }
@@ -283,6 +283,7 @@ bool draw_picture_menu(settings::Settings& settings) {
             ImGui::EndMenu();
         }
         changed |= flag_item(settings, settings::SHOW_FRAME_RATE, Text::ShowFrameRate);
+        changed |= flag_item(settings, settings::SHARP_PICTURE, Text::SharpPicture, true);
 #if defined(__ANDROID__)
         // The touch buttons' options, only where the buttons are part of playing: a computer shows
         // them only on a touch screen, and its launcher has these options too.
