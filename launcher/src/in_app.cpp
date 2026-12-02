@@ -39,6 +39,7 @@ Result run(InApp in_app, bool still) {
         if (window != nullptr) {
             SDL_DestroyWindow(window);
         }
+        SDL_QuitSubSystem(SDL_INIT_GAMEPAD);  // as at the end: aurora then sees every controller
         result.play = true;
         return result;
     }
@@ -107,6 +108,12 @@ Result run(InApp in_app, bool still) {
     lettering::forget();
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
+    // The controllers are given back. aurora adds a controller when SDL says it was connected,
+    // and SDL says so for the ones already there only when its gamepad part starts: with the
+    // launcher's start still standing, aurora's would not start it again, so a controller that was
+    // there from the beginning (a handheld's own, like the Retroid Pocket's) never played; only
+    // one connected later did. Stopped here, aurora's start sees them all again.
+    SDL_QuitSubSystem(SDL_INIT_GAMEPAD);
     return result;
 }
 
