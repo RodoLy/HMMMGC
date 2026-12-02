@@ -205,8 +205,12 @@ def end_of_a_part(scene: Assembler) -> None:
 
 
 def the_musical_note(scene: Assembler) -> None:
-    """sub note(n): the birth scenes' own, without the doctor's assistant. If the player has not got note n
-    (built-in 187), gives it (179), shows its sparkles and its text (63 with n + 1)."""
+    """sub note(n): the game's own, as every event that gives a note has it (Eve_F00, Eve_child00, ...). If
+    the player has not got note n (built-in 187), gives it (179) and its jingle (186); the camera comes to the
+    player (81, 82, 84), who stops (99), throws up both hands and says "Lucky!" (196 with motion 24); then the
+    sparkles and the note (221 and 180 drawn by 115), its text (63 with n + 1), and the player and the music
+    as they were (89, 98, 185). The first adoption scene left out the jingle, the pose and the music, so the
+    note came with no "Lucky!"."""
     scene.label("note")
     scene.op(ENTER, 6)
     scene.push(0)
@@ -216,6 +220,10 @@ def the_musical_note(scene: Assembler) -> None:
     scene.branch(JUMP_IF_ZERO, "note_end")
     scene.op(LOCAL_GET, -2)
     scene.op(CALL_BUILTIN, 179)
+    scene.builtin(186)
+    scene.builtin(81, 0.0, 1.0, 1.0)
+    scene.builtin(82, 10.0)
+    scene.builtin(84, *actor(PLAYER))
     for local in range(4):
         scene.push(0)
         scene.op(LOCAL_SET, local)
@@ -223,16 +231,12 @@ def the_musical_note(scene: Assembler) -> None:
     for local in range(4):
         scene.op(LOCAL_REF, local)
     scene.builtin(93)
-    scene.builtin(81, -0.2, 0.7, 0.8)
-    scene.builtin(82, 8.0)
-    scene.op(LOCAL_GET, 0)
-    scene.op(LOCAL_GET, 1)
-    scene.push(0.5)
-    scene.op(LOCAL_GET, 2)
-    scene.op(SUBTRACT)
-    scene.op(CALL_BUILTIN, 83)
+    scene.builtin(99, *actor(PLAYER))
+    scene.builtin(89, *actor(PLAYER), 0)
     scene.builtin(102, 1, 0)
     scene.builtin(105, 1, 0, 0)
+    scene.builtin(196, *actor(PLAYER), 24)  # both hands up, "Lucky!"
+    wait(scene, 1.3)
     scene.builtin(100, 59)
     scene.push(95)
     scene.op(LOCAL_GET, 0)
@@ -242,6 +246,7 @@ def the_musical_note(scene: Assembler) -> None:
     scene.op(LOCAL_GET, 2)
     scene.op(CALL_BUILTIN_VALUE, 90)
     scene.op(LOCAL_SET, 4)
+    scene.builtin(78, *actor(PLAYER))
     for loop, effect, size in (("sparkles_in", None, 40), ("note_shows", "note", 32)):
         scene.push(0)
         scene.op(LOCAL_SET, 5)
@@ -274,6 +279,11 @@ def the_musical_note(scene: Assembler) -> None:
     scene.builtin(103, 1)
     scene.op(LOCAL_GET, 4)
     scene.op(CALL_BUILTIN, 91)
+    scene.push(*actor(PLAYER))
+    scene.op(LOCAL_GET, 3)
+    scene.op(CALL_BUILTIN, 89)
+    scene.builtin(98, *actor(PLAYER))
+    scene.builtin(185)
     scene.label("note_end")
     scene.op(RETURN, 7)
 
