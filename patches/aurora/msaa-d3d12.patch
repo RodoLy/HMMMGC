@@ -1,0 +1,47 @@
+diff --git a/lib/gx/gx.hpp b/lib/gx/gx.hpp
+--- a/lib/gx/gx.hpp
++++ b/lib/gx/gx.hpp
+@@ -7,6 +7,7 @@
+ #include "../gfx/texture.hpp"
+ 
+ #include <absl/container/flat_hash_map.h>
++#include <algorithm>
+ #include <type_traits>
+ #include <cstring>
+ #include <bitset>
+@@ -578,7 +579,11 @@ void resolve_sampled_textures(const ShaderInfo& info) noexcept;
+ 
+ inline float clear_depth_value() {
+   const float normalizedDepth = static_cast<float>(g_gxState.clearDepth) / 16777215.f;
+-  return UseReversedZ ? (1.f - normalizedDepth) : normalizedDepth;
++  const float value = UseReversedZ ? (1.f - normalizedDepth) : normalizedDepth;
++  // -ffast-math turns the division into a multiplication by an inexact reciprocal, so the far
++  // plane (0xFFFFFF) can come out as 1.0000001 and its reversed value as -1e-7. A depth clear
++  // value outside 0..1 is invalid in WebGPU: Vulkan can lose the device over it.
++  return std::clamp(value, 0.f, 1.f);
+ }
+ 
+ static inline bool requires_load_conversion(const GXTexObj_& obj) {
+diff --git a/lib/webgpu/gpu.cpp b/lib/webgpu/gpu.cpp
+--- a/lib/webgpu/gpu.cpp
++++ b/lib/webgpu/gpu.cpp
+@@ -1059,12 +1059,18 @@ bool initialize(AuroraBackend auroraBackend, bool allowCpu) {
+         "enable_immediate_error_handling",
+         "gl_allow_context_on_multi_threads",
+     };
+-    constexpr std::array disableToggles{
++    std::vector<const char*> disableToggles{
+         "timestamp_quantization",
+         // Adreno strikes again!
+         // https://github.com/TwilitRealm/dusklight/issues/2563
+         "use_spirv_reconvergence_mode",
+     };
++    if (g_config.msaa > 1) {
++      // With MSAA, D3D12's render pass API resolved parts of the frame wrong on an Adreno X1 (a band
++      // of an older picture at the bottom of the screen); Dawn's own resolve, without that API, is
++      // right. Without MSAA the API stays on: tile-based GPUs save bandwidth with it.
++      disableToggles.push_back("use_d3d12_render_pass");
++    }
+     wgpu::DawnTogglesDescriptor togglesDescriptor(wgpu::DawnTogglesDescriptor::Init{
+         .nextInChain = &cacheDescriptor,
+         .enabledToggleCount = enableToggles.size(),

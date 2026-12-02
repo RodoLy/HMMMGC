@@ -743,6 +743,7 @@ std::vector<App::Row> App::options_rows() {
            Text::FrameRateHint);
     flag(settings::SHOW_FRAME_RATE, Text::ShowFrameRate, Text::ShowFrameRateHint);
     flag(settings::SHARP_PICTURE, Text::SharpPicture, Text::SharpPictureHint, true);
+    choice(settings::MSAA, settings::MSAA_SAMPLES, {text(Text::MsaaOff), "2x", "4x"}, Text::Msaa, Text::MsaaHint);
     flag(settings::HIDE_TOUCH_BUTTONS, Text::HideTouchButtons, Text::HideTouchButtonsHint);
     flag(settings::HIDE_TOUCH_TURBO, Text::HideTouchTurbo, Text::HideTouchTurboHint);
     percent(settings::VOLUME, 100, 0, 100, 10, Text::Volume, Text::VolumeHint);

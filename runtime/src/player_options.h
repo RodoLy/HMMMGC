@@ -42,6 +42,7 @@ unsigned frame_rate();          // 30, 60 or 120
 unsigned volume_percent();      // 0 (silent) to 100 (the game's own)
 bool show_frame_rate();         // over the game, at the top right (in_game_menu.h)
 bool sharp_picture();           // without the console's vertical filter (shared/settings.h), at once
+unsigned msaa_samples();        // edge smoothing as the game started with: 1 (off), 2 or 4
 // The HD textures, and saving the game's textures (shared/settings.h), as the game started with.
 bool hd_textures();
 bool save_textures();

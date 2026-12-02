@@ -43,6 +43,10 @@ inline constexpr const char* SHOW_FRAME_RATE = "showFrameRate";  // over the gam
 // TV. On by default, as Dolphin leaves it: the frame goes to the screen without it. Off, the
 // console's soft picture. It changes at once (graphics/gx_natives_frame_buffer.cpp).
 inline constexpr const char* SHARP_PICTURE = "sharpPicture";
+// Edge smoothing (MSAA): the samples of each pixel, 1 (off), 2 or 4. aurora makes its buffers with
+// them when the game starts, so it changes when the game opens again.
+inline constexpr const char* MSAA = "msaa";
+inline constexpr int MSAA_SAMPLES[] = {1, 2, 4};
 // No touch buttons while a controller plays as controller 1 (runtime/src/input/touch_buttons.h).
 inline constexpr const char* HIDE_TOUCH_BUTTONS = "hideTouchButtons";
 // No TURBO among the touch buttons (the turbo stays on its key, Tab, and its gamepad button).

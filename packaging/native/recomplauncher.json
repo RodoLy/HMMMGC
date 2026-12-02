@@ -116,6 +116,16 @@
       "defaults": { "sharpPicture": "true" }
     },
     {
+      "id": "msaa",
+      "label": "Edge smoothing (MSAA; changes when the game opens)",
+      "choices": [
+        { "label": "Off", "set": { "msaa": "1" } },
+        { "label": "2x", "set": { "msaa": "2" } },
+        { "label": "4x", "set": { "msaa": "4" } }
+      ],
+      "defaults": { "msaa": "1" }
+    },
+    {
       "id": "hd_textures",
       "label": "HD textures (Dolphin packs in the texture_replacements folder)",
       "choices": [

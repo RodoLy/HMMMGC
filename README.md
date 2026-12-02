@@ -77,6 +77,7 @@ the disc the first time you open it.
 | Touch buttons | Only on Android: **No touch buttons with a controller** takes them away while a controller is connected (they come back if it is disconnected), and **No TURBO touch button** takes away only TURBO. |
 | Full screen | Also with Alt+Enter while playing. |
 | Sharp picture | On by default: each line shows as it is, as in Dolphin. Off, the picture is softened as the GameCube did on a TV. Also in F10, and it changes at once. |
+| Edge smoothing (MSAA) | Off, 2x or 4x: takes the steps off the edges of things. 4x looks best and asks more of the graphics card. Changes when the game opens. |
 | Frame counter and volume | The frames per second over the game, and the volume from 0 to 100%. |
 | HD textures | Texture packs made for Dolphin, chosen as you downloaded them (folder or `.zip`). See [HD textures](#hd-textures). |
 | Save the game's textures | To make a pack: the game saves each texture it draws, under the name its replacement takes (**Open the saved textures**). Edit the ones you want, save them as `.png` and put them in the HD textures folder. Makes the game a little slower. |

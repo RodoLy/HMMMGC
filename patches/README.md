@@ -445,6 +445,32 @@ git -C "$WIICOMPILED_DIR/aurora-main" apply "$PWD/patches/aurora/reject-pairs-pa
 
 **Quitar:** el mismo `git apply` con `-R`.
 
+### `aurora/msaa-d3d12.patch` y `aurora/msaa-depth-copies.patch`
+
+Para el suavizado de bordes (MSAA, la opción «Suavizado de bordes»), traídos tal cual de
+Harvest Moon: Animal Parade, donde se probaron (sus `aurora-msaa-d3d12.patch` y
+`aurora-msaa-depth-copies.patch`). Se aplican a la misma versión de aurora que los anteriores, y
+entran limpios con ellos en cualquier orden.
+
+- `msaa-depth-copies.patch`: con MSAA el búfer de profundidad es multimuestra, y aurora se detenía
+  con «Depth tex copies from multisampled EFB targets are not supported» en cuanto el juego copiaba
+  la profundidad a una textura. Ahora esas copias leen la primera muestra de cada píxel.
+- `msaa-d3d12.patch`: con MSAA, en Direct3D 12 la API de pases de render de D3D12 resolvía mal
+  partes del cuadro en una Adreno X1 (una franja de una imagen vieja abajo de la pantalla); con MSAA
+  se usa el resolve de Dawn. También acota el valor con que se limpia la profundidad a 0..1, que
+  con `-ffast-math` podía salir apenas fuera y hacer que Vulkan perdiera el dispositivo.
+
+**Licencia:** MIT, como aurora.
+
+**Aplicar a mano:**
+
+```bash
+git -C "$WIICOMPILED_DIR/aurora-main" apply "$PWD/patches/aurora/msaa-d3d12.patch"
+git -C "$WIICOMPILED_DIR/aurora-main" apply "$PWD/patches/aurora/msaa-depth-copies.patch"
+```
+
+**Quitar:** el mismo `git apply` con `-R`.
+
 ---
 
 ## English
@@ -879,6 +905,32 @@ up to the right. With the patch, it is still to be tried on the laptop.
 
 ```bash
 git -C "$WIICOMPILED_DIR/aurora-main" apply "$PWD/patches/aurora/reject-pairs-past-the-game-limit.patch"
+```
+
+**Remove:** the same `git apply` with `-R`.
+
+### `aurora/msaa-d3d12.patch` and `aurora/msaa-depth-copies.patch`
+
+For edge smoothing (MSAA, the "Edge smoothing" option), brought as they are from Harvest Moon:
+Animal Parade, where they were tried (its `aurora-msaa-d3d12.patch` and
+`aurora-msaa-depth-copies.patch`). They apply to the same version of aurora as the ones above, and
+go in cleanly with them in any order.
+
+- `msaa-depth-copies.patch`: with MSAA the depth buffer is multisampled, and aurora stopped with
+  "Depth tex copies from multisampled EFB targets are not supported" as soon as the game copied the
+  depth to a texture. Those copies now read each pixel's first sample.
+- `msaa-d3d12.patch`: with MSAA, on Direct3D 12, D3D12's render pass API resolved parts of the
+  frame wrong on an Adreno X1 (a band of an older picture at the bottom of the screen); with MSAA
+  Dawn's own resolve is used. It also clamps the depth clear value to 0..1, which with
+  `-ffast-math` could come out just outside and make Vulkan lose the device.
+
+**License:** MIT, like aurora.
+
+**Apply by hand:**
+
+```bash
+git -C "$WIICOMPILED_DIR/aurora-main" apply "$PWD/patches/aurora/msaa-d3d12.patch"
+git -C "$WIICOMPILED_DIR/aurora-main" apply "$PWD/patches/aurora/msaa-depth-copies.patch"
 ```
 
 **Remove:** the same `git apply` with `-R`.

@@ -169,6 +169,13 @@ constexpr Translation TRANSLATIONS[] = {
      "Prendida, cada l\xC3\xADnea se ve tal cual, como en Dolphin. Apagada, la imagen se suaviza como en la "
      "GameCube en una tele.",
      "On, each line shows as it is, as in Dolphin. Off, the picture is softened as the GameCube did on a TV."},
+    {Text::Msaa, "Suavizado de bordes (MSAA)", "Edge smoothing (MSAA)"},
+    {Text::MsaaHint,
+     "Quita los escalones de los bordes de los objetos. 4x se ve mejor y pide m\xC3\xA1s a la tarjeta gr\xC3\xA1"
+     "fica: si va lento, b\xC3\xA1jalo. Cambia al abrir el juego.",
+     "Takes the steps off the edges of things. 4x looks best and asks more of the graphics card: if it runs "
+     "slow, lower it. Changes when the game opens."},
+    {Text::MsaaOff, "Apagado", "Off"},
     {Text::HdTextures, "Texturas HD", "HD textures"},
     {Text::HdTexturesHint,
      "Usa los paquetes de texturas hechos para Dolphin (archivos tex1_...png o .dds) que pongas en la carpeta de "

@@ -176,6 +176,8 @@ void initialize() {
     // starts, and saves the game's textures in the cache folder's texture_dumps.
     config.allowTextureReplacements = player_options::hd_textures();
     config.allowTextureDumps = player_options::save_textures();
+    // Edge smoothing (shared/settings.h): its buffers are made now, so it changes at the next start.
+    config.msaa = player_options::msaa_samples();
 
     const AuroraInfo info = aurora_initialize(0, nullptr, &config);
     if (info.initializationStatus != AURORA_INITIALIZATION_SUCCESS) {

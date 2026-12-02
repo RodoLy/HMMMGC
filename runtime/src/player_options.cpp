@@ -40,6 +40,7 @@ std::optional<std::vector<std::string>> g_given_mods;
 std::vector<std::string> g_running_mods;
 int g_running_player_speed = settings::PLAYER_SPEED_DEFAULT;  // what the mod was given at the start
 std::string g_running_language;  // the language of the dialogues this run started with
+unsigned g_running_msaa = 0;      // the MSAA samples aurora started with; 0 before it starts
 bool g_unsaved = false;
 
 // The options that `saved` says, with the launcher's limits: a value out of them is the default.
@@ -113,6 +114,12 @@ unsigned frame_rate() { return g_options.frame_rate; }
 unsigned volume_percent() { return g_options.volume_percent; }
 bool show_frame_rate() { return g_settings.flag(settings::SHOW_FRAME_RATE, false); }
 bool sharp_picture() { return g_settings.flag(settings::SHARP_PICTURE, true); }
+unsigned msaa_samples() {
+    if (g_running_msaa == 0) {
+        g_running_msaa = static_cast<unsigned>(g_settings.one_of(settings::MSAA, settings::MSAA_SAMPLES));
+    }
+    return g_running_msaa;
+}
 bool hd_textures() { return g_settings.flag(settings::HD_TEXTURES, false); }
 bool save_textures() { return g_settings.flag(settings::SAVE_TEXTURES, false); }
 bool hide_touch_buttons() { return g_settings.flag(settings::HIDE_TOUCH_BUTTONS, false); }
@@ -154,6 +161,10 @@ void set_player_speed_percent(int percent) {
 
 bool restart_pending() {
     if (g_settings.text(settings::LANGUAGE, settings::GAME_LANGUAGES[0]) != g_running_language) {
+        return true;
+    }
+    if (g_running_msaa != 0 &&
+        static_cast<unsigned>(g_settings.one_of(settings::MSAA, settings::MSAA_SAMPLES)) != g_running_msaa) {
         return true;
     }
     if (mod_is_running("player_speed") && g_settings.mod_enabled("player_speed") &&

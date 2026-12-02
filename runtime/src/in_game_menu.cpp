@@ -236,6 +236,9 @@ std::string frame_rate_label(int rate) {
     return rate == 30 ? text(Text::FrameRateGame) : texts::format(Text::FrameRateMade, rate);
 }
 
+// The colour of what tells the player that the game has to be restarted.
+constexpr ImVec4 RESTART_COLOR(1.f, 0.82f, 0.35f, 1.f);
+
 // A switch of the settings, in a menu that stays open.
 bool flag_item(settings::Settings& settings, const char* name, Text label, bool fallback = false) {
     bool value = settings.flag(name, fallback);
@@ -284,6 +287,23 @@ bool draw_picture_menu(settings::Settings& settings) {
         }
         changed |= flag_item(settings, settings::SHOW_FRAME_RATE, Text::ShowFrameRate);
         changed |= flag_item(settings, settings::SHARP_PICTURE, Text::SharpPicture, true);
+        // Edge smoothing: aurora makes its buffers when the game starts, so it changes at the next.
+        const int samples = settings.one_of(settings::MSAA, settings::MSAA_SAMPLES);
+        const auto samples_label = [](int value) {
+            return value == 1 ? std::string(text(Text::MsaaOff)) : std::to_string(value) + "x";
+        };
+        const std::string msaa_title = std::string(text(Text::Msaa)) + ": " + samples_label(samples) + "###msaa";
+        if (ImGui::BeginMenu(msaa_title.c_str())) {
+            for (const int value : settings::MSAA_SAMPLES) {
+                if (ImGui::MenuItem(samples_label(value).c_str(), nullptr, value == samples)) {
+                    settings.set(settings::MSAA, value);
+                    changed = true;
+                }
+            }
+            ImGui::Separator();
+            ImGui::TextColored(RESTART_COLOR, "(%s)", text(Text::NeedsRestart));
+            ImGui::EndMenu();
+        }
 #if defined(__ANDROID__)
         // The touch buttons' options, only where the buttons are part of playing: a computer shows
         // them only on a touch screen, and its launcher has these options too.
@@ -310,9 +330,6 @@ bool draw_audio_menu(settings::Settings& settings) {
     }
     return changed;
 }
-
-// The colour of what tells the player that the game has to be restarted.
-constexpr ImVec4 RESTART_COLOR(1.f, 0.82f, 0.35f, 1.f);
 
 // The language of the game's dialogues: the game reads it when it starts (game_language.h).
 void draw_language_menu() {

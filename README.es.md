@@ -76,6 +76,7 @@ la app te pide el disco la primera vez que la abres.
 | Botones táctiles | Solo en Android: **Sin botones táctiles con control** los quita mientras haya un control conectado (vuelven si se desconecta), y **Sin botón TURBO táctil** quita solo TURBO. |
 | Pantalla completa | También con Alt+Enter mientras juegas. |
 | Imagen nítida | Prendida de fábrica: cada línea se ve tal cual, como en Dolphin. Apagada, la imagen se suaviza como en la GameCube en una tele. También en F10, y cambia al momento. |
+| Suavizado de bordes (MSAA) | Apagado, 2x o 4x: quita los escalones de los bordes de los objetos. 4x se ve mejor y pide más a la tarjeta gráfica. Cambia al abrir el juego. |
 | Contador de cuadros y volumen | Los cuadros por segundo sobre el juego, y el volumen de 0 a 100%. |
 | Texturas HD | Paquetes de texturas hechos para Dolphin, elegidos tal como los bajaste (carpeta o `.zip`). Ver [Texturas HD](#texturas-hd). |
 | Guardar las texturas del juego | Para hacer un paquete: el juego guarda cada textura que dibuja, con el nombre que lleva su reemplazo (**Abrir las texturas guardadas**). Edita las que quieras, guárdalas como `.png` y ponlas en la carpeta de texturas HD. Hace el juego un poco más lento. |
