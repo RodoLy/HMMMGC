@@ -74,7 +74,7 @@ the disc the first time you open it.
 | Frames per second | 30, as the game, or 60 and 120: the game draws 30 and the rest are made in between. |
 | Language | One for the game and the launcher: English, Spanish, French, German or Italian, the ones the disc has. The launcher and the F10 menu are only in Spanish and English. In the game the dialogues change. The menus and the names of the items stay in English. |
 | Turbo | Not an option: hold Tab in the game (or TURBO on the touch screen) and it goes at 300%. |
-| Touch buttons | Only on Android: **No touch buttons with a controller** takes them away while a controller is connected (they come back if it is disconnected), and **No TURBO touch button** takes away only TURBO. |
+| Touch buttons | Only on Android: **No touch buttons with a controller**, on by default, takes them away while a controller is connected (they come back if it is disconnected), and **No TURBO touch button** takes away only TURBO. |
 | Full screen | Also with Alt+Enter while playing. |
 | Sharp picture | On by default: each line shows as it is, as in Dolphin. Off, the picture is softened as the GameCube did on a TV. Also in F10, and it changes at once. |
 | Edge smoothing (MSAA) | Off, 2x or 4x: takes the steps off the edges of things. 4x looks best and asks more of the graphics card. Changes when the game opens. |

@@ -73,7 +73,7 @@ la app te pide el disco la primera vez que la abres.
 | Cuadros por segundo | 30, como el juego, o 60 y 120: el juego dibuja 30 y los demás se hacen entre ellos. |
 | Idioma | Uno para el juego y el launcher: inglés, español, francés, alemán o italiano, los que trae el disco. El launcher y el menú F10 solo están en español e inglés. En el juego cambian los diálogos. Los menús y los nombres de los objetos siguen en inglés. |
 | Turbo | No es una opción: mantén Tab en el juego (o TURBO en la pantalla táctil) y va al 300%. |
-| Botones táctiles | Solo en Android: **Sin botones táctiles con control** los quita mientras haya un control conectado (vuelven si se desconecta), y **Sin botón TURBO táctil** quita solo TURBO. |
+| Botones táctiles | Solo en Android: **Sin botones táctiles con control**, prendida de fábrica, los quita mientras haya un control conectado (vuelven si se desconecta), y **Sin botón TURBO táctil** quita solo TURBO. |
 | Pantalla completa | También con Alt+Enter mientras juegas. |
 | Imagen nítida | Prendida de fábrica: cada línea se ve tal cual, como en Dolphin. Apagada, la imagen se suaviza como en la GameCube en una tele. También en F10, y cambia al momento. |
 | Suavizado de bordes (MSAA) | Apagado, 2x o 4x: quita los escalones de los bordes de los objetos. 4x se ve mejor y pide más a la tarjeta gráfica. Cambia al abrir el juego. |

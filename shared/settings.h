@@ -48,6 +48,7 @@ inline constexpr const char* SHARP_PICTURE = "sharpPicture";
 inline constexpr const char* MSAA = "msaa";
 inline constexpr int MSAA_SAMPLES[] = {1, 2, 4};
 // No touch buttons while a controller plays as controller 1 (runtime/src/input/touch_buttons.h).
+// On unless turned off: a controller that plays has no use for the buttons over the picture.
 inline constexpr const char* HIDE_TOUCH_BUTTONS = "hideTouchButtons";
 // No TURBO among the touch buttons (the turbo stays on its key, Tab, and its gamepad button).
 inline constexpr const char* HIDE_TOUCH_TURBO = "hideTouchTurbo";

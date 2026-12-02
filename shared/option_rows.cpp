@@ -24,9 +24,10 @@ void focus_if(bool focus) {
 }
 
 // A switch for a value that is true or false.
-bool flag_row(settings::Settings& settings, const char* name, Text label, Text hint, bool focus) {
+bool flag_row(settings::Settings& settings, const char* name, Text label, Text hint, bool focus,
+              bool fallback = false) {
     next_row(text(label), text(hint));
-    bool value = settings.flag(name, false);
+    bool value = settings.flag(name, fallback);
     focus_if(focus);
     if (!theme::toggle(name, &value)) {
         return false;
@@ -125,7 +126,7 @@ bool show_frame_rate(settings::Settings& settings, bool focus) {
 
 bool hide_touch_buttons(settings::Settings& settings, bool focus) {
     return flag_row(settings, settings::HIDE_TOUCH_BUTTONS, Text::HideTouchButtons, Text::HideTouchButtonsHint,
-                    focus);
+                    focus, true);
 }
 
 bool hide_touch_turbo(settings::Settings& settings, bool focus) {

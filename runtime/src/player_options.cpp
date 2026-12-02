@@ -122,7 +122,7 @@ unsigned msaa_samples() {
 }
 bool hd_textures() { return g_settings.flag(settings::HD_TEXTURES, false); }
 bool save_textures() { return g_settings.flag(settings::SAVE_TEXTURES, false); }
-bool hide_touch_buttons() { return g_settings.flag(settings::HIDE_TOUCH_BUTTONS, false); }
+bool hide_touch_buttons() { return g_settings.flag(settings::HIDE_TOUCH_BUTTONS, true); }
 bool hide_touch_turbo() { return g_settings.flag(settings::HIDE_TOUCH_TURBO, false); }
 
 bool mod_enabled(const std::string& id) {

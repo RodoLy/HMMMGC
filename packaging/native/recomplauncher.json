@@ -150,7 +150,7 @@
         { "label": "Off", "set": { "hideTouchButtons": "false" } },
         { "label": "On", "set": { "hideTouchButtons": "true" } }
       ],
-      "defaults": { "hideTouchButtons": "false" }
+      "defaults": { "hideTouchButtons": "true" }
     },
     {
       "id": "hide_touch_turbo",
