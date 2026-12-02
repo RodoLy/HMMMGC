@@ -112,6 +112,7 @@ bool widescreen() { return g_options.widescreen; }
 unsigned frame_rate() { return g_options.frame_rate; }
 unsigned volume_percent() { return g_options.volume_percent; }
 bool show_frame_rate() { return g_settings.flag(settings::SHOW_FRAME_RATE, false); }
+bool console_filter() { return g_settings.flag(settings::CONSOLE_FILTER, false); }
 bool hd_textures() { return g_settings.flag(settings::HD_TEXTURES, false); }
 bool save_textures() { return g_settings.flag(settings::SAVE_TEXTURES, false); }
 bool hide_touch_buttons() { return g_settings.flag(settings::HIDE_TOUCH_BUTTONS, false); }

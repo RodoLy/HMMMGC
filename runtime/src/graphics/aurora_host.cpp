@@ -176,6 +176,9 @@ void initialize() {
     // starts, and saves the game's textures in the cache folder's texture_dumps.
     config.allowTextureReplacements = player_options::hd_textures();
     config.allowTextureDumps = player_options::save_textures();
+    // The console's vertical filter on each frame (shared/settings.h): off unless the player wants
+    // the soft picture of a TV, so the lines stay sharp as in Dolphin.
+    config.disableCopyFilter = !player_options::console_filter();
 
     const AuroraInfo info = aurora_initialize(0, nullptr, &config);
     if (info.initializationStatus != AURORA_INITIALIZATION_SUCCESS) {

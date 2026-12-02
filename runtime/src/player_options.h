@@ -41,6 +41,7 @@ bool widescreen();
 unsigned frame_rate();          // 30, 60 or 120
 unsigned volume_percent();      // 0 (silent) to 100 (the game's own)
 bool show_frame_rate();         // over the game, at the top right (in_game_menu.h)
+bool console_filter();          // the console's soft picture (shared/settings.h), as the game started with
 // The HD textures, and saving the game's textures (shared/settings.h), as the game started with.
 bool hd_textures();
 bool save_textures();

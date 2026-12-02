@@ -38,6 +38,10 @@ inline constexpr const char* GAME_LANGUAGES[] = {"en", "es", "fr", "de", "it"};
 inline constexpr const char* GAME_LANGUAGE_NAMES[] = {"English", "Espa\xC3\xB1ol", ("Fran\xC3\xA7" "ais"), "Deutsch",
                                                         "Italiano"};
 inline constexpr const char* SHOW_FRAME_RATE = "showFrameRate";  // over the game, at the top right
+// The console's soft picture: the game copies each frame through a vertical filter that mixes every
+// line with the ones above and below (1-2-1, its render modes' 8,8,10,12,10,8,8), made for a TV.
+// Off by default, as Dolphin leaves it: the picture is sharp. Read when the game starts.
+inline constexpr const char* CONSOLE_FILTER = "consoleFilter";
 // No touch buttons while a controller plays as controller 1 (runtime/src/input/touch_buttons.h).
 inline constexpr const char* HIDE_TOUCH_BUTTONS = "hideTouchButtons";
 // No TURBO among the touch buttons (the turbo stays on its key, Tab, and its gamepad button).

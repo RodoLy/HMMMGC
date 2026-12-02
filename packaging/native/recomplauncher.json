@@ -107,6 +107,15 @@
       "defaults": { "showFrameRate": "false" }
     },
     {
+      "id": "console_filter",
+      "label": "The console's soft picture (off: sharp, as in Dolphin)",
+      "choices": [
+        { "label": "Off", "set": { "consoleFilter": "false" } },
+        { "label": "On", "set": { "consoleFilter": "true" } }
+      ],
+      "defaults": { "consoleFilter": "false" }
+    },
+    {
       "id": "hd_textures",
       "label": "HD textures (Dolphin packs in the texture_replacements folder)",
       "choices": [

@@ -112,6 +112,8 @@ enum class Text {
     FrameRateHint,
     ShowFrameRate,
     ShowFrameRateHint,
+    ConsoleFilter,
+    ConsoleFilterHint,
     HdTextures,
     HdTexturesHint,
     HdTexturesFolder,
