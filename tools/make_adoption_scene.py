@@ -146,13 +146,22 @@ FACING_NORTH = 180
 # below, where the sprites stand in that dream.
 PLACES = {
     "goddess": (7.5, 1.1, 2.75),
-    "sprite": (7.5, 0.0, 3.2),
-    (1, 43): (6.6, 0.0, 3.5),
-    (1, 44): (8.4, 0.0, 3.5),
+    # While the Goddess is stone the three sprites stand where they always stand at the spring, in a row on
+    # the grass before her rock (Eve_mega02, the scene in which she wakes up).
+    "sprite": (7.5, 0.05, 9.0),
+    (1, 43): (6.5, 0.05, 9.5),
+    (1, 44): (8.5, 0.05, 9.5),
     PLAYER: (6.3, 0.0, 4.8),
     SPOUSE: (8.7, 0.0, 4.8),
 }
-BABY_SHOWN = (7.5, 0.0, 3.9)
+BABY_SHOWN = {"goddess": (7.5, 0.0, 3.9), "sprite": (7.5, 0.0, 10.6)}  # before the one who brings it
+# With the sprites, the couple stands south of them on the path, as Eve_mega02 has the player (z 14).
+COUPLE_WITH_THE_SPRITES = {PLAYER: (7.0, 0.0, 13.0), SPOUSE: (8.0, 0.0, 13.0)}
+# The Goddess as stone: the spring's part 9, the statue, on her rock (Eve_mega02: 156(9), its light 159(9,
+# 0), and 160 to put it in place). The first sprite scene left it out, so the rock stood empty.
+STATUE_PART = 9
+STATUE_LIGHT = (9, 0)
+STATUE_PLACE = (7.5, 1.0, 2.75)
 BABY_HIDDEN = (7.5, -100.0, 3.9)  # out of sight, until the visitor shows the baby
 # The spring's light, as Eve_mega03 sets it: 159(1, 3), and 156 for each of the spring's parts.
 SPRING_LIGHT = (1, 3)
@@ -316,10 +325,16 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
         scene.builtin(153, *actor(who))
         scene.builtin(151, *actor(who))
     scene.builtin(159, *SPRING_LIGHT)
+    if visitor == "sprite":
+        scene.builtin(159, *STATUE_LIGHT)
     for part in SPRING_PARTS:
         scene.builtin(156, part)
-    place(scene, PLAYER, PLACES[PLAYER], FACING_NORTH)
-    place(scene, SPOUSE, PLACES[SPOUSE], FACING_NORTH)
+    if visitor == "sprite":
+        scene.builtin(156, STATUE_PART)
+        scene.builtin(160, STATUE_PART, *STATUE_PLACE)
+    couple = COUPLE_WITH_THE_SPRITES if visitor == "sprite" else PLACES
+    place(scene, PLAYER, couple[PLAYER], FACING_NORTH)
+    place(scene, SPOUSE, couple[SPOUSE], FACING_NORTH)
     place(scene, guest, PLACES[visitor], FACING_SOUTH)
     for friend in friends:
         place(scene, friend, PLACES[friend], FACING_SOUTH)
@@ -342,7 +357,7 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     say(scene, WATCHED)
     say(scene, A_BABY)
     # The baby comes into sight before the visitor.
-    place(scene, BABY, BABY_SHOWN, FACING_SOUTH)
+    place(scene, BABY, BABY_SHOWN[visitor], FACING_SOUTH)
     motion(scene, BABY, 0)
     wait(scene, 1)
     say(scene, WOULD_YOU)
