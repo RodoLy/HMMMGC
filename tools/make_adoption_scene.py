@@ -170,17 +170,17 @@ ENTRANCES = {
 WALKING = 1  # built-in 75's last argument, as Eve_music00 walks the player in
 CAMERA_ARRIVES_FROM = (7.5, 7.0, 35.0)  # Eve_music00's first shot of the spring
 CAMERA_COMES_IN_SECONDS = 4.0
-# The baby appears in the player's arms: before the chest, as the birth scenes show a baby held (Eve_child:
-# the nurse holds it at the height of 1), a little lower for the player.
-BABY_IN_ARMS = (7.0, 0.7, 12.7)
-# The magic that brings it: the wedding's sparkles (effect 139, Eve_rm01), around the player's arms.
+# The baby appears by magic at the feet of the one who brings it: below the Goddess's rock, or before the
+# sprite.
+BABY_APPEARS = {"goddess": (7.5, 0.0, 3.9), "sprite": (7.5, 0.0, 10.0)}
+# The magic that brings it: the wedding's sparkles (effect 139, Eve_rm01), around where it appears.
 MAGIC_SPARKLE_EFFECT = 139
-MAGIC_SPARKLES = (
-    (7.0, 1.0, 12.6),
-    (7.4, 1.4, 12.7),
-    (6.6, 0.6, 12.6),
-    (7.0, 1.6, 12.8),
-    (7.2, 0.8, 12.5),
+MAGIC_SPARKLE_OFFSETS = (
+    (0.0, 0.4, 0.0),
+    (0.4, 0.8, 0.1),
+    (-0.4, 0.3, 0.0),
+    (0.0, 1.0, 0.2),
+    (0.2, 0.5, -0.1),
 )
 # Who casts it: the Goddess raises her hands (motion 1, as she does at the wedding); a sprite does its dance.
 MAGIC_MOTIONS = {GODDESS: 1, SPRITE: 6}
@@ -436,23 +436,24 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     say(scene, WELCOME)
     say(scene, WATCHED)
     say(scene, A_BABY)
-    # Magic: the Goddess (or the sprite) casts it, and the baby appears in the player's arms among sparkles,
-    # seen close, from the Goddess's side, as the wedding shows the couple.
+    # Magic: the Goddess (or the sprite) casts it, and the baby appears at the visitor's feet among sparkles.
     casts_magic(scene, guest)
-    scene.builtin(83, *CAMERA_ON_THE_COUPLE_LOOKS_AT)
-    scene.builtin(80, *CAMERA_ON_THE_COUPLE_STANDS_AT)
-    wait(scene, 0.5)
     for friend in friends:
         react(scene, friend)
-    for sparkle in MAGIC_SPARKLES:
-        scene.builtin(90, MAGIC_SPARKLE_EFFECT, *(float(value) for value in sparkle))
+    baby_at = BABY_APPEARS[visitor]
+    for offset in MAGIC_SPARKLE_OFFSETS:
+        scene.builtin(90, MAGIC_SPARKLE_EFFECT, *(float(a + b) for a, b in zip(baby_at, offset)))
         wait(scene, 0.1)
-    place(scene, BABY, BABY_IN_ARMS, PLAYER_TURN)
+    place(scene, BABY, baby_at, FACING_SOUTH)
     motion(scene, BABY, 0)
     wait(scene, 1)
     motion(scene, guest, 0)
     for friend in friends:
         motion(scene, friend, 0)
+    # The couple, close, from the Goddess's side, as the wedding shows them.
+    scene.builtin(83, *CAMERA_ON_THE_COUPLE_LOOKS_AT)
+    scene.builtin(80, *CAMERA_ON_THE_COUPLE_STANDS_AT)
+    wait(scene, 0.5)
     say(scene, WOULD_YOU)
     motion(scene, SPOUSE, 6)  # happy
     scene.builtin(77, *actor(SPOUSE), 137)  # a heart
