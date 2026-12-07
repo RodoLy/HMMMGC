@@ -122,7 +122,11 @@ SPOUSE_PLACEHOLDER = 0x3F
 # Actors: a type (1 a character, 8 the baby) and a character number, as the birth scenes create them.
 PLAYER = (1, 121)
 GODDESS = (1, 47)
-SPRITE = (1, 42)  # the first of the three Harvest Sprites (42 to 44)
+SPRITE = (1, 42)  # the first of the three Harvest Sprites (42 to 44), who speaks
+# The other two sprites, who come with the first one, as the three come together to the Goddess's
+# spring in the game's scenes (the wedding, Eve_music00), and react as they do there: with an emote over
+# the head (built-in 77) and a motion of their own (79), 169 and 3 for one, 141 and 4 for the other.
+SPRITE_FRIENDS = {(1, 43): (169, 3), (1, 44): (141, 4)}
 BABY = (8, 45)
 SPOUSE = (1, "spouse")
 # Who brings the baby: the Harvest Goddess once she is awake (the event Eve_mega02 has been seen), and one
@@ -145,6 +149,8 @@ FACING_NORTH = 180
 PLACES = {
     "goddess": (7.5, 1.1, 2.75),
     "sprite": (7.5, 0.0, 3.2),
+    (1, 43): (6.6, 0.0, 3.5),
+    (1, 44): (8.4, 0.0, 3.5),
     PLAYER: (6.3, 0.0, 4.8),
     SPOUSE: (8.7, 0.0, 4.8),
 }
@@ -191,6 +197,13 @@ def say(scene: Assembler, message: int) -> None:
 
 def motion(scene: Assembler, who: tuple[int, int | str], number: int) -> None:
     scene.builtin(79, *actor(who), number)
+
+
+def react(scene: Assembler, friend: tuple[int, int]) -> None:
+    """One of the two other sprites: its emote over the head and its motion, as in the wedding."""
+    emote, number = SPRITE_FRIENDS[friend]
+    scene.builtin(77, *actor(friend), emote)
+    motion(scene, friend, number)
 
 
 def walk_to(scene: Assembler, who: tuple[int, int | str], where: tuple[float, float, float]) -> None:
@@ -331,7 +344,8 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     scene.op(ENTER, 7)
     # The spring, with the player, the spouse, the visitor and the baby (70, 71 for each, 68).
     scene.builtin(70, SPRING)
-    actors = (PLAYER, SPOUSE, guest, BABY)
+    friends = tuple(SPRITE_FRIENDS) if visitor == "sprite" else ()
+    actors = (PLAYER, SPOUSE, guest, *friends, BABY)
     for who in actors:
         scene.builtin(71, *actor(who))
     scene.builtin(68)
@@ -345,6 +359,8 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     place(scene, PLAYER, ENTRANCES[PLAYER], FACING_NORTH)
     place(scene, SPOUSE, ENTRANCES[SPOUSE], FACING_NORTH)
     place(scene, guest, PLACES[visitor], FACING_SOUTH)
+    for friend in friends:
+        place(scene, friend, PLACES[friend], FACING_SOUTH)
     place(scene, BABY, BABY_HIDDEN, FACING_SOUTH)
     scene.builtin(92, 1)
     scene.builtin(133, 0, 0, 0)
@@ -375,7 +391,11 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     # The baby comes into sight before the visitor.
     place(scene, BABY, BABY_SHOWN, FACING_SOUTH)
     motion(scene, BABY, 0)
+    for friend in friends:
+        react(scene, friend)
     camera_glides_to(scene, CAMERA_CLOSER, CAMERA_CLOSER_SECONDS)
+    for friend in friends:
+        motion(scene, friend, 0)
     wait(scene, 0.5)
     say(scene, WOULD_YOU)
     motion(scene, SPOUSE, 6)  # happy
@@ -390,9 +410,13 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     say(scene, LOVELY_NAME)
     motion(scene, PLAYER, 6)
     motion(scene, SPOUSE, 6)
+    for friend in friends:
+        react(scene, friend)
     say(scene, SPOUSE_THANKS)
     motion(scene, PLAYER, 0)
     motion(scene, SPOUSE, 0)
+    for friend in friends:
+        motion(scene, friend, 0)
     wait(scene, 1)
 
     # The musical note of the birth, here at the spring, where the player is in sight. (The birth scenes
