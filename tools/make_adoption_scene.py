@@ -122,7 +122,9 @@ SPOUSE_PLACEHOLDER = 0x3F
 # Actors: a type (1 a character, 8 the baby) and a character number, as the birth scenes create them.
 PLAYER = (1, 121)
 GODDESS = (1, 47)
-SPRITE = (1, 42)  # the first of the three Harvest Sprites (42 to 44)
+SPRITE = (1, 42)  # the first of the three Harvest Sprites (42 to 44), who speaks
+# The other two sprites, who come with it, as the three come together to the spring in the game's scenes.
+SPRITE_FRIENDS = ((1, 43), (1, 44))
 BABY = (8, 45)
 SPOUSE = (1, "spouse")
 # Who brings the baby: the Harvest Goddess once she is awake (the event Eve_mega02 has been seen), and one
@@ -145,6 +147,8 @@ FACING_NORTH = 180
 PLACES = {
     "goddess": (7.5, 1.1, 2.75),
     "sprite": (7.5, 0.0, 3.2),
+    (1, 43): (6.6, 0.0, 3.5),
+    (1, 44): (8.4, 0.0, 3.5),
     PLAYER: (6.3, 0.0, 4.8),
     SPOUSE: (8.7, 0.0, 4.8),
 }
@@ -303,7 +307,8 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     scene.op(ENTER, 7)
     # The spring, with the player, the spouse, the visitor and the baby (70, 71 for each, 68).
     scene.builtin(70, SPRING)
-    actors = (PLAYER, SPOUSE, guest, BABY)
+    friends = SPRITE_FRIENDS if visitor == "sprite" else ()
+    actors = (PLAYER, SPOUSE, guest, *friends, BABY)
     for who in actors:
         scene.builtin(71, *actor(who))
     scene.builtin(68)
@@ -316,6 +321,8 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     place(scene, PLAYER, PLACES[PLAYER], FACING_NORTH)
     place(scene, SPOUSE, PLACES[SPOUSE], FACING_NORTH)
     place(scene, guest, PLACES[visitor], FACING_SOUTH)
+    for friend in friends:
+        place(scene, friend, PLACES[friend], FACING_SOUTH)
     place(scene, BABY, BABY_HIDDEN, FACING_SOUTH)
     scene.builtin(92, 1)
     scene.builtin(133, 0, 0, 0)
