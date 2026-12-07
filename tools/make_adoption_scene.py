@@ -173,8 +173,23 @@ CAMERA_COMES_IN_SECONDS = 4.0
 BABY_SHOWN = (7.5, 0.0, 12.1)  # before the couple, between them and the sprites
 BABY_HIDDEN = (7.5, -100.0, 3.9)  # out of sight, until the visitor shows the baby
 # The spring's light, as Eve_mega03 sets it: 159(1, 3), and 156 for each of the spring's parts.
-SPRING_LIGHT = (1, 3)
+# The spring as the wedding sets it up (Eve_rm01), all of it: its backdrop (178), its light (159), the parts
+# of the place (156, 157) and the ones around the path (158 shows them, 160 puts them in place). With only
+# the first nine parts, as the first adoption scene had, the close shot of the couple showed black behind.
+SPRING_BACKDROP = 180
+SPRING_LIGHT = (1, 1)
 SPRING_PARTS = tuple(range(9))
+SPRING_HIDDEN_PART = 9  # built-in 157, as the wedding has it
+SPRING_PATH_PARTS = (10, 12, 13, 15, 19, 21)
+SPRING_SHOWN_PARTS = (8, 7, 10, 12, 13, 15, 19, 21)
+SPRING_PART_PLACES = (
+    (10, 2.5, 0.1, 6.0),
+    (13, 1.5, 0.1, 7.0),
+    (15, 0.5, 0.1, 8.0),
+    (12, 13.0, 0.1, 6.0),
+    (19, 14.0, 0.1, 7.0),
+    (21, 15.0, 0.1, 8.0),
+)
 # The scene's camera, as Eve_mega03 sets its own: 92(1) and 133(0, 0, 0) take the camera from the player,
 # then it stands at a point (80) and looks at another (83). Here it stands to the south, a little above the
 # people, and looks at the visitor: the scene is seen from the front, the couple on each side.
@@ -357,12 +372,20 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     for who in actors:
         scene.builtin(71, *actor(who))
     scene.builtin(68)
+    scene.builtin(178, SPRING_BACKDROP)
     for who in actors:
         scene.builtin(153, *actor(who))
         scene.builtin(151, *actor(who))
     scene.builtin(159, *SPRING_LIGHT)
     for part in SPRING_PARTS:
         scene.builtin(156, part)
+    scene.builtin(157, SPRING_HIDDEN_PART)
+    for part in SPRING_PATH_PARTS:
+        scene.builtin(156, part)
+    for part in SPRING_SHOWN_PARTS:
+        scene.builtin(158, part, 1)
+    for part, *where in SPRING_PART_PLACES:
+        scene.builtin(160, part, *where)
     # The couple comes in at the south of the spring, the camera far away.
     place(scene, PLAYER, ENTRANCES[PLAYER], FACING_NORTH)
     place(scene, SPOUSE, ENTRANCES[SPOUSE], FACING_NORTH)
