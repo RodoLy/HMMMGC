@@ -272,7 +272,9 @@ bool draw_resolution_menu(settings::Settings& settings) {
 bool draw_picture_menu(settings::Settings& settings) {
     bool changed = false;
     if (ImGui::BeginMenu(text(Text::PictureSection))) {
-        changed |= flag_item(settings, settings::FULLSCREEN, Text::Fullscreen);
+#if !defined(__ANDROID__)
+        changed |= flag_item(settings, settings::FULLSCREEN, Text::Fullscreen);  // a phone's is always
+#endif
         changed |= flag_item(settings, settings::WIDESCREEN, Text::Widescreen);
         const int rate = settings.one_of(settings::FRAME_RATE, settings::FRAME_RATES);
         const std::string rate_title = std::string(text(Text::FrameRate)) + ": " + std::to_string(rate) + "###rate";

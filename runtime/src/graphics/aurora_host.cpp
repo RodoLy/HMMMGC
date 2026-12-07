@@ -14,6 +14,7 @@
 #include "graphics/map_draw_range.h"
 #include "graphics/shadow_range.h"
 #include "in_game_menu.h"
+#include "input/active_controller.h"
 #include "input/touch_buttons.h"
 #include "launcher_overlay.h"
 #include "player_folder.h"
@@ -162,7 +163,13 @@ void initialize() {
     // A 16:9 window for the widescreen picture: as tall as the 4:3 one, and wider.
     config.windowWidth = camera_view::widescreen() ? WIDESCREEN_WINDOW_WIDTH : WINDOW_WIDTH;
     config.windowHeight = WINDOW_HEIGHT;
+#if defined(__ANDROID__)
+    // A phone always plays on the whole screen, over Android's bars of the time and the battery: the
+    // launcher has no full-screen option there, so the setting stayed off and the bars stayed.
+    config.startFullscreen = true;
+#else
     config.startFullscreen = g_display_options.fullscreen;
+#endif
     config.logCallback = log_from_aurora;
     config.logLevel = LOG_INFO;
     // The game's memory belongs to the runtime (guest_memory.h); aurora needs none of its own.
@@ -241,6 +248,7 @@ bool process_events() {
         } else if (event->type == AURORA_SDL_EVENT) {
             touch_buttons::handle_event(event->sdl);
             in_game_menu::handle_event(event->sdl);
+            active_controller::handle_event(event->sdl);
         } else if (event->type == AURORA_WINDOW_RESIZED) {
             const AuroraWindowSize& size = event->windowSize;
             camera_view::set_window_size(size.width, size.height);
