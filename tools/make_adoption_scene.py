@@ -148,6 +148,19 @@ PLACES = {
     PLAYER: (6.3, 0.0, 4.8),
     SPOUSE: (8.7, 0.0, 4.8),
 }
+# Where the couple comes in, at the south of the spring, and the camera that watches them walk to their
+# places: as Eve_music00 brings the player in (from z 21, with the camera far to the south), the couple
+# walks up the path while the camera comes closer, to the scene's own framing.
+ENTRANCES = {
+    PLAYER: (7.0, 0.1, 21.0),
+    SPOUSE: (8.0, 0.1, 21.8),
+}
+WALKING = 1  # built-in 75's last argument, as Eve_music00 walks the player in
+CAMERA_ARRIVES_FROM = (7.5, 7.0, 35.0)  # Eve_music00's first shot of the spring
+CAMERA_COMES_IN_SECONDS = 4.0
+# When the visitor shows the baby, the camera comes closer to the family.
+CAMERA_CLOSER = (7.5, 3.2, 12.5)
+CAMERA_CLOSER_SECONDS = 2.0
 BABY_SHOWN = (7.5, 0.0, 3.9)
 BABY_HIDDEN = (7.5, -100.0, 3.9)  # out of sight, until the visitor shows the baby
 # The spring's light, as Eve_mega03 sets it: 159(1, 3), and 156 for each of the spring's parts.
@@ -178,6 +191,21 @@ def say(scene: Assembler, message: int) -> None:
 
 def motion(scene: Assembler, who: tuple[int, int | str], number: int) -> None:
     scene.builtin(79, *actor(who), number)
+
+
+def walk_to(scene: Assembler, who: tuple[int, int | str], where: tuple[float, float, float]) -> None:
+    """Built-in 75: the character walks to (x, z); 76 waits until it is there."""
+    scene.builtin(75, *actor(who), float(where[0]), float(where[2]), WALKING)
+
+
+def arrive(scene: Assembler, who: tuple[int, int | str]) -> None:
+    scene.builtin(76, *actor(who))
+
+
+def camera_glides_to(scene: Assembler, where: tuple[float, float, float], seconds: float) -> None:
+    """Built-in 87: the camera moves to `where` over `seconds`, looking at the same point; 85 waits for it."""
+    scene.builtin(87, *(float(value) for value in where), float(seconds))
+    scene.builtin(85)
 
 
 def wait(scene: Assembler, seconds: float) -> None:
@@ -313,20 +341,30 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     scene.builtin(159, *SPRING_LIGHT)
     for part in SPRING_PARTS:
         scene.builtin(156, part)
-    place(scene, PLAYER, PLACES[PLAYER], FACING_NORTH)
-    place(scene, SPOUSE, PLACES[SPOUSE], FACING_NORTH)
+    # The couple comes in at the south of the spring, the camera far away.
+    place(scene, PLAYER, ENTRANCES[PLAYER], FACING_NORTH)
+    place(scene, SPOUSE, ENTRANCES[SPOUSE], FACING_NORTH)
     place(scene, guest, PLACES[visitor], FACING_SOUTH)
     place(scene, BABY, BABY_HIDDEN, FACING_SOUTH)
     scene.builtin(92, 1)
     scene.builtin(133, 0, 0, 0)
     scene.builtin(83, *CAMERA_LOOKS_AT)
-    scene.builtin(80, *CAMERA_STANDS_AT)
+    scene.builtin(80, *CAMERA_ARRIVES_FROM)
     scene.builtin(171, SPRING_MUSIC)
     scene.builtin(102, 0, 0)
     scene.builtin(105, 0, 0, 60)
     scene.builtin(65)
     scene.builtin(67)
-    wait(scene, 1)
+    wait(scene, 0.5)
+    # They walk up to the visitor while the camera comes in to the scene's framing.
+    walk_to(scene, PLAYER, PLACES[PLAYER])
+    walk_to(scene, SPOUSE, PLACES[SPOUSE])
+    camera_glides_to(scene, CAMERA_STANDS_AT, CAMERA_COMES_IN_SECONDS)
+    arrive(scene, PLAYER)
+    arrive(scene, SPOUSE)
+    place(scene, PLAYER, PLACES[PLAYER], FACING_NORTH)
+    place(scene, SPOUSE, PLACES[SPOUSE], FACING_NORTH)
+    wait(scene, 0.5)
 
     scene.builtin(77, *actor(PLAYER), 1)  # "!"
     scene.builtin(77, *actor(SPOUSE), 1)
@@ -337,7 +375,8 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     # The baby comes into sight before the visitor.
     place(scene, BABY, BABY_SHOWN, FACING_SOUTH)
     motion(scene, BABY, 0)
-    wait(scene, 1)
+    camera_glides_to(scene, CAMERA_CLOSER, CAMERA_CLOSER_SECONDS)
+    wait(scene, 0.5)
     say(scene, WOULD_YOU)
     motion(scene, SPOUSE, 6)  # happy
     scene.builtin(77, *actor(SPOUSE), 137)  # a heart
