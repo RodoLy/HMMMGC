@@ -59,6 +59,7 @@
 
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "hm_mm_mod.h"
@@ -697,9 +698,22 @@ static void change_the_spouse_word(CPUState* cpu, uint32_t file)
 
 /* ---- The adoption ---- */
 
+/*
+ * For trying both scenes with one save: HM_MM_ADOPTION_VISITOR=goddess or =sprite in the environment of the
+ * game chooses who comes, whatever the save says. Unset (as players have it), the save decides.
+ */
+#define ADOPTION_VISITOR_VARIABLE "HM_MM_ADOPTION_VISITOR"
+
 /* Who brings the baby: the Harvest Goddess once she is awake (the event Eve_mega02 has started), else a sprite. */
 static AdoptionVisitor visitor_of_the_adoption(CPUState* cpu, uint32_t save_data)
 {
+    const char* chosen = getenv(ADOPTION_VISITOR_VARIABLE);
+    if (chosen != NULL && strcmp(chosen, "goddess") == 0) {
+        return ADOPTION_BY_THE_GODDESS;
+    }
+    if (chosen != NULL && strcmp(chosen, "sprite") == 0) {
+        return ADOPTION_BY_THE_SPRITE;
+    }
     return is_bit_set(cpu, save_data + STARTED_EVENTS_OFFSET, EVENT_THE_GODDESS_WAKES_UP) ? ADOPTION_BY_THE_GODDESS
                                                                                          : ADOPTION_BY_THE_SPRITE;
 }
