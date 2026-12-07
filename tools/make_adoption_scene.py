@@ -170,7 +170,20 @@ ENTRANCES = {
 WALKING = 1  # built-in 75's last argument, as Eve_music00 walks the player in
 CAMERA_ARRIVES_FROM = (7.5, 7.0, 35.0)  # Eve_music00's first shot of the spring
 CAMERA_COMES_IN_SECONDS = 4.0
-BABY_SHOWN = (7.5, 0.0, 12.1)  # before the couple, between them and the sprites
+# The baby appears in the player's arms: before the chest, as the birth scenes show a baby held (Eve_child:
+# the nurse holds it at the height of 1), a little lower for the player.
+BABY_IN_ARMS = (7.0, 0.7, 12.7)
+# The magic that brings it: the wedding's sparkles (effect 139, Eve_rm01), around the player's arms.
+MAGIC_SPARKLE_EFFECT = 139
+MAGIC_SPARKLES = (
+    (7.0, 1.0, 12.6),
+    (7.4, 1.4, 12.7),
+    (6.6, 0.6, 12.6),
+    (7.0, 1.6, 12.8),
+    (7.2, 0.8, 12.5),
+)
+# Who casts it: the Goddess raises her hands (motion 1, as she does at the wedding); a sprite does its dance.
+MAGIC_MOTIONS = {GODDESS: 1, SPRITE: 6}
 BABY_HIDDEN = (7.5, -100.0, 3.9)  # out of sight, until the visitor shows the baby
 # The spring's light, as Eve_mega03 sets it: 159(1, 3), and 156 for each of the spring's parts.
 # The spring as the wedding sets it up (Eve_rm01), all of it: its backdrop (178), its light (159), the parts
@@ -219,6 +232,10 @@ def say(scene: Assembler, message: int) -> None:
 
 def motion(scene: Assembler, who: tuple[int, int | str], number: int) -> None:
     scene.builtin(79, *actor(who), number)
+
+
+def casts_magic(scene: Assembler, visitor: tuple[int, int]) -> None:
+    motion(scene, visitor, MAGIC_MOTIONS[visitor])
 
 
 def react(scene: Assembler, friend: tuple[int, int]) -> None:
@@ -398,14 +415,14 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     scene.builtin(83, *CAMERA_LOOKS_AT)
     scene.builtin(80, *CAMERA_ARRIVES_FROM)
     scene.builtin(171, SPRING_MUSIC)
+    # They are already walking when the picture comes in, so that nobody stands waiting at the entrance.
+    walk_to(scene, PLAYER, PLACES[PLAYER])
+    walk_to(scene, SPOUSE, PLACES[SPOUSE])
     scene.builtin(102, 0, 0)
     scene.builtin(105, 0, 0, 60)
     scene.builtin(65)
     scene.builtin(67)
-    wait(scene, 0.5)
     # They walk up to the visitor while the camera comes in to the scene's framing.
-    walk_to(scene, PLAYER, PLACES[PLAYER])
-    walk_to(scene, SPOUSE, PLACES[SPOUSE])
     camera_glides_to(scene, CAMERA_STANDS_AT, CAMERA_COMES_IN_SECONDS)
     arrive(scene, PLAYER)
     arrive(scene, SPOUSE)
@@ -419,18 +436,23 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     say(scene, WELCOME)
     say(scene, WATCHED)
     say(scene, A_BABY)
-    # The baby comes into sight before the visitor.
-    place(scene, BABY, BABY_SHOWN, FACING_SOUTH)
-    motion(scene, BABY, 0)
-    for friend in friends:
-        react(scene, friend)
-    wait(scene, 1)
-    for friend in friends:
-        motion(scene, friend, 0)
-    # The couple, close, from the Goddess's side, as the wedding shows them.
+    # Magic: the Goddess (or the sprite) casts it, and the baby appears in the player's arms among sparkles,
+    # seen close, from the Goddess's side, as the wedding shows the couple.
+    casts_magic(scene, guest)
     scene.builtin(83, *CAMERA_ON_THE_COUPLE_LOOKS_AT)
     scene.builtin(80, *CAMERA_ON_THE_COUPLE_STANDS_AT)
     wait(scene, 0.5)
+    for friend in friends:
+        react(scene, friend)
+    for sparkle in MAGIC_SPARKLES:
+        scene.builtin(90, MAGIC_SPARKLE_EFFECT, *(float(value) for value in sparkle))
+        wait(scene, 0.1)
+    place(scene, BABY, BABY_IN_ARMS, PLAYER_TURN)
+    motion(scene, BABY, 0)
+    wait(scene, 1)
+    motion(scene, guest, 0)
+    for friend in friends:
+        motion(scene, friend, 0)
     say(scene, WOULD_YOU)
     motion(scene, SPOUSE, 6)  # happy
     scene.builtin(77, *actor(SPOUSE), 137)  # a heart
