@@ -122,11 +122,7 @@ SPOUSE_PLACEHOLDER = 0x3F
 # Actors: a type (1 a character, 8 the baby) and a character number, as the birth scenes create them.
 PLAYER = (1, 121)
 GODDESS = (1, 47)
-SPRITE = (1, 42)  # the first of the three Harvest Sprites (42 to 44), who speaks
-# The other two sprites, who come with the first one, as the three come together to the Goddess's
-# spring in the game's scenes (the wedding, Eve_music00), and react as they do there: with an emote over
-# the head (built-in 77) and a motion of their own (79), 169 and 3 for one, 141 and 4 for the other.
-SPRITE_FRIENDS = {(1, 42): (169, 6), (1, 43): (169, 3), (1, 44): (141, 4)}
+SPRITE = (1, 42)  # the first of the three Harvest Sprites (42 to 44)
 BABY = (8, 45)
 SPOUSE = (1, "spouse")
 # Who brings the baby: the Harvest Goddess once she is awake (the event Eve_mega02 has been seen), and one
@@ -146,72 +142,22 @@ FACING_NORTH = 180
 # Places at the spring (built-in 73: x, y, z), as Eve_dream00 places the Goddess and her sprites: the
 # Goddess where her statue stands, over the upper terrace, a sprite before it, and the couple on the terrace
 # below, where the sprites stand in that dream.
-# As at the wedding (Eve_rm01): the Goddess on her rock, the three sprites in a row before her, and the
-# couple on the path, side by side.
 PLACES = {
     "goddess": (7.5, 1.1, 2.75),
-    "sprite": (7.5, 0.0, 9.0),
-    (1, 42): (7.5, 0.0, 9.0),
-    (1, 43): (6.5, 0.0, 9.5),
-    (1, 44): (8.5, 0.0, 9.5),
-    PLAYER: (7.0, 0.0, 13.0),
-    SPOUSE: (8.0, 0.0, 13.0),
+    "sprite": (7.5, 0.0, 3.2),
+    PLAYER: (6.3, 0.0, 4.8),
+    SPOUSE: (8.7, 0.0, 4.8),
 }
-# Both facing the Goddess (north), as the couple stands at the wedding (Eve_rm01: 180).
-PLAYER_TURN = FACING_NORTH
-SPOUSE_TURN = FACING_NORTH
-# Where the couple comes in, at the south of the spring, and the camera that watches them walk to their
-# places: as Eve_music00 brings the player in (from z 21, with the camera far to the south), the couple
-# walks up the path while the camera comes closer, to the scene's own framing.
-ENTRANCES = {
-    PLAYER: (7.0, 0.1, 21.0),
-    SPOUSE: (8.0, 0.1, 21.8),
-}
-WALKING = 1  # built-in 75's last argument, as Eve_music00 walks the player in
-CAMERA_ARRIVES_FROM = (7.5, 7.0, 35.0)  # Eve_music00's first shot of the spring
-CAMERA_COMES_IN_SECONDS = 4.0
-# The baby appears by magic at the feet of the one who brings it: below the Goddess's rock, or before the
-# sprite.
-BABY_APPEARS = {"goddess": (7.5, 0.0, 3.9), "sprite": (7.5, 0.0, 10.0)}
-# The magic that brings it: the wedding's sparkles (effect 139, Eve_rm01), around where it appears.
-MAGIC_SPARKLE_EFFECT = 139
-MAGIC_SPARKLE_OFFSETS = (
-    (0.0, 0.4, 0.0),
-    (0.4, 0.8, 0.1),
-    (-0.4, 0.3, 0.0),
-    (0.0, 1.0, 0.2),
-    (0.2, 0.5, -0.1),
-)
-# Who casts it: the Goddess raises her hands (motion 1, as she does at the wedding); a sprite does its dance.
-MAGIC_MOTIONS = {GODDESS: 1, SPRITE: 6}
+BABY_SHOWN = (7.5, 0.0, 3.9)
 BABY_HIDDEN = (7.5, -100.0, 3.9)  # out of sight, until the visitor shows the baby
 # The spring's light, as Eve_mega03 sets it: 159(1, 3), and 156 for each of the spring's parts.
-# The spring as the wedding sets it up (Eve_rm01), all of it: its backdrop (178), its light (159), the parts
-# of the place (156, 157) and the ones around the path (158 shows them, 160 puts them in place). With only
-# the first nine parts, as the first adoption scene had, the close shot of the couple showed black behind.
-SPRING_BACKDROP = 180
-SPRING_LIGHT = (1, 1)
+SPRING_LIGHT = (1, 3)
 SPRING_PARTS = tuple(range(9))
-SPRING_HIDDEN_PART = 9  # built-in 157, as the wedding has it
-SPRING_PATH_PARTS = (10, 12, 13, 15, 19, 21)
-SPRING_SHOWN_PARTS = (8, 7, 10, 12, 13, 15, 19, 21)
-SPRING_PART_PLACES = (
-    (10, 2.5, 0.1, 6.0),
-    (13, 1.5, 0.1, 7.0),
-    (15, 0.5, 0.1, 8.0),
-    (12, 13.0, 0.1, 6.0),
-    (19, 14.0, 0.1, 7.0),
-    (21, 15.0, 0.1, 8.0),
-)
 # The scene's camera, as Eve_mega03 sets its own: 92(1) and 133(0, 0, 0) take the camera from the player,
 # then it stands at a point (80) and looks at another (83). Here it stands to the south, a little above the
 # people, and looks at the visitor: the scene is seen from the front, the couple on each side.
-# Behind the couple, over the path: the couple, the sprites and the Goddess in sight.
-CAMERA_STANDS_AT = (7.5, 4.0, 20.0)
-CAMERA_LOOKS_AT = (7.5, 1.5, 9.0)
-# The wedding's close shot of the couple, from the Goddess's side (Eve_rm01's hearts).
-CAMERA_ON_THE_COUPLE_LOOKS_AT = (7.5, 1.3, 13.0)
-CAMERA_ON_THE_COUPLE_STANDS_AT = (7.5, 2.0, 6.5)
+CAMERA_STANDS_AT = (7.5, 5.0, 20.5)
+CAMERA_LOOKS_AT = (7.5, 2.9, 3.8)
 
 # Window styles of built-in 167, as the birth scenes use them: 2 for a character of the scene.
 WINDOW_OF_A_CHARACTER = 2
@@ -232,32 +178,6 @@ def say(scene: Assembler, message: int) -> None:
 
 def motion(scene: Assembler, who: tuple[int, int | str], number: int) -> None:
     scene.builtin(79, *actor(who), number)
-
-
-def casts_magic(scene: Assembler, visitor: tuple[int, int]) -> None:
-    motion(scene, visitor, MAGIC_MOTIONS[visitor])
-
-
-def react(scene: Assembler, friend: tuple[int, int]) -> None:
-    """One of the two other sprites: its emote over the head and its motion, as in the wedding."""
-    emote, number = SPRITE_FRIENDS[friend]
-    scene.builtin(77, *actor(friend), emote)
-    motion(scene, friend, number)
-
-
-def walk_to(scene: Assembler, who: tuple[int, int | str], where: tuple[float, float, float]) -> None:
-    """Built-in 75: the character walks to (x, z); 76 waits until it is there."""
-    scene.builtin(75, *actor(who), float(where[0]), float(where[2]), WALKING)
-
-
-def arrive(scene: Assembler, who: tuple[int, int | str]) -> None:
-    scene.builtin(76, *actor(who))
-
-
-def camera_glides_to(scene: Assembler, where: tuple[float, float, float], seconds: float) -> None:
-    """Built-in 87: the camera moves to `where` over `seconds`, looking at the same point; 85 waits for it."""
-    scene.builtin(87, *(float(value) for value in where), float(seconds))
-    scene.builtin(85)
 
 
 def wait(scene: Assembler, seconds: float) -> None:
@@ -383,52 +303,30 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     scene.op(ENTER, 7)
     # The spring, with the player, the spouse, the visitor and the baby (70, 71 for each, 68).
     scene.builtin(70, SPRING)
-    # The three sprites always come; when one of them is the visitor, the other two are its friends.
-    friends = tuple(sprite for sprite in SPRITE_FRIENDS if sprite != guest)
-    actors = (PLAYER, SPOUSE, guest, *friends, BABY)
+    actors = (PLAYER, SPOUSE, guest, BABY)
     for who in actors:
         scene.builtin(71, *actor(who))
     scene.builtin(68)
-    scene.builtin(178, SPRING_BACKDROP)
     for who in actors:
         scene.builtin(153, *actor(who))
         scene.builtin(151, *actor(who))
     scene.builtin(159, *SPRING_LIGHT)
     for part in SPRING_PARTS:
         scene.builtin(156, part)
-    scene.builtin(157, SPRING_HIDDEN_PART)
-    for part in SPRING_PATH_PARTS:
-        scene.builtin(156, part)
-    for part in SPRING_SHOWN_PARTS:
-        scene.builtin(158, part, 1)
-    for part, *where in SPRING_PART_PLACES:
-        scene.builtin(160, part, *where)
-    # The couple comes in at the south of the spring, the camera far away.
-    place(scene, PLAYER, ENTRANCES[PLAYER], FACING_NORTH)
-    place(scene, SPOUSE, ENTRANCES[SPOUSE], FACING_NORTH)
+    place(scene, PLAYER, PLACES[PLAYER], FACING_NORTH)
+    place(scene, SPOUSE, PLACES[SPOUSE], FACING_NORTH)
     place(scene, guest, PLACES[visitor], FACING_SOUTH)
-    for friend in friends:
-        place(scene, friend, PLACES[friend], FACING_SOUTH)
     place(scene, BABY, BABY_HIDDEN, FACING_SOUTH)
     scene.builtin(92, 1)
     scene.builtin(133, 0, 0, 0)
     scene.builtin(83, *CAMERA_LOOKS_AT)
-    scene.builtin(80, *CAMERA_ARRIVES_FROM)
+    scene.builtin(80, *CAMERA_STANDS_AT)
     scene.builtin(171, SPRING_MUSIC)
-    # They are already walking when the picture comes in, so that nobody stands waiting at the entrance.
-    walk_to(scene, PLAYER, PLACES[PLAYER])
-    walk_to(scene, SPOUSE, PLACES[SPOUSE])
     scene.builtin(102, 0, 0)
     scene.builtin(105, 0, 0, 60)
     scene.builtin(65)
     scene.builtin(67)
-    # They walk up to the visitor while the camera comes in to the scene's framing.
-    camera_glides_to(scene, CAMERA_STANDS_AT, CAMERA_COMES_IN_SECONDS)
-    arrive(scene, PLAYER)
-    arrive(scene, SPOUSE)
-    place(scene, PLAYER, PLACES[PLAYER], PLAYER_TURN)
-    place(scene, SPOUSE, PLACES[SPOUSE], SPOUSE_TURN)
-    wait(scene, 0.5)
+    wait(scene, 1)
 
     scene.builtin(77, *actor(PLAYER), 1)  # "!"
     scene.builtin(77, *actor(SPOUSE), 1)
@@ -436,24 +334,10 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     say(scene, WELCOME)
     say(scene, WATCHED)
     say(scene, A_BABY)
-    # Magic: the Goddess (or the sprite) casts it, and the baby appears at the visitor's feet among sparkles.
-    casts_magic(scene, guest)
-    for friend in friends:
-        react(scene, friend)
-    baby_at = BABY_APPEARS[visitor]
-    for offset in MAGIC_SPARKLE_OFFSETS:
-        scene.builtin(90, MAGIC_SPARKLE_EFFECT, *(float(a + b) for a, b in zip(baby_at, offset)))
-        wait(scene, 0.1)
-    place(scene, BABY, baby_at, FACING_SOUTH)
+    # The baby comes into sight before the visitor.
+    place(scene, BABY, BABY_SHOWN, FACING_SOUTH)
     motion(scene, BABY, 0)
     wait(scene, 1)
-    motion(scene, guest, 0)
-    for friend in friends:
-        motion(scene, friend, 0)
-    # The couple, close, from the Goddess's side, as the wedding shows them.
-    scene.builtin(83, *CAMERA_ON_THE_COUPLE_LOOKS_AT)
-    scene.builtin(80, *CAMERA_ON_THE_COUPLE_STANDS_AT)
-    wait(scene, 0.5)
     say(scene, WOULD_YOU)
     motion(scene, SPOUSE, 6)  # happy
     scene.builtin(77, *actor(SPOUSE), 137)  # a heart
@@ -467,13 +351,9 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     say(scene, LOVELY_NAME)
     motion(scene, PLAYER, 6)
     motion(scene, SPOUSE, 6)
-    for friend in friends:
-        react(scene, friend)
     say(scene, SPOUSE_THANKS)
     motion(scene, PLAYER, 0)
     motion(scene, SPOUSE, 0)
-    for friend in friends:
-        motion(scene, friend, 0)
     wait(scene, 1)
 
     # The musical note of the birth, here at the spring, where the player is in sight. (The birth scenes
