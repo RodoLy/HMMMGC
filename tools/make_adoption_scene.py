@@ -211,6 +211,7 @@ def wait(scene: Assembler, seconds: float) -> None:
 # The magic of the wedding (Eve_rm01): a burst of sparkles (effect 139), a tenth of a second apart,
 # around the place of the baby, who comes into sight in the middle of it.
 SPARKLES = 139
+SPARKLES_LAST = 2.0  # seconds, so that the baby comes when the magic is over
 SPARKLES_AROUND = ((0.0, 1.0, -0.1), (0.0, 0.0, 0.0), None, (0.5, 1.0, 0.0), (0.0, 2.0, 0.1), None,
                    (-0.5, 0.5, 0.0))
 
@@ -400,7 +401,7 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     say(scene, A_BABY)
     # The baby comes into sight before the visitor, with a burst of magic.
     magic_sparkles(scene, BABY_SHOWN[visitor])
-    wait(scene, 0.3)
+    wait(scene, SPARKLES_LAST)
     place(scene, BABY, BABY_SHOWN[visitor], FACING_SOUTH)
     motion(scene, BABY, 0)
     wait(scene, 1)
