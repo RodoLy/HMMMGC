@@ -206,6 +206,21 @@ def wait(scene: Assembler, seconds: float) -> None:
     scene.builtin(6, float(seconds))
 
 
+# The magic of the wedding (Eve_rm01): a burst of sparkles (effect 139), a tenth of a second apart,
+# around the place of the baby, who comes into sight in the middle of it.
+SPARKLES = 139
+SPARKLES_AROUND = ((0.0, 1.0, -0.1), (0.0, 0.0, 0.0), None, (0.5, 1.0, 0.0), (0.0, 2.0, 0.1), None,
+                   (-0.5, 0.5, 0.0))
+
+
+def magic_sparkles(scene: Assembler, where: tuple[float, float, float]) -> None:
+    for offset in SPARKLES_AROUND:
+        if offset is None:
+            wait(scene, 0.1)
+            continue
+        scene.builtin(90, SPARKLES, *(round(w + o, 2) for w, o in zip(where, offset)))
+
+
 def sprites_cheer(scene: Assembler) -> None:
     for who, (bubble, pose) in SPRITE_CHEERS.items():
         scene.builtin(77, *actor(who), bubble)
@@ -381,7 +396,9 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     say(scene, WELCOME)
     say(scene, WATCHED)
     say(scene, A_BABY)
-    # The baby comes into sight before the visitor.
+    # The baby comes into sight before the visitor, with a burst of magic.
+    magic_sparkles(scene, BABY_SHOWN[visitor])
+    wait(scene, 0.3)
     place(scene, BABY, BABY_SHOWN[visitor], FACING_SOUTH)
     motion(scene, BABY, 0)
     wait(scene, 1)
