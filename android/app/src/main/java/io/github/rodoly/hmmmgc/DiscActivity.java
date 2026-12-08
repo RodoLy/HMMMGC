@@ -28,6 +28,7 @@ import java.io.OutputStream;
  */
 public class DiscActivity extends Activity {
     private static final int CHOOSE_DISC = 1;
+    private static final String RL_SESSION = "RL_SESSION";
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private TextView message;
@@ -125,7 +126,14 @@ public class DiscActivity extends Activity {
     }
 
     private void startTheGame() {
-        startActivity(new Intent(this, GameActivity.class));
+        Intent game = new Intent(this, GameActivity.class);
+        // RecompLauncher opens this activity with RL_SESSION, which the game's achievements read
+        // from SDL's activity (runtime/src/achievements.h): it goes on to the game.
+        String session = getIntent().getStringExtra(RL_SESSION);
+        if (session != null) {
+            game.putExtra(RL_SESSION, session);
+        }
+        startActivity(game);
         finish();
     }
 }

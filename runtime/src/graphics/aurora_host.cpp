@@ -2,6 +2,7 @@
 
 #include "graphics/aurora_host.h"
 
+#include "achievements.h"
 #include "audio/audio_output.h"
 #include "controls_editor.h"
 #include "game_clock.h"
@@ -206,6 +207,9 @@ void present_frame() {
     in_game_menu::draw();
     frame_interpolation::schedule_frame();
     aurora_end_frame();
+    // The rules of RecompLauncher's achievements, once per frame of the game (the frames in
+    // between are aurora's, from its render thread).
+    achievements::frame();
     count_frame();
     process_events();
     if (in_game_menu::quit_requested()) {

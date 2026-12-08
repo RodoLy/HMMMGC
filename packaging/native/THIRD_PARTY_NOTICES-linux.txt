@@ -34,6 +34,14 @@ gráficos, controles y memory card de la GameCube sobre WebGPU
   builder/kit
   License: MIT (licenses/aurora-LICENSE.txt). https://github.com/encounter/aurora
 
+Recomp Achievements (rl-achievements): RecompLauncher's achievements / los logros
+de RecompLauncher, with rcheevos and cJSON inside it / con rcheevos y cJSON
+  builder/kit
+  License: Recomp Achievements License 1.0, free for any game / gratis para
+  cualquier juego (licenses/RecompAchievements-LICENSE.txt); rcheevos: MIT
+  (licenses/rcheevos-LICENSE.txt); cJSON: MIT (licenses/cJSON-LICENSE.txt).
+  https://github.com/elripalda/RecompAchievements
+
 Dawn (WebGPU)
   builder/kit/lib (libwebgpu_dawn.a)
   License: BSD-3-Clause (licenses/Dawn-LICENSE.txt).

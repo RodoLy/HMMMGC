@@ -12,6 +12,7 @@
 // passes (CARDFileInfo, CARDStat) are in its memory and byte order, so they are copied
 // field by field.
 
+#include "achievements.h"
 #include "graphics/aurora_host.h"
 #include "guest_memory.h"
 #include "native_functions.h"
@@ -260,7 +261,13 @@ int32_t CARDReadNative(uint32_t file_info_address, uint32_t buffer_address, int3
         return CARD_RESULT_FATAL_ERROR;
     }
     const CARDFileInfo file_info = read_file_info(file_info_address);
-    return CARDRead(&file_info, buffer, length, offset);
+    const int32_t result = CARDRead(&file_info, buffer, length, offset);
+    // The game reads the card when it loads a save (the diary): RecompLauncher's achievements
+    // count unlocks right after it as Casual (achievements.h).
+    if (result == CARD_RESULT_READY) {
+        achievements::save_read();
+    }
+    return result;
 }
 PPC_NATIVE_OVERRIDE(8018E358, CARDReadNative, int32_t,
                     (uint32_t file_info_address, uint32_t buffer_address, int32_t length, int32_t offset),

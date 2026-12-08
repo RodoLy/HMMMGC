@@ -135,7 +135,8 @@ jobs:
             -DWIICOMPILED_DIR="$WIICOMPILED_DIRECTORY" -DTRANSLATED_GAME_DIR="$GITHUB_WORKSPACE/runtime/kit/stub_game" \
             -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DAURORA_USE_SYSTEM_DEPENDENCIES=OFF \
             -DBUILD_SHARED_LIBS=OFF -DFT_DISABLE_BZIP2=ON \
-            -DAURORA_SDL3_LIBUSB=OFF -DAURORA_SDL3_PROVIDER=vendor -DAURORA_SDL3_LINKAGE=static
+            -DAURORA_SDL3_LIBUSB=OFF -DAURORA_SDL3_PROVIDER=vendor -DAURORA_SDL3_LINKAGE=static \
+            -DHMMM_PACKAGE_VERSION="$VERSION"
           cmake --build build/runtime-kit
 
       - name: Make the runtime kit
@@ -178,6 +179,10 @@ jobs:
           done
           cp "$WIICOMPILED_DIRECTORY/LICENSE" "$licenses/WiiCompiled-LICENSE.txt"
           cp "$WIICOMPILED_DIRECTORY/aurora-main/LICENSE" "$licenses/aurora-LICENSE.txt"
+          rl_achievements=third_party/rl_achievements
+          cp "$rl_achievements/LICENSE" "$licenses/RecompAchievements-LICENSE.txt"
+          cp "$rl_achievements/sdk/third_party/rcheevos/LICENSE" "$licenses/rcheevos-LICENSE.txt"
+          cp "$rl_achievements/sdk/third_party/cjson/LICENSE" "$licenses/cJSON-LICENSE.txt"
           cp shared/fonts/OFL.txt "$licenses/RoundedMplus1c-OFL.txt"
           cp launcher/fonts/OFL-Baloo2.txt "$licenses/Baloo2-OFL.txt"
           cp launcher/fonts/OFL-Dosis.txt "$licenses/Dosis-OFL.txt"

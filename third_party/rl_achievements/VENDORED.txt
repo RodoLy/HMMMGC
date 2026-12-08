@@ -1,0 +1,12 @@
+Recomp Achievements SDK (rl-achievements), RecompLauncher's achievements
+https://github.com/elripalda/RecompAchievements
+Commit 89f4c47bbf52bdb0e786273b970b51e8d3a5c075
+
+Its sdk/ folder without the tests, with its LICENSE and README.md, unchanged.
+The runtime builds it with runtime/CMakeLists.txt (RL_ACH_RETROACHIEVEMENTS off)
+and uses it in runtime/src/achievements.cpp. To update it, copy the new sdk/
+over this one (again without sdk/tests) and write the new commit here.
+
+La carpeta sdk/ sin las pruebas, con su LICENSE y su README.md, sin cambios.
+El runtime la compila (runtime/CMakeLists.txt) y la usa en
+runtime/src/achievements.cpp.

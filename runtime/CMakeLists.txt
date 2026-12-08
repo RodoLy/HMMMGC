@@ -151,6 +151,15 @@ FetchContent_Declare(nlohmann_json
 FetchContent_MakeAvailable(nlohmann_json)
 include("${CMAKE_CURRENT_SOURCE_DIR}/../shared/shared.cmake")
 
+# RecompLauncher's achievements (src/achievements.h): the Recomp Achievements SDK, in
+# third_party/rl_achievements (its own license, free for any game; rcheevos and cJSON inside it
+# are MIT). Only RecompLauncher's achievements: not the SDK's RetroAchievements part.
+set(RL_ACH_RETROACHIEVEMENTS OFF CACHE BOOL "" FORCE)
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../third_party/rl_achievements/sdk"
+                 "${CMAKE_BINARY_DIR}/rl_achievements" EXCLUDE_FROM_ALL SYSTEM)
+# The version of the package, which the game tells RecompLauncher (the launcher records the same).
+set(HMMM_PACKAGE_VERSION "dev" CACHE STRING "the version of the package")
+
 # The game's mods (mods/), compiled in: each one is the same C file that ModernGekko loads
 # as a library, built here against a stand-in of ModernGekko's mod ABI (mod_api/). The
 # translated code must be marked for the same list of mods (tools/insert_mod_hooks.py,
@@ -222,7 +231,10 @@ target_compile_options(hmmm-native PRIVATE ${strict_floating_point} -Wall -Wextr
 # translated, on the emulated registers), so nothing configures aurora's: it answers the
 # GPU's 640x528, the same as for any mode of the game.
 target_link_libraries(hmmm-native PRIVATE translated_game wiicompiled_isa_helpers aurora::core aurora::gx aurora::vi
-                                          aurora::pad aurora::card imgui nlohmann_json::nlohmann_json)
+                                          aurora::pad aurora::card imgui nlohmann_json::nlohmann_json
+                                          rl_achievements)
+set_property(SOURCE src/achievements.cpp APPEND PROPERTY COMPILE_DEFINITIONS
+             HMMM_PACKAGE_VERSION="${HMMM_PACKAGE_VERSION}")
 if(WIN32)
     # VirtualAlloc2 and MapViewOfFile3 (guest_memory.cpp), and the stack walk of the crash
     # reports. The C++ runtime is linked in, so that the program only needs Windows' DLLs.

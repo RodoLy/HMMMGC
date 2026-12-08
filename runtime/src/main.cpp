@@ -12,6 +12,7 @@
 //                    [--user-folder <folder>] [--settings <settings.json>] and the player's options
 //                    (player_options.h), which are otherwise read from settings.json.
 
+#include "achievements.h"
 #include "audio/audio_output.h"
 #include "console_boot.h"
 #include "crop_grid.h"
@@ -222,6 +223,10 @@ int main(int argc, char** argv) {
         setenv(settings::CHEATS_VARIABLE, cheats.c_str(), 1);
 #endif
         native_mods::load(&enabled_mods);
+        // RecompLauncher's achievements (achievements.h): a cheat that runs makes them Casual.
+        const bool cheats_running =
+            !cheats.empty() && std::ranges::find(enabled_mods, settings::CHEATS_MOD) != enabled_mods.end();
+        achievements::start(cheats_running);
 
         CpuContext& cpu = GetPersistentCpuContext();
         console_boot::prepare_cpu(cpu);

@@ -170,6 +170,10 @@ jobs:
           done
           cp "$WIICOMPILED_DIRECTORY/LICENSE" "$licenses/WiiCompiled-LICENSE.txt"
           cp "$WIICOMPILED_DIRECTORY/aurora-main/LICENSE" "$licenses/aurora-LICENSE.txt"
+          rl_achievements=third_party/rl_achievements
+          cp "$rl_achievements/LICENSE" "$licenses/RecompAchievements-LICENSE.txt"
+          cp "$rl_achievements/sdk/third_party/rcheevos/LICENSE" "$licenses/rcheevos-LICENSE.txt"
+          cp "$rl_achievements/sdk/third_party/cjson/LICENSE" "$licenses/cJSON-LICENSE.txt"
           ls -l "$licenses"
 
       - name: Assemble the package

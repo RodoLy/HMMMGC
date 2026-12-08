@@ -179,6 +179,20 @@ scenes may start). They are kept in `settings.json`, under `cheats`, and the `ch
   </tr>
 </table>
 
+### Recomp Achievements
+
+When you start the game from [RecompLauncher](https://recomplauncher.com), it has
+[Recomp Achievements](https://recomplauncher.com/achievements), RecompLauncher's achievements
+(not RetroAchievements): the unlock shows in RecompLauncher as you play, and it keeps them on your
+profile. The list of achievements is written on recomplauncher.com, so it can grow without a new
+version of the game. Started from the package's own launcher, the game has none, and nothing
+changes.
+
+The cheats count: with one of the Cheats tab on, what you unlock
+counts as Casual instead of going on the leaderboards (it is kept all the same). The picture, the
+sound, the frames per second, the HD textures, the controls, the turbo and the mods, those of quality of life
+and those of the story, do not change that.
+
 ## Screenshots
 
 <table>
@@ -533,6 +547,11 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before contributing.
 - [DolRecomp](https://github.com/ExpansionPak/DolRecomp) and
   [ModernGekko](https://github.com/ExpansionPak/ModernGekko): the first
   playable recompilation of the game.
+- [Recomp Achievements](https://github.com/elripalda/RecompAchievements):
+  RecompLauncher's achievements, with
+  [rcheevos](https://github.com/RetroAchievements/rcheevos) and
+  [cJSON](https://github.com/DaveGamble/cJSON) inside it
+  ([third_party/rl_achievements](third_party/rl_achievements)).
 - [SDL](https://www.libsdl.org/), [Dear ImGui](https://github.com/ocornut/imgui),
   [nod](https://github.com/encounter/nod),
   [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) and the fonts Baloo 2,
@@ -547,6 +566,9 @@ is in [LICENSE](LICENSE). It is the license of WiiCompiled and ModernGekko and
 is compatible with those of DolRecomp and Dolphin. The patches in `patches/`
 modify files derived from Dolphin that are GPL-2.0-or-later and are offered
 under those same terms.
+The Recomp Achievements SDK in `third_party/rl_achievements` keeps its own
+license ([LICENSE](third_party/rl_achievements/LICENSE)), which lets a GPL
+game use it under the GPL.
 
 This is a fan project, not affiliated with Natsume, Marvelous or Nintendo.
 *Harvest Moon: Magical Melody* was developed by Marvelous Interactive and
