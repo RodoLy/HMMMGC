@@ -154,7 +154,9 @@ PLACES = {
     PLAYER: (6.3, 0.0, 4.8),
     SPOUSE: (8.7, 0.0, 4.8),
 }
-BABY_SHOWN = {"goddess": (7.5, 0.0, 3.9), "sprite": (7.5, 0.0, 10.6)}  # before the one who brings it
+# With the sprites, on the flowers behind them (where Eve_dream00 has the sprites), in sight over the
+# couple's heads.
+BABY_SHOWN = {"goddess": (7.5, 0.0, 3.9), "sprite": (7.5, 0.0, 5.5)}  # before the one who brings it
 # With the sprites, the couple stands south of them on the path, as Eve_mega02 has the player (z 14).
 COUPLE_WITH_THE_SPRITES = {PLAYER: (7.0, 0.0, 13.0), SPOUSE: (8.0, 0.0, 13.0)}
 # The Goddess as stone: the spring's part 9, the statue, on her rock (Eve_mega02: 156(9), its light 159(9,
