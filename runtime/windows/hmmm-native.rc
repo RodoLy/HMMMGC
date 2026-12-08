@@ -1,2 +1,6 @@
-// The runtime's Windows resources: its application manifest (resource 1, type 24).
+// The runtime's Windows resources: its application manifest (resource 1, type 24) and the game's
+// icon, the launcher's musical note in a bubble (launcher/windows/launcher.ico, made by
+// tools/make_launcher_icon.py). Windows shows the first icon of the program in Explorer and on the
+// taskbar, and SDL gives it to the game's window.
 1 24 "hmmm-native.manifest"
+1 ICON "../../launcher/windows/launcher.ico"

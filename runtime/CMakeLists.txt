@@ -240,8 +240,11 @@ if(WIN32)
     # reports. The C++ runtime is linked in, so that the program only needs Windows' DLLs.
     target_link_libraries(hmmm-native PRIVATE onecore dbghelp)
     target_link_options(hmmm-native PRIVATE -static)
-    # The manifest: UTF-8 as the program's code page, for paths with any letter.
+    # The manifest: UTF-8 as the program's code page, for paths with any letter; and the game's
+    # icon, the launcher's own, on the .exe and the window.
     target_sources(hmmm-native PRIVATE windows/hmmm-native.rc)
+    set_source_files_properties(windows/hmmm-native.rc PROPERTIES OBJECT_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/windows/hmmm-native.manifest;${CMAKE_CURRENT_SOURCE_DIR}/../launcher/windows/launcher.ico")
 elseif(ANDROID)
     # The system's log (for the crash reports' frames), and the native window and assets.
     target_link_libraries(hmmm-native PRIVATE log android)
