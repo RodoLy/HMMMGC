@@ -159,6 +159,10 @@ BABY_SHOWN = {"goddess": (7.5, 0.0, 3.9), "sprite": (7.5, 0.0, 10.6)}  # before 
 COUPLE_WITH_THE_SPRITES = {PLAYER: (7.0, 0.0, 13.0), SPOUSE: (8.0, 0.0, 13.0)}
 # The Goddess as stone: the spring's part 9, the statue, on her rock (Eve_mega02: 156(9), its light 159(9,
 # 0), and 160 to put it in place). The first sprite scene left it out, so the rock stood empty.
+# The sprites' joy, as at the wedding (Eve_rm01): a happy bubble (169, 141) and a pose (6, 3, 4) each,
+# and the one who speaks talks with its arms (motion 7, as in Eve_music00).
+SPRITE_TALKS = 7
+SPRITE_CHEERS = {SPRITE: (169, 6), (1, 43): (169, 3), (1, 44): (141, 4)}
 STATUE_PART = 9
 STATUE_LIGHT = (9, 0)
 STATUE_PLACE = (7.5, 1.0, 2.75)
@@ -200,6 +204,17 @@ def motion(scene: Assembler, who: tuple[int, int | str], number: int) -> None:
 
 def wait(scene: Assembler, seconds: float) -> None:
     scene.builtin(6, float(seconds))
+
+
+def sprites_cheer(scene: Assembler) -> None:
+    for who, (bubble, pose) in SPRITE_CHEERS.items():
+        scene.builtin(77, *actor(who), bubble)
+        motion(scene, who, pose)
+
+
+def sprites_calm(scene: Assembler) -> None:
+    for who in SPRITE_CHEERS:
+        motion(scene, who, 0)
 
 
 def where_the_player_is(scene: Assembler) -> None:
@@ -360,6 +375,9 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     scene.builtin(77, *actor(PLAYER), 1)  # "!"
     scene.builtin(77, *actor(SPOUSE), 1)
     wait(scene, 1)
+    if visitor == "sprite":
+        scene.builtin(77, *actor(SPRITE), 169)
+        motion(scene, SPRITE, SPRITE_TALKS)
     say(scene, WELCOME)
     say(scene, WATCHED)
     say(scene, A_BABY)
@@ -373,11 +391,19 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     scene.builtin(78, *actor(SPOUSE))
     say(scene, SPOUSE_ACCEPTS)
     motion(scene, SPOUSE, 0)
+    if visitor == "sprite":
+        sprites_cheer(scene)
     say(scene, NAME_IT)
+    if visitor == "sprite":
+        sprites_calm(scene)
     wait(scene, 0.5)
     scene.builtin(126, *NAME_THE_BABY)
     scene.builtin(127)
+    if visitor == "sprite":
+        sprites_cheer(scene)
     say(scene, LOVELY_NAME)
+    if visitor == "sprite":
+        sprites_calm(scene)
     motion(scene, PLAYER, 6)
     motion(scene, SPOUSE, 6)
     say(scene, SPOUSE_THANKS)
@@ -395,6 +421,9 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     scene.builtin(83, *camera_looks_at)
     scene.builtin(80, *camera_stands_at)
     wait(scene, 0.5)
+    if visitor == "sprite":
+        scene.builtin(77, *actor(SPRITE), 141)
+        motion(scene, SPRITE, SPRITE_TALKS)
     say(scene, A_CRIB)
     end_of_a_part(scene)
 
