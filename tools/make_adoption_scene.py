@@ -122,7 +122,9 @@ SPOUSE_PLACEHOLDER = 0x3F
 # Actors: a type (1 a character, 8 the baby) and a character number, as the birth scenes create them.
 PLAYER = (1, 121)
 GODDESS = (1, 47)
-SPRITE = (1, 42)  # the first of the three Harvest Sprites (42 to 44)
+SPRITE = (1, 42)  # the first of the three Harvest Sprites (42 to 44), who speaks
+# The other two sprites, who come with it, as the three come together to the spring in the game's scenes.
+SPRITE_FRIENDS = ((1, 43), (1, 44))
 BABY = (8, 45)
 SPOUSE = (1, "spouse")
 # Who brings the baby: the Harvest Goddess once she is awake (the event Eve_mega02 has been seen), and one
@@ -144,11 +146,28 @@ FACING_NORTH = 180
 # below, where the sprites stand in that dream.
 PLACES = {
     "goddess": (7.5, 1.1, 2.75),
-    "sprite": (7.5, 0.0, 3.2),
+    # While the Goddess is stone the three sprites stand where they always stand at the spring, in a row on
+    # the grass before her rock (Eve_mega02, the scene in which she wakes up).
+    "sprite": (7.5, 0.05, 9.0),
+    (1, 43): (6.5, 0.05, 9.5),
+    (1, 44): (8.5, 0.05, 9.5),
     PLAYER: (6.3, 0.0, 4.8),
     SPOUSE: (8.7, 0.0, 4.8),
 }
-BABY_SHOWN = (7.5, 0.0, 3.9)
+# With the sprites, on the flowers behind them (where Eve_dream00 has the sprites), in sight over the
+# couple's heads.
+BABY_SHOWN = {"goddess": (7.5, 0.0, 3.9), "sprite": (7.5, 0.0, 5.5)}  # before the one who brings it
+# With the sprites, the couple stands south of them on the path, as Eve_mega02 has the player (z 14).
+COUPLE_WITH_THE_SPRITES = {PLAYER: (7.0, 0.0, 13.0), SPOUSE: (8.0, 0.0, 13.0)}
+# The Goddess as stone: the spring's part 9, the statue, on her rock (Eve_mega02: 156(9), its light 159(9,
+# 0), and 160 to put it in place). The first sprite scene left it out, so the rock stood empty.
+# The sprites' joy, as at the wedding (Eve_rm01): a happy bubble (169, 141) and a pose (6, 3, 4) each,
+# and the one who speaks talks with its arms (motion 7, as in Eve_music00).
+SPRITE_TALKS = 7
+SPRITE_CHEERS = {SPRITE: (169, 6), (1, 43): (169, 3), (1, 44): (141, 4)}
+STATUE_PART = 9
+STATUE_LIGHT = (9, 0)
+STATUE_PLACE = (7.5, 1.0, 2.75)
 BABY_HIDDEN = (7.5, -100.0, 3.9)  # out of sight, until the visitor shows the baby
 # The spring's light, as Eve_mega03 sets it: 159(1, 3), and 156 for each of the spring's parts.
 SPRING_LIGHT = (1, 3)
@@ -158,6 +177,11 @@ SPRING_PARTS = tuple(range(9))
 # people, and looks at the visitor: the scene is seen from the front, the couple on each side.
 CAMERA_STANDS_AT = (7.5, 5.0, 20.5)
 CAMERA_LOOKS_AT = (7.5, 2.9, 3.8)
+# With the sprites the scene is further south, on the grass in front of the stone Goddess (where
+# Eve_music00 shows them): the camera stands higher than the couple's heads, so that the three
+# sprites, the baby and the statue behind them are all in sight.
+SPRITE_CAMERA_STANDS_AT = (7.5, 5.0, 19.5)
+SPRITE_CAMERA_LOOKS_AT = (7.5, 1.0, 9.5)
 
 # Window styles of built-in 167, as the birth scenes use them: 2 for a character of the scene.
 WINDOW_OF_A_CHARACTER = 2
@@ -182,6 +206,35 @@ def motion(scene: Assembler, who: tuple[int, int | str], number: int) -> None:
 
 def wait(scene: Assembler, seconds: float) -> None:
     scene.builtin(6, float(seconds))
+
+
+# The magic of the wedding (Eve_rm01): sparkles (effect 34) that come down, a little lower each time,
+# onto the place of the baby, who comes into sight when they reach the ground.
+SPARKLES = 34
+SPARKLES_FROM = 0.8
+SPARKLES_STEP = 0.1
+SPARKLES_APART = 0.2  # seconds
+SPARKLES_LAST = 0.2  # seconds after the lowest ones, before the baby comes
+
+
+def magic_sparkles(scene: Assembler, where: tuple[float, float, float]) -> None:
+    x, y, z = where
+    steps = round(SPARKLES_FROM / SPARKLES_STEP)
+    for step in range(steps, -1, -1):
+        scene.builtin(90, SPARKLES, x, round(y + step * SPARKLES_STEP, 2), z)
+        if step:
+            wait(scene, SPARKLES_APART)
+
+
+def sprites_cheer(scene: Assembler) -> None:
+    for who, (bubble, pose) in SPRITE_CHEERS.items():
+        scene.builtin(77, *actor(who), bubble)
+        motion(scene, who, pose)
+
+
+def sprites_calm(scene: Assembler) -> None:
+    for who in SPRITE_CHEERS:
+        motion(scene, who, 0)
 
 
 def where_the_player_is(scene: Assembler) -> None:
@@ -303,7 +356,8 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     scene.op(ENTER, 7)
     # The spring, with the player, the spouse, the visitor and the baby (70, 71 for each, 68).
     scene.builtin(70, SPRING)
-    actors = (PLAYER, SPOUSE, guest, BABY)
+    friends = SPRITE_FRIENDS if visitor == "sprite" else ()
+    actors = (PLAYER, SPOUSE, guest, *friends, BABY)
     for who in actors:
         scene.builtin(71, *actor(who))
     scene.builtin(68)
@@ -311,16 +365,26 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
         scene.builtin(153, *actor(who))
         scene.builtin(151, *actor(who))
     scene.builtin(159, *SPRING_LIGHT)
+    if visitor == "sprite":
+        scene.builtin(159, *STATUE_LIGHT)
     for part in SPRING_PARTS:
         scene.builtin(156, part)
-    place(scene, PLAYER, PLACES[PLAYER], FACING_NORTH)
-    place(scene, SPOUSE, PLACES[SPOUSE], FACING_NORTH)
+    if visitor == "sprite":
+        scene.builtin(156, STATUE_PART)
+        scene.builtin(160, STATUE_PART, *STATUE_PLACE)
+    couple = COUPLE_WITH_THE_SPRITES if visitor == "sprite" else PLACES
+    camera_stands_at = SPRITE_CAMERA_STANDS_AT if visitor == "sprite" else CAMERA_STANDS_AT
+    camera_looks_at = SPRITE_CAMERA_LOOKS_AT if visitor == "sprite" else CAMERA_LOOKS_AT
+    place(scene, PLAYER, couple[PLAYER], FACING_NORTH)
+    place(scene, SPOUSE, couple[SPOUSE], FACING_NORTH)
     place(scene, guest, PLACES[visitor], FACING_SOUTH)
+    for friend in friends:
+        place(scene, friend, PLACES[friend], FACING_SOUTH)
     place(scene, BABY, BABY_HIDDEN, FACING_SOUTH)
     scene.builtin(92, 1)
     scene.builtin(133, 0, 0, 0)
-    scene.builtin(83, *CAMERA_LOOKS_AT)
-    scene.builtin(80, *CAMERA_STANDS_AT)
+    scene.builtin(83, *camera_looks_at)
+    scene.builtin(80, *camera_stands_at)
     scene.builtin(171, SPRING_MUSIC)
     scene.builtin(102, 0, 0)
     scene.builtin(105, 0, 0, 60)
@@ -331,11 +395,16 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     scene.builtin(77, *actor(PLAYER), 1)  # "!"
     scene.builtin(77, *actor(SPOUSE), 1)
     wait(scene, 1)
+    if visitor == "sprite":
+        scene.builtin(77, *actor(SPRITE), 169)
+        motion(scene, SPRITE, SPRITE_TALKS)
     say(scene, WELCOME)
     say(scene, WATCHED)
     say(scene, A_BABY)
-    # The baby comes into sight before the visitor.
-    place(scene, BABY, BABY_SHOWN, FACING_SOUTH)
+    # The baby comes into sight before the visitor, with a burst of magic.
+    magic_sparkles(scene, BABY_SHOWN[visitor])
+    wait(scene, SPARKLES_LAST)
+    place(scene, BABY, BABY_SHOWN[visitor], FACING_SOUTH)
     motion(scene, BABY, 0)
     wait(scene, 1)
     say(scene, WOULD_YOU)
@@ -344,11 +413,19 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     scene.builtin(78, *actor(SPOUSE))
     say(scene, SPOUSE_ACCEPTS)
     motion(scene, SPOUSE, 0)
+    if visitor == "sprite":
+        sprites_cheer(scene)
     say(scene, NAME_IT)
+    if visitor == "sprite":
+        sprites_calm(scene)
     wait(scene, 0.5)
     scene.builtin(126, *NAME_THE_BABY)
     scene.builtin(127)
+    if visitor == "sprite":
+        sprites_cheer(scene)
     say(scene, LOVELY_NAME)
+    if visitor == "sprite":
+        sprites_calm(scene)
     motion(scene, PLAYER, 6)
     motion(scene, SPOUSE, 6)
     say(scene, SPOUSE_THANKS)
@@ -363,9 +440,12 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     scene.branch(CALL, "note")
     scene.builtin(92, 1)
     scene.builtin(133, 0, 0, 0)
-    scene.builtin(83, *CAMERA_LOOKS_AT)
-    scene.builtin(80, *CAMERA_STANDS_AT)
+    scene.builtin(83, *camera_looks_at)
+    scene.builtin(80, *camera_stands_at)
     wait(scene, 0.5)
+    if visitor == "sprite":
+        scene.builtin(77, *actor(SPRITE), 141)
+        motion(scene, SPRITE, SPRITE_TALKS)
     say(scene, A_CRIB)
     end_of_a_part(scene)
 
@@ -485,8 +565,7 @@ LINES: dict[str, dict[str, list[str]]] = {
     "sprite": {
         "e": [
             "Hi, you two, yeah! Welcome to the Harvest Goddess's spring, yeah!",
-            "The Harvest Goddess is still stone… But she always loved to see people who love "
-            "each other, yeah!",
+            "The Harvest Goddess always loves to see people who love each other, yeah!",
             "A baby came to the spring, yeah. A little one with no family to hold it.",
             "Your home is so full of love…|Would you raise this baby as your own, yeah?",
             "A baby… for us? Yes! We'll love this child with all our hearts!",
@@ -497,7 +576,7 @@ LINES: dict[str, dict[str, list[str]]] = {
         ],
         "s": [
             "¡Hola a los dos! ¡Bienvenidos al manantial de la Diosa Cosecha!",
-            "La Diosa Cosecha sigue siendo de piedra… Pero a ella le encanta ver a quienes se quieren.",
+            "¡A la Diosa Cosecha le encanta ver a quienes se quieren!",
             "Al manantial llegó un bebé. Un pequeño sin una familia que lo abrace.",
             "Su hogar está tan lleno de amor…|¿Querrían criar a este bebé como su hijo?",
             "¿Un bebé… para nosotros? ¡Sí! ¡Lo querremos con todo el corazón!",
@@ -508,8 +587,7 @@ LINES: dict[str, dict[str, list[str]]] = {
         ],
         "f": [
             "Bonjour, vous deux ! Bienvenue à la source de la déesse des récoltes !",
-            "La déesse des récoltes est encore pétrifiée… Mais elle a toujours aimé voir des "
-            "gens qui s'aiment.",
+            "La déesse des récoltes adore voir des gens qui s'aiment !",
             "Un bébé est arrivé à la source. Un petit sans famille pour le chérir.",
             "Votre foyer est si plein d'amour…|Voulez-vous élever ce bébé comme le vôtre ?",
             "Un bébé… pour nous ? Oui ! Nous l'aimerons de tout notre cœur !",
@@ -520,8 +598,7 @@ LINES: dict[str, dict[str, list[str]]] = {
         ],
         "g": [
             "Hallo, ihr beiden! Willkommen an der Quelle der Erntegöttin!",
-            "Die Erntegöttin ist noch aus Stein … Aber sie hat es immer geliebt, Menschen zu "
-            "sehen, die sich lieben.",
+            "Die Erntegöttin sieht so gern Menschen, die sich lieben!",
             "Ein Baby ist zur Quelle gekommen. Ein Kleines ohne Familie.",
             "Euer Zuhause ist so voller Liebe …|Wollt ihr dieses Baby als euer eigenes großziehen?",
             "Ein Baby … für uns? Ja! Wir werden es von ganzem Herzen lieben!",
@@ -532,7 +609,7 @@ LINES: dict[str, dict[str, list[str]]] = {
         ],
         "i": [
             "Ciao, voi due! Benvenuti alla sorgente della Dea delle messi!",
-            "La Dea delle messi è ancora di pietra… Ma ha sempre amato vedere chi si vuole bene.",
+            "La Dea delle messi adora vedere chi si vuole bene!",
             "Alla sorgente è arrivato un bimbo. Un piccolo senza una famiglia che lo abbracci.",
             "La vostra casa è così piena d'amore…|Vorreste crescere questo bimbo come vostro figlio?",
             "Un bimbo… per noi? Sì! Lo ameremo con tutto il cuore!",

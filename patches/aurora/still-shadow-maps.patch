@@ -1,0 +1,25 @@
+diff --git a/lib/gx/frame_interpolation.cpp b/lib/gx/frame_interpolation.cpp
+index a16be47..ba3036e 100644
+--- a/lib/gx/frame_interpolation.cpp
++++ b/lib/gx/frame_interpolation.cpp
+@@ -1567,9 +1567,18 @@ std::array<gfx::Range, MaxInterpolatedFrames> record_interpolation_draw(
+   }
+   // A skinned draw with no identity partner can still borrow sibling transforms at
+   // seal time, so stage copies whenever the previous frame held any palette.
++  // A camera with a very narrow field of view is a light's, drawing a shadow's depth map (one
++  // degree in Harvest Moon: Magical Melody, widened up to 8 when the zoom shows more of the
++  // ground; the game's own cameras are far wider). The draws that look that map up keep this frame's
++  // texture matrix in the frames in between, so the map has to stay this frame's too: drawn part of
++  // the way it no longer matches its lookup, and the shadows tremble while the camera moves. Those
++  // draws show as they are; the shadows still move with the ground they fall on.
++  constexpr float kNarrowestInterpolatedProjectionScale = 12.0f;  // about 9.5 degrees
++  const bool lightCamera = std::isfinite(projection[1][1]) &&
++                           std::abs(projection[1][1]) > kNarrowestInterpolatedProjectionScale;
+   const bool stageInterpolation =
+-      hasPreviousPartner ||
+-      (uniformLayout.indexedMatrices && s_previousFrameHasIndexedMatrices);
++      !lightCamera && (hasPreviousPartner ||
++                       (uniformLayout.indexedMatrices && s_previousFrameHasIndexedMatrices));
+   // A frame already split by a submitted prefix duplicates its slots instead of
+   // replaying, so staging copies for the resumed suffix would only waste space.
+   // Interpolated copies multiply uniform usage; past the staging budget the draw just presents uninterpolated.
