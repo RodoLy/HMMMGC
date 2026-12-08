@@ -499,7 +499,8 @@ de un mapa de profundidad que se dibuja desde la luz, con una cámara de 1 grado
 (`runtime/src/graphics/shadow_range.h`), y el suelo lo consulta con una matriz de textura que aurora
 no mezcla entre cuadros. aurora sí dibujaba el mapa a medio camino en los cuadros intermedios, así
 que dejaba de coincidir con su consulta y las sombras temblaban al caminar. Ahora los dibujos de una
-cámara así de cerrada (menos de unos 6 grados) salen tal cual en los cuadros intermedios.
+cámara así de cerrada (menos de unos 9.5 grados: con la cámara más lejana el runtime la abre hasta 8)
+salen tal cual en los cuadros intermedios.
 
 **Licencia:** MIT, como aurora. **Quitar:** `git apply -R`.
 
@@ -993,7 +994,7 @@ For the frames in between, after `snap-at-camera-cuts.patch`. The game's shadows
 map drawn from the light, with a 1-degree camera (`runtime/src/graphics/shadow_range.h`), and the
 ground looks it up with a texture matrix that aurora does not blend between frames. aurora did draw
 the map part of the way in the frames in between, so it no longer matched its lookup and the shadows
-trembled while walking. Now the draws of a camera that narrow (under about 6 degrees) show as they
-are in the frames in between.
+trembled while walking. Now the draws of a camera that narrow (under about 9.5 degrees: with the
+farther camera the runtime widens it up to 8) show as they are in the frames in between.
 
 **License:** MIT, like aurora. **Remove:** `git apply -R`.
