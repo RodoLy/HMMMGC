@@ -171,6 +171,11 @@ SPRING_PARTS = tuple(range(9))
 # people, and looks at the visitor: the scene is seen from the front, the couple on each side.
 CAMERA_STANDS_AT = (7.5, 5.0, 20.5)
 CAMERA_LOOKS_AT = (7.5, 2.9, 3.8)
+# With the sprites the scene is further south, on the grass in front of the stone Goddess (where
+# Eve_music00 shows them): the camera stands higher than the couple's heads, so that the three
+# sprites, the baby and the statue behind them are all in sight.
+SPRITE_CAMERA_STANDS_AT = (7.5, 5.0, 19.5)
+SPRITE_CAMERA_LOOKS_AT = (7.5, 1.0, 9.5)
 
 # Window styles of built-in 167, as the birth scenes use them: 2 for a character of the scene.
 WINDOW_OF_A_CHARACTER = 2
@@ -333,6 +338,8 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
         scene.builtin(156, STATUE_PART)
         scene.builtin(160, STATUE_PART, *STATUE_PLACE)
     couple = COUPLE_WITH_THE_SPRITES if visitor == "sprite" else PLACES
+    camera_stands_at = SPRITE_CAMERA_STANDS_AT if visitor == "sprite" else CAMERA_STANDS_AT
+    camera_looks_at = SPRITE_CAMERA_LOOKS_AT if visitor == "sprite" else CAMERA_LOOKS_AT
     place(scene, PLAYER, couple[PLAYER], FACING_NORTH)
     place(scene, SPOUSE, couple[SPOUSE], FACING_NORTH)
     place(scene, guest, PLACES[visitor], FACING_SOUTH)
@@ -341,8 +348,8 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     place(scene, BABY, BABY_HIDDEN, FACING_SOUTH)
     scene.builtin(92, 1)
     scene.builtin(133, 0, 0, 0)
-    scene.builtin(83, *CAMERA_LOOKS_AT)
-    scene.builtin(80, *CAMERA_STANDS_AT)
+    scene.builtin(83, *camera_looks_at)
+    scene.builtin(80, *camera_stands_at)
     scene.builtin(171, SPRING_MUSIC)
     scene.builtin(102, 0, 0)
     scene.builtin(105, 0, 0, 60)
@@ -385,8 +392,8 @@ def scene_script(visitor: str) -> tuple[bytes, list[int]]:
     scene.branch(CALL, "note")
     scene.builtin(92, 1)
     scene.builtin(133, 0, 0, 0)
-    scene.builtin(83, *CAMERA_LOOKS_AT)
-    scene.builtin(80, *CAMERA_STANDS_AT)
+    scene.builtin(83, *camera_looks_at)
+    scene.builtin(80, *camera_stands_at)
     wait(scene, 0.5)
     say(scene, A_CRIB)
     end_of_a_part(scene)
@@ -507,8 +514,7 @@ LINES: dict[str, dict[str, list[str]]] = {
     "sprite": {
         "e": [
             "Hi, you two, yeah! Welcome to the Harvest Goddess's spring, yeah!",
-            "The Harvest Goddess is still stone… But she always loved to see people who love "
-            "each other, yeah!",
+            "The Harvest Goddess always loves to see people who love each other, yeah!",
             "A baby came to the spring, yeah. A little one with no family to hold it.",
             "Your home is so full of love…|Would you raise this baby as your own, yeah?",
             "A baby… for us? Yes! We'll love this child with all our hearts!",
@@ -519,7 +525,7 @@ LINES: dict[str, dict[str, list[str]]] = {
         ],
         "s": [
             "¡Hola a los dos! ¡Bienvenidos al manantial de la Diosa Cosecha!",
-            "La Diosa Cosecha sigue siendo de piedra… Pero a ella le encanta ver a quienes se quieren.",
+            "¡A la Diosa Cosecha le encanta ver a quienes se quieren!",
             "Al manantial llegó un bebé. Un pequeño sin una familia que lo abrace.",
             "Su hogar está tan lleno de amor…|¿Querrían criar a este bebé como su hijo?",
             "¿Un bebé… para nosotros? ¡Sí! ¡Lo querremos con todo el corazón!",
@@ -530,8 +536,7 @@ LINES: dict[str, dict[str, list[str]]] = {
         ],
         "f": [
             "Bonjour, vous deux ! Bienvenue à la source de la déesse des récoltes !",
-            "La déesse des récoltes est encore pétrifiée… Mais elle a toujours aimé voir des "
-            "gens qui s'aiment.",
+            "La déesse des récoltes adore voir des gens qui s'aiment !",
             "Un bébé est arrivé à la source. Un petit sans famille pour le chérir.",
             "Votre foyer est si plein d'amour…|Voulez-vous élever ce bébé comme le vôtre ?",
             "Un bébé… pour nous ? Oui ! Nous l'aimerons de tout notre cœur !",
@@ -542,8 +547,7 @@ LINES: dict[str, dict[str, list[str]]] = {
         ],
         "g": [
             "Hallo, ihr beiden! Willkommen an der Quelle der Erntegöttin!",
-            "Die Erntegöttin ist noch aus Stein … Aber sie hat es immer geliebt, Menschen zu "
-            "sehen, die sich lieben.",
+            "Die Erntegöttin sieht so gern Menschen, die sich lieben!",
             "Ein Baby ist zur Quelle gekommen. Ein Kleines ohne Familie.",
             "Euer Zuhause ist so voller Liebe …|Wollt ihr dieses Baby als euer eigenes großziehen?",
             "Ein Baby … für uns? Ja! Wir werden es von ganzem Herzen lieben!",
@@ -554,7 +558,7 @@ LINES: dict[str, dict[str, list[str]]] = {
         ],
         "i": [
             "Ciao, voi due! Benvenuti alla sorgente della Dea delle messi!",
-            "La Dea delle messi è ancora di pietra… Ma ha sempre amato vedere chi si vuole bene.",
+            "La Dea delle messi adora vedere chi si vuole bene!",
             "Alla sorgente è arrivato un bimbo. Un piccolo senza una famiglia che lo abbracci.",
             "La vostra casa è così piena d'amore…|Vorreste crescere questo bimbo come vostro figlio?",
             "Un bimbo… per noi? Sì! Lo ameremo con tutto il cuore!",
