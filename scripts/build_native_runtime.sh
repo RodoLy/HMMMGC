@@ -30,6 +30,10 @@ readonly REPOSITORY_ROOT
 # ABI headers that the translated code and the runtime share.
 readonly WIICOMPILED_URL="https://github.com/patchzyy/wiicompiled.git"
 readonly WIICOMPILED_COMMIT="0d5c402d0366640a294bf9c699068299591f7eff"
+# aurora, which draws the picture: newer than the one that commit pins (33067e3), for its smoother
+# frame pacing and interpolation and its faster drawing. Its interface only grew since that one,
+# and patches/aurora/ is written against it. The package workflows read it from here too.
+readonly AURORA_COMMIT="ea13f1d06dfe1a1376c721c3063eb27006120e8f"
 
 readonly BUILD_DIRECTORY="$REPOSITORY_ROOT/build/native"
 readonly WIICOMPILED_DIRECTORY="${WIICOMPILED_DIR:-$BUILD_DIRECTORY/wiicompiled}"
@@ -66,10 +70,12 @@ fetch_wiicompiled() {
         git clone --filter=blob:none --no-checkout "$WIICOMPILED_URL" "$WIICOMPILED_DIRECTORY"
         git -C "$WIICOMPILED_DIRECTORY" checkout --quiet "$WIICOMPILED_COMMIT"
     fi
-    # aurora is a submodule of WiiCompiled, at the commit that WiiCompiled pins.
+    # aurora is a submodule of WiiCompiled, moved to AURORA_COMMIT.
     if [[ ! -f "$WIICOMPILED_DIRECTORY/aurora-main/CMakeLists.txt" ]]; then
-        step "Downloading WiiCompiled's aurora"
+        step "Downloading aurora $AURORA_COMMIT"
         git -C "$WIICOMPILED_DIRECTORY" submodule update --init aurora-main
+        git -C "$WIICOMPILED_DIRECTORY/aurora-main" fetch --quiet origin "$AURORA_COMMIT"
+        git -C "$WIICOMPILED_DIRECTORY/aurora-main" checkout --quiet "$AURORA_COMMIT"
     fi
 }
 

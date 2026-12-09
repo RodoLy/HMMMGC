@@ -1,8 +1,8 @@
 diff --git a/lib/gx/frame_interpolation.cpp b/lib/gx/frame_interpolation.cpp
-index 619717d..a16be47 100644
+index 9e5299f..b672016 100644
 --- a/lib/gx/frame_interpolation.cpp
 +++ b/lib/gx/frame_interpolation.cpp
-@@ -893,6 +893,10 @@ void finalize_frame_interpolation() noexcept {
+@@ -1059,6 +1059,10 @@ void finalize_frame_interpolation() noexcept {
    static std::vector<size_t> groupPreviousIndices;
    static std::vector<MatchEdge> edges;
    static std::unordered_map<uint64_t, std::vector<uint32_t>> gridCells;
@@ -13,7 +13,7 @@ index 619717d..a16be47 100644
    currentToPrevious.assign(s_currentFrameTransforms.size(), SIZE_MAX);
    previousMatched.assign(s_previousFrameTransforms.size(), 0);
    currentMatched.assign(s_currentFrameTransforms.size(), 0);
-@@ -952,6 +956,17 @@ void finalize_frame_interpolation() noexcept {
+@@ -1118,6 +1122,16 @@ void finalize_frame_interpolation() noexcept {
        // A unique draw has no identity ambiguity. Keep the conservative
        // interpolation fallback for malformed/non-finite matrices.
        if (groupPreviousIndices.size() == 1 && groupCurrentIndices.size() == 1) {
@@ -21,17 +21,16 @@ index 619717d..a16be47 100644
 +        const auto& currentTransform = s_currentFrameTransforms[groupCurrentIndices.front()].transform;
 +        if (!previousTransform.indexedMatrices && !currentTransform.indexedMatrices) {
 +          ++uniquePairs;
-+          const auto& before = previousTransform.position;
-+          const auto& after = currentTransform.position;
-+          if (moved_too_far_for_its_distance({before.m0.w(), before.m1.w(), before.m2.w()},
-+                                             {after.m0.w(), after.m1.w(), after.m2.w()})) {
++          // The same gate as a pair's (within_motion_gate): a camera that only turned, however
++          // fast, moves static draws little once its rotation is taken out, so it is no cut.
++          if (!within_motion_gate(previousTransform.position, currentTransform.position)) {
 +            ++uniquePairsTooFar;
 +          }
 +        }
          currentToPrevious[groupCurrentIndices.front()] = groupPreviousIndices.front();
          previousMatched[groupPreviousIndices.front()] = 1;
          currentMatched[groupCurrentIndices.front()] = 1;
-@@ -1109,6 +1124,17 @@ void finalize_frame_interpolation() noexcept {
+@@ -1271,6 +1285,17 @@ void finalize_frame_interpolation() noexcept {
    matchGroups(s_currentTransformIndices, s_previousTransformIndices, false);
    matchGroups(s_currentStableTransformIndices, s_previousStableTransformIndices, true);
  

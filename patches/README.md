@@ -347,8 +347,8 @@ del juego.
 **Probado** en la laptop con 60 fps: la cerca que aparecía y desaparecía y las
 plantas fantasma ya no salen. En Linux compila y el juego corre igual.
 
-**Versiones a las que se aplica:** aurora de WiiCompiled `0d5c402` (el
-submódulo `aurora-main`, `33067e3`), la que fija
+**Versiones a las que se aplica:** aurora `ea13f1d` (el submódulo `aurora-main` de
+WiiCompiled, movido a esa versión), la que fija `AURORA_COMMIT` en
 `scripts/build_native_runtime.sh`.
 
 **Licencia:** MIT, como aurora.
@@ -847,8 +847,8 @@ interpolated: the draw shows where it is in the game's frame.
 **Tried** on the laptop at 60 fps: the fence that appeared and disappeared and
 the ghost plants no longer show. On Linux it builds and the game runs as before.
 
-**Applies to:** WiiCompiled's aurora `0d5c402` (the `aurora-main` submodule,
-`33067e3`), the one `scripts/build_native_runtime.sh` pins.
+**Applies to:** aurora `ea13f1d` (WiiCompiled's `aurora-main` submodule, moved to that
+commit), the one `AURORA_COMMIT` in `scripts/build_native_runtime.sh` pins.
 
 **License:** MIT, like aurora.
 

@@ -91,7 +91,11 @@ jobs:
           [[ -n "$url" && -n "$commit" ]] || { echo "WiiCompiled's address or commit not found" >&2; exit 1; }
           git clone --filter=blob:none --no-checkout "$url" "$WIICOMPILED_DIRECTORY"
           git -C "$WIICOMPILED_DIRECTORY" checkout --quiet "$commit"
+          aurora=$(sed -n 's/^readonly AURORA_COMMIT="\([0-9a-f]\{40\}\)"$/\1/p' scripts/build_native_runtime.sh)
+          [[ -n "$aurora" ]] || { echo "aurora's commit not found" >&2; exit 1; }
           git -C "$WIICOMPILED_DIRECTORY" submodule update --init aurora-main
+          git -C "$WIICOMPILED_DIRECTORY/aurora-main" fetch --quiet origin "$aurora"
+          git -C "$WIICOMPILED_DIRECTORY/aurora-main" checkout --quiet "$aurora"
           for patch in patches/wiicompiled/*.patch; do
             git -C "$WIICOMPILED_DIRECTORY" apply "$GITHUB_WORKSPACE/$patch"
           done
