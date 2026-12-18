@@ -189,26 +189,7 @@ float hm_mm_far_camera_amount(void)
     return amount;
 }
 
-/* TEMPORARY: who asks where a point lands on the screen (fn_801B5858), each caller once. */
-#define SCREEN_POINT_FUNCTION DOLRECOMP_SYMBOL_fn_801B5858
-static uint32_t seen_callers[32];
-static unsigned int seen_count;
-static void note_the_caller(CPUState* cpu)
-{
-    unsigned int i;
-    for (i = 0; i < seen_count; ++i) {
-        if (seen_callers[i] == cpu->lr) {
-            return;
-        }
-    }
-    if (seen_count < 32) {
-        seen_callers[seen_count++] = cpu->lr;
-    }
-    HM_MM_LOG(MOD_ID, "TEMPORARY: fn_801B5858 called from 0x%08X", (unsigned int)cpu->lr);
-}
-
 static const ModernGekkoModHook hooks[] = {
-    RECOMP_HOOK(SCREEN_POINT_FUNCTION, note_the_caller),
     RECOMP_HOOK(CAMERA_UPDATE_FUNCTION, lend_the_game_a_step),
     RECOMP_HOOK_RETURN(CAMERA_UPDATE_FUNCTION, follow_the_d_pad),
 };

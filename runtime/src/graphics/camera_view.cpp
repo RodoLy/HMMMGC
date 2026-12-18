@@ -39,6 +39,13 @@ constexpr float ZOOM_REACHED = 0.002f;
 // zooming that projection would move the shadows. The game sets the viewport before the
 // projection of each pass.
 bool g_viewport_covers_screen = true;
+// The near plane past which a perspective projection is taken as the overlay's, not the scene's. After the
+// scene, before the 2D layer, the game draws some things in 3D over the picture with a projection of the
+// same field of view but a near plane at 10 (the scene's is at 1): the tools at the sides of the quick
+// tool bar (held with the C stick). They stand at fixed places of the screen, around the bar's 2D box,
+// which the zoom does not move either, so they keep the game's projection: zoomed, they shrank and drew
+// closer to the box. (For a perspective projection, entry 23 is about minus the near plane.)
+constexpr float OVERLAY_NEAR_PLANE = 5.f;
 // The smallest viewport taken as the screen (the game's is 640x448).
 constexpr float SCREEN_VIEWPORT_WIDTH = 600.f;
 constexpr float SCREEN_VIEWPORT_HEIGHT = 400.f;
@@ -213,8 +220,10 @@ void adjust_projection(float matrix[16], int type) {
     }
     // Rows 0 and 1 map the view's x and y to the screen: their scale and, for an
     // off-centre frustum, their offset change together, which keeps the frustum's centre.
-    g_applied_x_scale = screen_x_scale();
-    g_applied_y_scale = screen_y_scale();
+    // The overlay's projection gets the widescreen only.
+    const bool overlay = -matrix[11] > OVERLAY_NEAR_PLANE;
+    g_applied_x_scale = overlay ? g_four_thirds_in_window : screen_x_scale();
+    g_applied_y_scale = overlay ? 1.f : screen_y_scale();
     for (int column = 0; column < 4; ++column) {
         matrix[column] *= g_applied_x_scale;
         matrix[4 + column] *= g_applied_y_scale;
