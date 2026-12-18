@@ -504,6 +504,22 @@ salen tal cual en los cuadros intermedios.
 
 **Licencia:** MIT, como aurora. **Quitar:** `git apply -R`.
 
+### `aurora/unpair-unsure-copies.patch`
+
+Para los cuadros intermedios, después de `still-shadow-maps.patch`. aurora empareja cada copia de una
+misma figura con la del cuadro anterior que quede más cerca de donde esa copia estaría si siguiera
+moviéndose igual. Cuando la cámara arranca, se detiene o cambia de sentido (al acercar y alejar con
+la cruceta, al empezar o terminar un paso), todas las copias quedan lejos de esa predicción por un
+cuadro de movimiento, y las que están juntas (los troncos del rancho, los cuadros de tierra arada)
+podían quedar más cerca de la predicción de una vecina que de la suya: el cuadro intermedio las
+dibujaba a medio camino desde el lugar de la vecina, y parpadeaban, o la tierra se deslizaba un
+poco. A 30 FPS no pasaba. Ahora una copia cuya pareja no está claramente más cerca (a la mitad o
+menos) que la siguiente candidata no se empareja y sale tal cual en los cuadros intermedios. Dos
+candidatas en el mismo lugar (una figura dibujada dos veces ahí) no cuentan como duda, ni una pareja
+justo donde se predijo.
+
+**Licencia:** MIT, como aurora. **Quitar:** `git apply -R`.
+
 ---
 
 ## English
@@ -996,5 +1012,20 @@ ground looks it up with a texture matrix that aurora does not blend between fram
 the map part of the way in the frames in between, so it no longer matched its lookup and the shadows
 trembled while walking. Now the draws of a camera that narrow (under about 9.5 degrees: with the
 farther camera the runtime widens it up to 8) show as they are in the frames in between.
+
+**License:** MIT, like aurora. **Remove:** `git apply -R`.
+
+### `aurora/unpair-unsure-copies.patch`
+
+For the frames in between, after `still-shadow-maps.patch`. aurora pairs each copy of one mesh with
+the copy of the frame before that lies nearest to where it would be if it kept moving as it did.
+When the camera starts, stops or turns back (zooming in and out with the D-pad, a step that begins
+or ends), every copy is off from that prediction by one frame of movement, and copies that stand
+close together (the farm's stumps, the squares of tilled soil) could be nearer to a neighbour's
+prediction than to their own: the frame in between drew them on their way from the neighbour's
+place, and they flickered, or the soil slid a little. At 30 FPS it did not happen. Now a copy whose
+partner is not clearly nearer (half as far or less) than its next candidate is left unpaired and
+shows as it is in the frames in between. Two candidates at the same place (one mesh drawn twice
+there) are no doubt, nor is a partner right where it was predicted.
 
 **License:** MIT, like aurora. **Remove:** `git apply -R`.

@@ -1,0 +1,88 @@
+diff --git a/lib/gx/frame_interpolation.cpp b/lib/gx/frame_interpolation.cpp
+index 002c540..dd203b8 100644
+--- a/lib/gx/frame_interpolation.cpp
++++ b/lib/gx/frame_interpolation.cpp
+@@ -1059,6 +1059,13 @@ void finalize_frame_interpolation() noexcept {
+   static std::vector<size_t> groupPreviousIndices;
+   static std::vector<MatchEdge> edges;
+   static std::unordered_map<uint64_t, std::vector<uint32_t>> gridCells;
++  // The two nearest candidates of each draw of a group, for the check of unsure pairs below.
++  struct NearestCandidates {
++    float distance[2];
++    size_t index[2];
++  };
++  static std::vector<NearestCandidates> currentNearest;
++  static std::vector<NearestCandidates> previousNearest;
+   // The unique draws that paired up, and how many of them moved too far for their distance from
+   // the camera to be one thing moving: when most did, the camera cut (see after the matching).
+   size_t uniquePairs = 0;
+@@ -1272,10 +1279,69 @@ void finalize_frame_interpolation() noexcept {
+       std::sort(edges.begin(), edges.end(), [](const MatchEdge& lhs, const MatchEdge& rhs) {
+         return lhs.distance < rhs.distance;
+       });
++
++      // An unsure pair: a copy is matched against where it would be if it kept moving as it did
++      // (its prediction), and when the camera starts, stops or turns back (zooming in and out, a
++      // step that begins or ends), every copy is off from its prediction by one frame of that
++      // movement. Copies that stand close together (the stumps of a field, the squares of tilled
++      // soil) can then be nearer to a neighbour's prediction than to their own, and a frame in
++      // between draws each one on its way from the neighbour's place: they flicker, or the soil
++      // slides a little. When a draw's partner is not clearly nearer than its next candidate (at
++      // most half as far), the draw is left without a pair and shows where it is in this frame.
++      // Two candidates at the same place (one mesh drawn twice there) are not a doubt: either is
++      // right. Nor is a partner right where it was predicted.
++      constexpr float kSurelyHere = 1e-4f;          // squared: a hundredth of a unit
++      constexpr float kClearlyNearer = 4.0f;        // squared: twice as near
++      constexpr float kNoCandidate = std::numeric_limits<float>::infinity();
++      currentNearest.resize(s_currentFrameTransforms.size());
++      previousNearest.resize(s_previousFrameTransforms.size());
++      for (const size_t index : groupCurrentIndices) {
++        currentNearest[index] = {{kNoCandidate, kNoCandidate}, {SIZE_MAX, SIZE_MAX}};
++      }
++      for (const size_t index : groupPreviousIndices) {
++        previousNearest[index] = {{kNoCandidate, kNoCandidate}, {SIZE_MAX, SIZE_MAX}};
++      }
++      const auto noteCandidate = [](NearestCandidates& nearest, float distance, size_t index) {
++        if (nearest.index[0] == SIZE_MAX) {
++          nearest = {{distance, kNoCandidate}, {index, SIZE_MAX}};
++        } else if (nearest.index[1] == SIZE_MAX) {
++          nearest.distance[1] = distance;
++          nearest.index[1] = index;
++        }
++      };
++      for (const auto& edge : edges) {  // in order of distance: the first two are the nearest
++        noteCandidate(currentNearest[edge.current], edge.distance, edge.previous);
++        noteCandidate(previousNearest[edge.previous], edge.distance, edge.current);
++      }
++      const auto previousReference = [](size_t index) -> const Mat3x4<float>& {
++        const auto& entry = s_previousFrameTransforms[index];
++        return entry.hasPrediction ? entry.predictedPosition : entry.transform.position;
++      };
++      const auto currentReference = [](size_t index) -> const Mat3x4<float>& {
++        return s_currentFrameTransforms[index].transform.position;
++      };
++      // Whether, for a draw whose partner is `partner` at `distance`, another candidate is about
++      // as near: `reference` gives the candidates' places, to tell two at the same place apart.
++      const auto doubtful = [&](const NearestCandidates& nearest, size_t partner, float distance,
++                                const auto& reference) {
++        const size_t rival = nearest.index[0] == partner ? nearest.index[1] : nearest.index[0];
++        const float rivalDistance = nearest.index[0] == partner ? nearest.distance[1] : nearest.distance[0];
++        if (rival == SIZE_MAX || !(rivalDistance < kClearlyNearer * distance)) {
++          return false;
++        }
++        return transform_match_distance_squared(reference(rival), reference(partner)) > kSurelyHere;
++      };
++
+       for (const auto& edge : edges) {
+         if (previousMatched[edge.previous] || currentMatched[edge.current]) {
+           continue;
+         }
++        if (edge.distance > kSurelyHere &&
++            (doubtful(currentNearest[edge.current], edge.previous, edge.distance, previousReference) ||
++             doubtful(previousNearest[edge.previous], edge.current, edge.distance, currentReference))) {
++          currentMatched[edge.current] = 1;  // no worse partner either: it shows as it is
++          continue;
++        }
+         currentToPrevious[edge.current] = edge.previous;
+         previousMatched[edge.previous] = 1;
+         currentMatched[edge.current] = 1;
