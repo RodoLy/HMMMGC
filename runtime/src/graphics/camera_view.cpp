@@ -9,9 +9,6 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <cstdio>
-#include <cstdlib>
-#include <string>
 
 namespace camera_view {
 namespace {
@@ -66,12 +63,6 @@ std::array<float, 12> g_position_matrix{};
 // How close a texture matrix must be to a screen lookup, relative to its size: the game
 // builds them from the same floats, so they match to rounding.
 constexpr double SCREEN_LOOKUP_TOLERANCE = 1e-3;
-
-// TEMPORARY (HMMM_LOG_PROJECTIONS): the projections of each frame, written to the log when they change,
-// to tell which camera draws what.
-const bool g_log_projections = std::getenv("HMMM_LOG_PROJECTIONS") != nullptr;
-std::string g_frame_projections;
-std::string g_logged_projections;
 
 // Rows of the game's projection times the position matrix: where a vertex lands before the
 // divide (x and y), and the divisor (w).
@@ -171,13 +162,6 @@ void set_zoom(float zoom) { g_options.zoom = std::clamp(zoom, MINIMUM_ZOOM, MAXI
 bool widescreen() { return g_options.widescreen; }
 
 void follow_scene(bool zoom_applies) {
-    if (g_log_projections) {
-        if (g_frame_projections != g_logged_projections) {
-            runtime_log::info("graphics", "projections:%s", g_frame_projections.c_str());
-            g_logged_projections = g_frame_projections;
-        }
-        g_frame_projections.clear();
-    }
     g_frames_outdoors = zoom_applies ? std::min(g_frames_outdoors + 1, FRAMES_BEFORE_ZOOMING) : 0;
     const bool zooming = g_frames_outdoors == FRAMES_BEFORE_ZOOMING;
     if (zooming != g_zooming && g_options.zoom != 1.f) {
@@ -205,13 +189,6 @@ void set_viewport(float width, float height) {
 }
 
 void adjust_projection(float matrix[16], int type) {
-    if (g_log_projections) {
-        char entry[160];
-        std::snprintf(entry, sizeof entry, " [%s%s %.3f %.3f %.3f %.3f %.3f %.3f]", type == PERSPECTIVE ? "P" : "O",
-                      g_viewport_covers_screen ? "" : " small", matrix[0], matrix[2], matrix[5], matrix[6],
-                      matrix[10], matrix[11]);
-        g_frame_projections += entry;
-    }
     std::copy(matrix, matrix + 16, g_game_projection.begin());
     g_applied_x_scale = 1.f;
     g_applied_y_scale = 1.f;
