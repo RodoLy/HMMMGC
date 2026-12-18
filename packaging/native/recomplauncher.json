@@ -274,6 +274,17 @@
       "when": { "mods/faster_tools": "true" }
     },
     {
+      "id": "quiet_tools",
+      "label": "Quiet tools",
+      "group": "Quality of life",
+      "help": "The character no longer shouts while charging a tool.",
+      "choices": [
+        { "label": "Off", "set": { "mods/quiet_tools": "false" } },
+        { "label": "On", "set": { "mods/quiet_tools": "true" } }
+      ],
+      "defaults": { "mods/quiet_tools": "false" }
+    },
+    {
       "id": "far_camera",
       "label": "Farther camera",
       "group": "Quality of life",

@@ -1,0 +1,19 @@
+{
+  "id": "quiet_tools",
+  "version": "0.1.0",
+  "authors": ["HMMMGC"],
+  "category": "quality_of_life",
+  "name": {
+    "es": "Herramientas sin gritos",
+    "en": "Quiet tools"
+  },
+  "summary": {
+    "es": "El personaje ya no grita al cargar una herramienta.",
+    "en": "The character no longer shouts while charging a tool."
+  },
+  "description": {
+    "es": "Con una herramienta de nivel alto, al mantener A para cargarla el personaje grita en cada nivel de la carga. Con este mod la carga se hace en silencio; el sonido de la herramienta al golpear sigue igual.",
+    "en": "With a tool of a higher level, holding A to charge it makes the character shout at each level of the charge. With this mod the charge is silent; the tool's own sound when it hits stays the same."
+  },
+  "settings": []
+}

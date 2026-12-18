@@ -199,6 +199,7 @@ enum class Text {
     ModNameMarryAnyone,
     ModNameLongerDays,
     ModNameGentleStamina,
+    ModNameQuietTools,
     ModNameFasterTools,
     QualityOfLife,
 
