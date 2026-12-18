@@ -521,6 +521,20 @@ camino, se veían manchas de colores al hacer zoom.
 
 **Licencia:** MIT, como aurora. **Quitar:** `git apply -R`.
 
+### `aurora/zoom-unpaired-draws-with-their-camera.patch`
+
+Para los cuadros intermedios, después de `update-predictions-with-the-camera.patch`. Un dibujo sin
+pareja en el cuadro anterior (algo que acaba de entrar a la vista, o una malla que cambió, como la
+tierra y los colores del suelo del rancho, que el runtime agranda con el zoom) salía en los cuadros
+intermedios con la proyección del cuadro nuevo, mientras los dibujos de alrededor llevaban la suya a
+medio camino. Con la cámara lejana el zoom cambia la proyección de un cuadro a otro, así que esos
+dibujos se separaban del suelo y los colores del rancho parpadeaban al alejar más allá del límite del
+juego, a 60 FPS o más. Ahora un dibujo así toma la proyección anterior de un dibujo emparejado de la
+misma cámara (la misma proyección en este cuadro) y la lleva a medio camino como los demás; su
+lugar sigue siendo el de este cuadro.
+
+**Licencia:** MIT, como aurora. **Quitar:** `git apply -R`.
+
 ---
 
 ## English
@@ -1030,5 +1044,19 @@ what the camera did differently, the same for all the scenery, and it moves ever
 prediction. A first version left doubtful copies unpaired, but the farm's ground is drawn in
 several layers, and when one layer showed as it is and another part of the way, coloured patches
 showed while zooming.
+
+**License:** MIT, like aurora. **Remove:** `git apply -R`.
+
+### `aurora/zoom-unpaired-draws-with-their-camera.patch`
+
+For the frames in between, after `update-predictions-with-the-camera.patch`. A draw with no partner
+in the frame before (something that just came into view, or a mesh that changed, like the farm's
+soil and the coloured marks on the ground, which the runtime makes bigger with the zoom) showed in
+the frames in between with the new frame's projection, while the draws around it took theirs part
+of the way. With the farther camera the zoom changes the projection from frame to frame, so those
+draws stood apart from the ground and the farm's colours flickered when zooming out past the
+game's limit, at 60 FPS or more. Now such a draw takes the previous projection of a paired draw of
+the same camera (the same projection in this frame) and takes it part of the way like the others;
+its place stays this frame's.
 
 **License:** MIT, like aurora. **Remove:** `git apply -R`.

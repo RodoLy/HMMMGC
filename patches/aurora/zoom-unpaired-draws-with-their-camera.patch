@@ -1,0 +1,67 @@
+diff --git a/lib/gx/frame_interpolation.cpp b/lib/gx/frame_interpolation.cpp
+index 2bb07a0..2327ed1 100644
+--- a/lib/gx/frame_interpolation.cpp
++++ b/lib/gx/frame_interpolation.cpp
+@@ -250,10 +250,14 @@ void recycle_transform_entries(std::vector<FrameTransformEntry>& entries) noexce
+ // Whether the frame in s_previousFrameTransforms recorded any palette draw;
+ // record_interpolation_draw uses it to decide whether staging can pay off.
+ bool s_previousFrameHasIndexedMatrices = false;
++// Whether that frame drew anything through a camera: a draw with no partner of its own can then
++// still take the frame's projection part of the way (see the prepare step).
++bool s_previousFrameHasTransforms = false;
+ 
+ // Hands the frame that just sealed to the next frame's matching and returns
+ // the retiring one's matrix blocks to the pool.
+ void retire_frame_transforms() noexcept {
++  s_previousFrameHasTransforms = !s_currentFrameTransforms.empty();
+   s_previousFrameHasIndexedMatrices =
+       std::any_of(s_currentFrameTransforms.begin(), s_currentFrameTransforms.end(),
+                   [](const FrameTransformEntry& entry) noexcept {
+@@ -1422,6 +1426,25 @@ void finalize_frame_interpolation() noexcept {
+     // Prepare each matched pair once: every sample of a draw shares the same
+     // previous/current matrices. A flat vector keeps the sample tasks parallel.
+     std::vector<PreparedTransformInterpolation> preparedTransforms(s_currentFrameTransforms.size());
++
++    // A draw with no partner in the frame before (a mesh that changed, like the farm's soil when
++    // the zoom makes it bigger, or something that just came into view) was shown with this frame's
++    // projection, while the draws around it took theirs part of the way: when the projection
++    // changes from frame to frame (the far camera's zoom), it stood apart from the ground under it
++    // in the frames in between, and its colours flickered. Such a draw now takes the previous
++    // projection of a paired draw of the same camera (the same projection in this frame).
++    const auto projection_key = [](const Mat4x4<float>& projection) noexcept {
++      return xxh3_hash_s(&projection, sizeof(projection));
++    };
++    static std::unordered_map<HashType, size_t> projectionPartners;
++    projectionPartners.clear();
++    for (size_t currentIndex = 0; currentIndex < currentToPrevious.size(); ++currentIndex) {
++      const size_t previousIndex = currentToPrevious[currentIndex];
++      if (previousIndex < s_previousFrameTransforms.size()) {
++        projectionPartners.try_emplace(projection_key(s_currentFrameTransforms[currentIndex].transform.projection),
++                                       previousIndex);
++      }
++    }
+     std::vector<uint8_t> preparedTransformState(s_currentFrameTransforms.size(), 0);
+     std::vector<PreparedAffinePair> preparedPairs;
+     preparedPairs.reserve(s_pendingUniformInterpolations.size() * 2);
+@@ -1592,6 +1615,12 @@ void finalize_frame_interpolation() noexcept {
+       } else {
+         const size_t previousTransformIndex = currentToPrevious[task.currentTransformIndex];
+         if (previousTransformIndex >= s_previousFrameTransforms.size()) {
++          // No partner: the draw keeps this frame's place, but its projection goes part of the
++          // way as the other draws' of the same camera do (see projectionPartners).
++          const auto partner = projectionPartners.find(projection_key(current.projection));
++          if (partner != projectionPartners.end()) {
++            prepared.previousProjectionEntry = partner->second;
++          }
+           continue;
+         }
+         const auto& previous = s_previousFrameTransforms[previousTransformIndex].transform;
+@@ -1822,7 +1851,7 @@ std::array<gfx::Range, MaxInterpolatedFrames> record_interpolation_draw(
+   const bool lightCamera = std::isfinite(projection[1][1]) &&
+                            std::abs(projection[1][1]) > kNarrowestInterpolatedProjectionScale;
+   const bool stageInterpolation =
+-      !lightCamera && (hasPreviousPartner ||
++      !lightCamera && (hasPreviousPartner || s_previousFrameHasTransforms ||
+                        (uniformLayout.indexedMatrices && s_previousFrameHasIndexedMatrices));
+   // A frame already split by a submitted prefix duplicates its slots instead of
+   // replaying, so staging copies for the resumed suffix would only waste space.
