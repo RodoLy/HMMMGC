@@ -285,6 +285,17 @@
       "defaults": { "mods/quiet_tools": "false" }
     },
     {
+      "id": "bigger_storage",
+      "label": "Bigger fridge and storage",
+      "group": "Quality of life",
+      "help": "The fridge and the storage hold more: 27 instead of 18, and 45 instead of 36.",
+      "choices": [
+        { "label": "Off", "set": { "mods/bigger_storage": "false" } },
+        { "label": "On", "set": { "mods/bigger_storage": "true" } }
+      ],
+      "defaults": { "mods/bigger_storage": "false" }
+    },
+    {
       "id": "far_camera",
       "label": "Farther camera",
       "group": "Quality of life",

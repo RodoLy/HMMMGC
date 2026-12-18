@@ -200,6 +200,7 @@ enum class Text {
     ModNameLongerDays,
     ModNameGentleStamina,
     ModNameQuietTools,
+    ModNameBiggerStorage,
     ModNameFasterTools,
     QualityOfLife,
 

@@ -283,6 +283,7 @@ constexpr Translation TRANSLATIONS[] = {
     {Text::ModNameLongerDays, "Días más largos", "Longer days"},
     {Text::ModNameGentleStamina, "Estamina más amable", "Gentler stamina"},
     {Text::ModNameQuietTools, "Herramientas sin gritos", "Quiet tools"},
+    {Text::ModNameBiggerStorage, "Refrigerador y almacén más grandes", "Bigger fridge and storage"},
     {Text::ModNameFasterTools, "Herramientas que suben rápido", "Faster tools"},
     {Text::QualityOfLife, "Calidad de vida", "Quality of life"},
     {Text::ControllerSettings, "Ajustes del control", "Controller settings"},

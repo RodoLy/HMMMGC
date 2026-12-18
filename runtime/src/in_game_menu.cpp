@@ -365,6 +365,7 @@ std::string mod_name(const std::string& id) {
         {"gentle_stamina", Text::ModNameGentleStamina},
         {"faster_tools", Text::ModNameFasterTools},
         {"quiet_tools", Text::ModNameQuietTools},
+        {"bigger_storage", Text::ModNameBiggerStorage},
     };
     for (const auto& [known, name] : names) {
         if (id == known) {
@@ -399,7 +400,7 @@ void draw_player_speed(bool mod_on) {
 bool is_quality_of_life(const std::string& id) {
     for (const char* comfort :
          {"player_speed", "carry_speed", "far_camera", "longer_days", "gentle_stamina", "faster_tools",
-          "quiet_tools"}) {
+          "quiet_tools", "bigger_storage"}) {
         if (id == comfort) {
             return true;
         }
