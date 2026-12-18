@@ -504,19 +504,20 @@ salen tal cual en los cuadros intermedios.
 
 **Licencia:** MIT, como aurora. **Quitar:** `git apply -R`.
 
-### `aurora/unpair-unsure-copies.patch`
+### `aurora/update-predictions-with-the-camera.patch`
 
 Para los cuadros intermedios, después de `still-shadow-maps.patch`. aurora empareja cada copia de una
 misma figura con la del cuadro anterior que quede más cerca de donde esa copia estaría si siguiera
 moviéndose igual. Cuando la cámara arranca, se detiene o cambia de sentido (al acercar y alejar con
 la cruceta, al empezar o terminar un paso), todas las copias quedan lejos de esa predicción por un
-cuadro de movimiento, y las que están juntas (los troncos del rancho, los cuadros de tierra arada)
-podían quedar más cerca de la predicción de una vecina que de la suya: el cuadro intermedio las
-dibujaba a medio camino desde el lugar de la vecina, y parpadeaban, o la tierra se deslizaba un
-poco. A 30 FPS no pasaba. Ahora una copia cuya pareja no está claramente más cerca (a la mitad o
-menos) que la siguiente candidata no se empareja y sale tal cual en los cuadros intermedios. Dos
-candidatas en el mismo lugar (una figura dibujada dos veces ahí) no cuentan como duda, ni una pareja
-justo donde se predijo.
+cuadro de movimiento, y las que están juntas (los troncos del rancho) podían quedar más cerca de la
+predicción de una vecina que de la suya: el cuadro intermedio las dibujaba a medio camino desde el
+lugar de la vecina, y parpadeaban. A 30 FPS no pasaba. Ahora, antes de emparejar, se mide cuánto se
+apartaron de su predicción los dibujos que son únicos de su figura (el suelo, una casa), que no
+tienen esa duda; la mediana es lo que la cámara hizo distinto, igual para todo el escenario, y
+mueve la predicción de todas las copias. Una primera versión dejaba sin pareja las copias dudosas,
+pero el suelo del rancho se dibuja en varias capas y, cuando una capa salía tal cual y otra a medio
+camino, se veían manchas de colores al hacer zoom.
 
 **Licencia:** MIT, como aurora. **Quitar:** `git apply -R`.
 
@@ -1015,17 +1016,19 @@ farther camera the runtime widens it up to 8) show as they are in the frames in 
 
 **License:** MIT, like aurora. **Remove:** `git apply -R`.
 
-### `aurora/unpair-unsure-copies.patch`
+### `aurora/update-predictions-with-the-camera.patch`
 
 For the frames in between, after `still-shadow-maps.patch`. aurora pairs each copy of one mesh with
 the copy of the frame before that lies nearest to where it would be if it kept moving as it did.
 When the camera starts, stops or turns back (zooming in and out with the D-pad, a step that begins
 or ends), every copy is off from that prediction by one frame of movement, and copies that stand
-close together (the farm's stumps, the squares of tilled soil) could be nearer to a neighbour's
-prediction than to their own: the frame in between drew them on their way from the neighbour's
-place, and they flickered, or the soil slid a little. At 30 FPS it did not happen. Now a copy whose
-partner is not clearly nearer (half as far or less) than its next candidate is left unpaired and
-shows as it is in the frames in between. Two candidates at the same place (one mesh drawn twice
-there) are no doubt, nor is a partner right where it was predicted.
+close together (the farm's stumps) could be nearer to a neighbour's prediction than to their own:
+the frame in between drew them on their way from the neighbour's place, and they flickered. At 30
+FPS it did not happen. Now, before pairing, it measures how far the draws that are alone of their
+mesh (the ground, a house), which have no such doubt, moved past their prediction; the median is
+what the camera did differently, the same for all the scenery, and it moves every copy's
+prediction. A first version left doubtful copies unpaired, but the farm's ground is drawn in
+several layers, and when one layer showed as it is and another part of the way, coloured patches
+showed while zooming.
 
 **License:** MIT, like aurora. **Remove:** `git apply -R`.
