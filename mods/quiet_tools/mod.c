@@ -47,8 +47,35 @@ static void keep_quiet(CPUState* cpu)
     }
 }
 
+/* TEMPORARY: every sound the game plays, once for each (function, sound, caller). */
+static uint32_t heard[256][3];
+static unsigned int heard_count;
+static void note_the_sound(CPUState* cpu, uint32_t function)
+{
+    const uint32_t sound = cpu->gpr[SOUND_REGISTER];
+    const uint32_t caller = (uint32_t)cpu->lr;
+    for (unsigned int i = 0; i < heard_count; i++) {
+        if (heard[i][0] == function && heard[i][1] == sound && heard[i][2] == caller) {
+            return;
+        }
+    }
+    if (heard_count < 256) {
+        heard[heard_count][0] = function;
+        heard[heard_count][1] = sound;
+        heard[heard_count][2] = caller;
+        heard_count++;
+    }
+    HM_MM_LOG(MOD_ID, "TEMPORARY: fn_%08X sound %u from 0x%08X", (unsigned int)function, (unsigned int)sound,
+              (unsigned int)caller);
+}
+static void note_80098214(CPUState* cpu) { note_the_sound(cpu, 0x80098214u); keep_quiet(cpu); }
+static void note_800981B0(CPUState* cpu) { note_the_sound(cpu, 0x800981B0u); }
+static void note_8009811C(CPUState* cpu) { note_the_sound(cpu, 0x8009811Cu); }
+
 static const ModernGekkoModHook hooks[] = {
-    RECOMP_HOOK(PLAY_SOUND_FUNCTION, keep_quiet),
+    RECOMP_HOOK(PLAY_SOUND_FUNCTION, note_80098214),
+    RECOMP_HOOK(DOLRECOMP_SYMBOL_fn_800981B0, note_800981B0),
+    RECOMP_HOOK(DOLRECOMP_SYMBOL_fn_8009811C, note_8009811C),
 };
 
 static const ModernGekkoModDesc descriptor = {
