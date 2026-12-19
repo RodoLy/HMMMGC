@@ -72,7 +72,27 @@ static void note_80098214(CPUState* cpu) { note_the_sound(cpu, 0x80098214u); kee
 static void note_800981B0(CPUState* cpu) { note_the_sound(cpu, 0x800981B0u); }
 static void note_8009811C(CPUState* cpu) { note_the_sound(cpu, 0x8009811Cu); }
 
+/* TEMPORARY: the voice sounds through fn_8004E0AC, with who asked, and the charge's level as it changes. */
+static void note_voice(CPUState* cpu)
+{
+    const uint32_t sound = cpu->gpr[3];
+    if ((sound >= 14 && sound <= 17) || sound == 59) {
+        HM_MM_LOG(MOD_ID, "TEMPORARY: voice %u through fn_8004E0AC from 0x%08X", (unsigned int)sound,
+                  (unsigned int)cpu->lr);
+    }
+}
+static uint32_t last_level = 0xFFFFFFFFu;
+static void note_level(CPUState* cpu)
+{
+    if (cpu->gpr[3] != last_level) {
+        last_level = cpu->gpr[3];
+        HM_MM_LOG(MOD_ID, "TEMPORARY: charge level %u", (unsigned int)last_level);
+    }
+}
+
 static const ModernGekkoModHook hooks[] = {
+    RECOMP_HOOK(DOLRECOMP_SYMBOL_fn_8004E0AC, note_voice),
+    RECOMP_HOOK_RETURN(DOLRECOMP_SYMBOL_fn_8004C230, note_level),
     RECOMP_HOOK(PLAY_SOUND_FUNCTION, note_80098214),
     RECOMP_HOOK(DOLRECOMP_SYMBOL_fn_800981B0, note_800981B0),
     RECOMP_HOOK(DOLRECOMP_SYMBOL_fn_8009811C, note_8009811C),
