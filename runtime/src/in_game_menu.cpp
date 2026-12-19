@@ -395,18 +395,20 @@ void draw_player_speed(bool mod_on) {
     ImGui::EndDisabled();
 }
 
-// The charge levels at which the quiet_tools mod silences the character, one switch each.
-void draw_quiet_tools_charges(bool mod_on) {
+// When the quiet_tools mod silences the character: in the normal use and at each charge level, one
+// switch each, two to a row.
+void draw_quiet_tools_levels(bool mod_on) {
     ImGui::BeginDisabled(!mod_on);
     ImGui::Indent();
-    for (int charge = 0; charge < settings::QUIET_TOOLS_CHARGES; ++charge) {
-        bool quiet = player_options::quiet_tools_charge(charge);
-        const std::string label = std::string(text(Text::QuietAtCharge)) + " " + std::to_string(charge + 1) +
-                                  "###quiet charge " + std::to_string(charge);
+    for (int level = 0; level < settings::QUIET_TOOLS_LEVELS; ++level) {
+        bool quiet = player_options::quiet_tools_level(level);
+        const std::string name = level == 0 ? std::string(text(Text::QuietInNormalUse))
+                                            : std::string(text(Text::QuietAtCharge)) + " " + std::to_string(level);
+        const std::string label = name + "###quiet level " + std::to_string(level);
         if (ImGui::Checkbox(label.c_str(), &quiet)) {
-            player_options::set_quiet_tools_charge(charge, quiet);  // the mod has it at once
+            player_options::set_quiet_tools_level(level, quiet);  // the mod has it at once
         }
-        if (charge % 2 == 0) {
+        if (level % 2 == 1) {
             ImGui::SameLine(0.f, theme::px(24));
         }
     }
@@ -445,7 +447,7 @@ void draw_mod_switch(const settings::Settings& settings, const std::string& id) 
         draw_player_speed(on);
     }
     if (id == "quiet_tools") {
-        draw_quiet_tools_charges(on);
+        draw_quiet_tools_levels(on);
     }
 }
 

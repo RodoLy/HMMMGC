@@ -277,12 +277,24 @@
       "id": "quiet_tools",
       "label": "Quiet tools",
       "group": "Quality of life",
-      "help": "The character no longer shouts when charging a tool, at the charge levels chosen below.",
+      "help": "The character no longer shouts when using a tool, normally or charged, at the levels chosen below.",
       "choices": [
         { "label": "Off", "set": { "mods/quiet_tools": "false" } },
         { "label": "On", "set": { "mods/quiet_tools": "true" } }
       ],
       "defaults": { "mods/quiet_tools": "false" }
+    },
+    {
+      "id": "quiet_tools_normal",
+      "label": "Quiet in the normal use",
+      "group": "Quality of life",
+      "help": "Whether the character stays quiet when a tool is used without charging it.",
+      "choices": [
+        { "label": "Shout", "set": { "quietToolsNormal": "0" } },
+        { "label": "Quiet", "set": { "quietToolsNormal": "1" } }
+      ],
+      "defaults": { "quietToolsNormal": "1" },
+      "when": { "mods/quiet_tools": "true" }
     },
     {
       "id": "quiet_tools_charge_1",

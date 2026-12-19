@@ -91,7 +91,7 @@ def test_the_quiet_tools_switches_are_those_of_the_mod_and_the_runtime():
     source = (MODS / "quiet_tools" / "mod.c").read_text(encoding="utf-8")
     header = (MODS.parent / "shared" / "settings.h").read_text(encoding="utf-8")
     settings = manifest("quiet_tools")["settings"]
-    assert [setting["type"] for setting in settings] == ["switch"] * 4
+    assert [setting["type"] for setting in settings] == ["switch"] * 5
     for setting in settings:
         assert f'"{setting["environment"]}"' in source
         assert f'"{setting["environment"]}"' in header

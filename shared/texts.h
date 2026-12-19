@@ -207,6 +207,7 @@ enum class Text {
     ModOn,
     ModOff,
     ModNoSettings,
+    QuietInNormalUse,
     QuietAtCharge,
     SettingYes,
     SettingNo,

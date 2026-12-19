@@ -1,6 +1,6 @@
 {
   "id": "quiet_tools",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "authors": [
     "HMMMGC"
   ],
@@ -10,14 +10,24 @@
     "en": "Quiet tools"
   },
   "summary": {
-    "es": "El personaje ya no grita al cargar una herramienta, en los niveles de carga que elijas.",
-    "en": "The character no longer shouts when charging a tool, at the charge levels you choose."
+    "es": "El personaje ya no grita al usar una herramienta, normal o cargada, en los niveles que elijas.",
+    "en": "The character no longer shouts when using a tool, normally or charged, at the levels you choose."
   },
   "description": {
-    "es": "Con una herramienta de nivel alto, al mantener A para cargarla el personaje grita al subir de nivel y al soltarla. Con este mod eliges en qué niveles de carga se calla: la carga 1 es la primera que se ve, la 4 la más alta. El sonido de la herramienta al golpear sigue igual.",
-    "en": "With a tool of a higher level, holding A to charge it makes the character shout as the charge rises and when the tool is let go. With this mod you choose at which charge levels it stays quiet: charge 1 is the first one you see, charge 4 the highest. The tool's own sound when it hits stays the same."
+    "es": "Al usar una herramienta el personaje grita, y al cargarla (mantener A con una herramienta de nivel alto) grita también al subir de nivel. Con este mod eliges cuándo se calla: en el uso normal, sin cargar, y en cada nivel de carga, de la 1 (la primera que se ve) a la 4 (la más alta). El sonido de la herramienta al golpear sigue igual.",
+    "en": "Using a tool makes the character shout, and charging it (holding A with a tool of a higher level) also makes it shout as the charge rises. With this mod you choose when it stays quiet: in the normal use, without a charge, and at each charge level, from 1 (the first one you see) to 4 (the highest). The tool's own sound when it hits stays the same."
   },
   "settings": [
+    {
+      "type": "switch",
+      "key": "quietToolsNormal",
+      "environment": "HM_MM_QUIET_TOOLS_NORMAL",
+      "default": 1,
+      "label": {
+        "es": "Callar el uso normal",
+        "en": "Quiet in the normal use"
+      }
+    },
     {
       "type": "switch",
       "key": "quietToolsCharge1",

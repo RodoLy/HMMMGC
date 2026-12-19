@@ -171,21 +171,21 @@ void set_variable(const char* name, const std::string& value) {
 
 }  // namespace
 
-bool quiet_tools_charge(int charge) {
-    return g_settings.number(settings::QUIET_TOOLS_CHARGE[charge], 1, 0, 1) != 0;
+bool quiet_tools_level(int level) {
+    return g_settings.number(settings::QUIET_TOOLS_LEVEL[level], 1, 0, 1) != 0;
 }
 
-void set_quiet_tools_charge(int charge, bool quiet) {
-    g_settings.set(settings::QUIET_TOOLS_CHARGE[charge], quiet ? 1 : 0);
+void set_quiet_tools_level(int level, bool quiet) {
+    g_settings.set(settings::QUIET_TOOLS_LEVEL[level], quiet ? 1 : 0);
     g_unsaved = true;
-    set_variable(settings::QUIET_TOOLS_CHARGE_VARIABLE[charge], quiet ? "1" : "0");
+    set_variable(settings::QUIET_TOOLS_LEVEL_VARIABLE[level], quiet ? "1" : "0");
     native_mods::read_settings_again("quiet_tools");
 }
 
 void give_mods_their_settings() {
-    for (int charge = 0; charge < settings::QUIET_TOOLS_CHARGES; ++charge) {
-        if (std::getenv(settings::QUIET_TOOLS_CHARGE_VARIABLE[charge]) == nullptr) {
-            set_variable(settings::QUIET_TOOLS_CHARGE_VARIABLE[charge], quiet_tools_charge(charge) ? "1" : "0");
+    for (int level = 0; level < settings::QUIET_TOOLS_LEVELS; ++level) {
+        if (std::getenv(settings::QUIET_TOOLS_LEVEL_VARIABLE[level]) == nullptr) {
+            set_variable(settings::QUIET_TOOLS_LEVEL_VARIABLE[level], quiet_tools_level(level) ? "1" : "0");
         }
     }
 }

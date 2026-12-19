@@ -329,6 +329,7 @@ constexpr Translation TRANSLATIONS[] = {
     {Text::ModOn, "Activado", "On"},
     {Text::ModOff, "Desactivado", "Off"},
     {Text::ModNoSettings, "Este mod no tiene ajustes.", "This mod has no settings."},
+    {Text::QuietInNormalUse, "Callar el uso normal", "Quiet in the normal use"},
     {Text::QuietAtCharge, "Callar la carga", "Quiet at charge"},
     {Text::SettingYes, "Sí", "Yes"},
     {Text::SettingNo, "No", "No"},

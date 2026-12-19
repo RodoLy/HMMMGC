@@ -26,13 +26,14 @@ inline constexpr int PLAYER_SPEED_MAXIMUM = 300;
 inline constexpr int PLAYER_SPEED_DEFAULT = 100;
 inline constexpr int PLAYER_SPEED_STEP = 5;
 inline constexpr const char* PLAYER_SPEED_VARIABLE = "HM_MM_PLAYER_SPEED_PERCENT";
-// The quiet_tools mod's settings (mods/quiet_tools/mod.json): whether the character stays quiet at
-// each of the four charge levels, 1 (quiet, the default) or 0, and the variables the mod reads them in.
-inline constexpr int QUIET_TOOLS_CHARGES = 4;
-inline constexpr const char* QUIET_TOOLS_CHARGE[QUIET_TOOLS_CHARGES] = {
-    "quietToolsCharge1", "quietToolsCharge2", "quietToolsCharge3", "quietToolsCharge4"};
-inline constexpr const char* QUIET_TOOLS_CHARGE_VARIABLE[QUIET_TOOLS_CHARGES] = {
-    "HM_MM_QUIET_TOOLS_CHARGE_1", "HM_MM_QUIET_TOOLS_CHARGE_2", "HM_MM_QUIET_TOOLS_CHARGE_3",
+// The quiet_tools mod's settings (mods/quiet_tools/mod.json): whether the character stays quiet in
+// the normal use of a tool and at each of the four charge levels, 1 (quiet, the default) or 0, and the
+// variables the mod reads them in.
+inline constexpr int QUIET_TOOLS_LEVELS = 5;
+inline constexpr const char* QUIET_TOOLS_LEVEL[QUIET_TOOLS_LEVELS] = {
+    "quietToolsNormal", "quietToolsCharge1", "quietToolsCharge2", "quietToolsCharge3", "quietToolsCharge4"};
+inline constexpr const char* QUIET_TOOLS_LEVEL_VARIABLE[QUIET_TOOLS_LEVELS] = {
+    "HM_MM_QUIET_TOOLS_NORMAL", "HM_MM_QUIET_TOOLS_CHARGE_1", "HM_MM_QUIET_TOOLS_CHARGE_2", "HM_MM_QUIET_TOOLS_CHARGE_3",
     "HM_MM_QUIET_TOOLS_CHARGE_4"};
 inline constexpr const char* RESOLUTION = "internalResolution";  // the lines the game draws, 0: the window's
 inline constexpr const char* FULLSCREEN = "fullscreen";

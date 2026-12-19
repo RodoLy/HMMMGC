@@ -136,9 +136,11 @@ def test_the_saves_and_the_logs_are_in_the_player_s_folder():
 
 def test_the_quiet_tools_levels_are_the_mod_s_switches():
     manifest = json.loads((REPOSITORY / "mods" / "quiet_tools" / "mod.json").read_text(encoding="utf-8"))
-    for number, setting in enumerate(manifest["settings"], start=1):
-        key, values = choice_values(f"quiet_tools_charge_{number}")
+    ids = ["quiet_tools_normal", *(f"quiet_tools_charge_{number}" for number in range(1, 5))]
+    assert len(manifest["settings"]) == len(ids)
+    for setting_id, setting in zip(ids, manifest["settings"]):
+        key, values = choice_values(setting_id)
         assert key == setting["key"] and values == ["0", "1"]
-        entry = next(entry for entry in PROFILE["settings"] if entry["id"] == f"quiet_tools_charge_{number}")
+        entry = next(entry for entry in PROFILE["settings"] if entry["id"] == setting_id)
         assert entry["defaults"] == {key: str(setting["default"])}
         assert entry["when"] == {"mods/quiet_tools": "true"}

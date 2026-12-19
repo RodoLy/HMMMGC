@@ -60,10 +60,10 @@ void set_game_language(const std::string& language);
 // The speed the player_speed mod gives the character from the next start, in percent.
 int player_speed_percent();
 void set_player_speed_percent(int percent);
-// Whether the quiet_tools mod silences the charge level `charge` (0 to 3, as the player counts them
-// from 1); a change reaches the mod at once.
-bool quiet_tools_charge(int charge);
-void set_quiet_tools_charge(int charge, bool quiet);
+// Whether the quiet_tools mod silences the level `level`: 0 is the normal use, 1 to 4 the charges as
+// the player counts them; a change reaches the mod at once.
+bool quiet_tools_level(int level);
+void set_quiet_tools_level(int level, bool quiet);
 // Gives the mods the settings that they read from variables and that the launcher did not give
 // them (when the game is started without it), from settings.json.
 void give_mods_their_settings();
