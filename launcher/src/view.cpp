@@ -900,9 +900,29 @@ void App::draw_mod_details(ImDrawList* draw, const mods::Mod& mod) {
                         text(Text::ModNoSettings));
     }
     for (auto setting = mod.settings.rbegin(); setting != mod.settings.rend(); ++setting) {
+        const int value = settings_.number(setting->key.c_str(), setting->fallback, setting->minimum, setting->maximum);
+        if (setting->is_switch) {
+            // A switch: its name and yes or no, and a click anywhere on the row changes it.
+            bottom -= 30.f;
+            const float center = bottom + 15.f;
+            const std::string shown = text(value != 0 ? Text::SettingYes : Text::SettingNo);
+            const float value_width = std::max(52.f, look::text_width(value_text, shown) + 20.f);
+            const float value_height = look::line_height(value_text) + 4.f;
+            const Rect value_box{inside.right() - value_width, center - value_height * 0.5f, value_width, value_height};
+            look::fill(draw, value_box, 10.f, value != 0 ? rgb(0xcfe2ff) : rgb(0x8f9bd6));
+            draw_centered(draw, value_text, value_box.center_x(), center, shown);
+            look::draw_text(draw, setting_text, inside.x, look::baseline_centered(setting_text, center), setting->label);
+            if (clicked(inside.x, bottom, inside.w, 30.f)) {
+                later([this, key = setting->key, value] {
+                    settings_.set(key.c_str(), value != 0 ? 0 : 1);
+                    save_settings();
+                });
+            }
+            bottom -= 2.f;
+            continue;
+        }
         bottom -= 34.f;
         const float center = bottom + 17.f;
-        const int value = settings_.number(setting->key.c_str(), setting->fallback, setting->minimum, setting->maximum);
         const std::string shown = std::to_string(value) + "%";
         const float value_width = std::max(52.f, look::text_width(value_text, shown) + 20.f);
         const float value_height = look::line_height(value_text) + 6.f;

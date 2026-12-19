@@ -395,6 +395,25 @@ void draw_player_speed(bool mod_on) {
     ImGui::EndDisabled();
 }
 
+// The charge levels at which the quiet_tools mod silences the character, one switch each.
+void draw_quiet_tools_charges(bool mod_on) {
+    ImGui::BeginDisabled(!mod_on);
+    ImGui::Indent();
+    for (int charge = 0; charge < settings::QUIET_TOOLS_CHARGES; ++charge) {
+        bool quiet = player_options::quiet_tools_charge(charge);
+        const std::string label = std::string(text(Text::QuietAtCharge)) + " " + std::to_string(charge + 1) +
+                                  "###quiet charge " + std::to_string(charge);
+        if (ImGui::Checkbox(label.c_str(), &quiet)) {
+            player_options::set_quiet_tools_charge(charge, quiet);  // the mod has it at once
+        }
+        if (charge % 2 == 0) {
+            ImGui::SameLine(0.f, theme::px(24));
+        }
+    }
+    ImGui::Unindent();
+    ImGui::EndDisabled();
+}
+
 // The mods that only make the game more comfortable ("category": "quality_of_life" in their
 // mod.json), shown after the others under their own heading, as the launcher shows them.
 bool is_quality_of_life(const std::string& id) {
@@ -424,6 +443,9 @@ void draw_mod_switch(const settings::Settings& settings, const std::string& id) 
     }
     if (id == "player_speed") {
         draw_player_speed(on);
+    }
+    if (id == "quiet_tools") {
+        draw_quiet_tools_charges(on);
     }
 }
 

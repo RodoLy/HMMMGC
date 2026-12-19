@@ -159,6 +159,37 @@ void set_player_speed_percent(int percent) {
     g_running_player_speed = percent;
 }
 
+namespace {
+
+void set_variable(const char* name, const std::string& value) {
+#ifdef _WIN32
+    _putenv_s(name, value.c_str());
+#else
+    setenv(name, value.c_str(), 1);
+#endif
+}
+
+}  // namespace
+
+bool quiet_tools_charge(int charge) {
+    return g_settings.number(settings::QUIET_TOOLS_CHARGE[charge], 1, 0, 1) != 0;
+}
+
+void set_quiet_tools_charge(int charge, bool quiet) {
+    g_settings.set(settings::QUIET_TOOLS_CHARGE[charge], quiet ? 1 : 0);
+    g_unsaved = true;
+    set_variable(settings::QUIET_TOOLS_CHARGE_VARIABLE[charge], quiet ? "1" : "0");
+    native_mods::read_settings_again("quiet_tools");
+}
+
+void give_mods_their_settings() {
+    for (int charge = 0; charge < settings::QUIET_TOOLS_CHARGES; ++charge) {
+        if (std::getenv(settings::QUIET_TOOLS_CHARGE_VARIABLE[charge]) == nullptr) {
+            set_variable(settings::QUIET_TOOLS_CHARGE_VARIABLE[charge], quiet_tools_charge(charge) ? "1" : "0");
+        }
+    }
+}
+
 bool restart_pending() {
     if (g_settings.text(settings::LANGUAGE, settings::GAME_LANGUAGES[0]) != g_running_language) {
         return true;

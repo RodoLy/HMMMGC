@@ -59,10 +59,13 @@ def test_every_text_of_the_manifest_is_in_both_languages(mod):
 
 
 @pytest.mark.parametrize("mod", native_mods())
-def test_settings_are_percentages_the_launcher_can_show(mod):
+def test_settings_are_percentages_or_switches_the_launcher_can_show(mod):
     for setting in manifest(mod).get("settings", []):
-        assert setting["type"] == "percent"
         assert setting["key"] and setting["environment"]
+        if setting["type"] == "switch":
+            assert setting["default"] in (0, 1)
+            continue
+        assert setting["type"] == "percent"
         assert setting["minimum"] < setting["maximum"]
         assert setting["minimum"] <= setting["default"] <= setting["maximum"]
         assert setting["step"] > 0
@@ -82,3 +85,14 @@ def test_the_player_speed_setting_has_the_mod_s_variable_and_limits():
         int(maximum[1]),
         int(default[1]),
     )
+
+
+def test_the_quiet_tools_switches_are_those_of_the_mod_and_the_runtime():
+    source = (MODS / "quiet_tools" / "mod.c").read_text(encoding="utf-8")
+    header = (MODS.parent / "shared" / "settings.h").read_text(encoding="utf-8")
+    settings = manifest("quiet_tools")["settings"]
+    assert [setting["type"] for setting in settings] == ["switch"] * 4
+    for setting in settings:
+        assert f'"{setting["environment"]}"' in source
+        assert f'"{setting["environment"]}"' in header
+        assert f'"{setting["key"]}"' in header

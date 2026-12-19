@@ -215,6 +215,7 @@ int main(int argc, char** argv) {
             }
         }
         player_options::note_running_mods(enabled_mods);
+        player_options::give_mods_their_settings();
         // The cheats mod reads which cheats are on from its variable (shared/settings.h).
         const std::string cheats = player_options::current().cheats_on();
 #ifdef _WIN32
