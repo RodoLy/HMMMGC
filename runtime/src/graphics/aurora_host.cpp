@@ -16,6 +16,7 @@
 #include "graphics/shadow_range.h"
 #include "in_game_menu.h"
 #include "input/active_controller.h"
+#include "input/mouse_cursor.h"
 #include "input/touch_buttons.h"
 #include "launcher_overlay.h"
 #include "player_folder.h"
@@ -241,6 +242,7 @@ void present_frame() {
     // The menu's shortcut on the controller and its lettering for the window's size, before the
     // next frame starts (and with it ImGui's).
     in_game_menu::before_frame();
+    mouse_cursor::update(in_game_menu::is_open());
     begin_next_frame();
     exit_if_window_closed();
 }
@@ -253,6 +255,7 @@ bool process_events() {
             touch_buttons::handle_event(event->sdl);
             in_game_menu::handle_event(event->sdl);
             active_controller::handle_event(event->sdl);
+            mouse_cursor::handle_event(event->sdl);
         } else if (event->type == AURORA_WINDOW_RESIZED) {
             const AuroraWindowSize& size = event->windowSize;
             camera_view::set_window_size(size.width, size.height);

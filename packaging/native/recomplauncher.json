@@ -274,6 +274,88 @@
       "when": { "mods/faster_tools": "true" }
     },
     {
+      "id": "quiet_tools",
+      "label": "Quiet tools",
+      "group": "Quality of life",
+      "help": "The character no longer shouts when using a tool, normally or charged, at the levels chosen below.",
+      "choices": [
+        { "label": "Off", "set": { "mods/quiet_tools": "false" } },
+        { "label": "On", "set": { "mods/quiet_tools": "true" } }
+      ],
+      "defaults": { "mods/quiet_tools": "false" }
+    },
+    {
+      "id": "quiet_tools_normal",
+      "label": "Quiet in the normal use",
+      "group": "Quality of life",
+      "help": "Whether the character stays quiet when a tool is used without charging it.",
+      "choices": [
+        { "label": "Shout", "set": { "quietToolsNormal": "0" } },
+        { "label": "Quiet", "set": { "quietToolsNormal": "1" } }
+      ],
+      "defaults": { "quietToolsNormal": "1" },
+      "when": { "mods/quiet_tools": "true" }
+    },
+    {
+      "id": "quiet_tools_charge_1",
+      "label": "Quiet at charge 1",
+      "group": "Quality of life",
+      "help": "Whether the character stays quiet when a tool is charged to level 1 (1 is the first level you see, 4 the highest).",
+      "choices": [
+        { "label": "Shout", "set": { "quietToolsCharge1": "0" } },
+        { "label": "Quiet", "set": { "quietToolsCharge1": "1" } }
+      ],
+      "defaults": { "quietToolsCharge1": "1" },
+      "when": { "mods/quiet_tools": "true" }
+    },
+    {
+      "id": "quiet_tools_charge_2",
+      "label": "Quiet at charge 2",
+      "group": "Quality of life",
+      "help": "Whether the character stays quiet when a tool is charged to level 2 (1 is the first level you see, 4 the highest).",
+      "choices": [
+        { "label": "Shout", "set": { "quietToolsCharge2": "0" } },
+        { "label": "Quiet", "set": { "quietToolsCharge2": "1" } }
+      ],
+      "defaults": { "quietToolsCharge2": "1" },
+      "when": { "mods/quiet_tools": "true" }
+    },
+    {
+      "id": "quiet_tools_charge_3",
+      "label": "Quiet at charge 3",
+      "group": "Quality of life",
+      "help": "Whether the character stays quiet when a tool is charged to level 3 (1 is the first level you see, 4 the highest).",
+      "choices": [
+        { "label": "Shout", "set": { "quietToolsCharge3": "0" } },
+        { "label": "Quiet", "set": { "quietToolsCharge3": "1" } }
+      ],
+      "defaults": { "quietToolsCharge3": "1" },
+      "when": { "mods/quiet_tools": "true" }
+    },
+    {
+      "id": "quiet_tools_charge_4",
+      "label": "Quiet at charge 4",
+      "group": "Quality of life",
+      "help": "Whether the character stays quiet when a tool is charged to level 4 (1 is the first level you see, 4 the highest).",
+      "choices": [
+        { "label": "Shout", "set": { "quietToolsCharge4": "0" } },
+        { "label": "Quiet", "set": { "quietToolsCharge4": "1" } }
+      ],
+      "defaults": { "quietToolsCharge4": "1" },
+      "when": { "mods/quiet_tools": "true" }
+    },
+    {
+      "id": "bigger_storage",
+      "label": "Bigger fridge and storage",
+      "group": "Quality of life",
+      "help": "The fridge and the storage hold more: 27 instead of 18, and 45 instead of 36.",
+      "choices": [
+        { "label": "Off", "set": { "mods/bigger_storage": "false" } },
+        { "label": "On", "set": { "mods/bigger_storage": "true" } }
+      ],
+      "defaults": { "mods/bigger_storage": "false" }
+    },
+    {
       "id": "far_camera",
       "label": "Farther camera",
       "group": "Quality of life",

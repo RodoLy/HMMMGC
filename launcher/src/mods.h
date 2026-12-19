@@ -24,6 +24,7 @@ struct Setting {
     int maximum = 100;
     int fallback = 100;
     int step = 5;
+    bool is_switch = false;   // 0 or 1, shown as no or yes rather than a percentage
     std::string label;        // in the launcher's language
 };
 

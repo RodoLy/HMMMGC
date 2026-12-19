@@ -132,3 +132,15 @@ def test_every_cheat_can_be_turned_on():
 def test_the_saves_and_the_logs_are_in_the_player_s_folder():
     assert PROFILE["saves"] == ["{local}/HarvestMoonMM/Native/USA"]
     assert PROFILE["folders"]["logs"] == [{"path": "{local}/HarvestMoonMM/Native"}]
+
+
+def test_the_quiet_tools_levels_are_the_mod_s_switches():
+    manifest = json.loads((REPOSITORY / "mods" / "quiet_tools" / "mod.json").read_text(encoding="utf-8"))
+    ids = ["quiet_tools_normal", *(f"quiet_tools_charge_{number}" for number in range(1, 5))]
+    assert len(manifest["settings"]) == len(ids)
+    for setting_id, setting in zip(ids, manifest["settings"]):
+        key, values = choice_values(setting_id)
+        assert key == setting["key"] and values == ["0", "1"]
+        entry = next(entry for entry in PROFILE["settings"] if entry["id"] == setting_id)
+        assert entry["defaults"] == {key: str(setting["default"])}
+        assert entry["when"] == {"mods/quiet_tools": "true"}

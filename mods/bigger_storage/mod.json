@@ -1,0 +1,19 @@
+{
+  "id": "bigger_storage",
+  "version": "0.1.0",
+  "authors": ["HMMMGC"],
+  "category": "quality_of_life",
+  "name": {
+    "es": "Refrigerador y almacén más grandes",
+    "en": "Bigger fridge and storage"
+  },
+  "summary": {
+    "es": "El refrigerador y el almacén guardan más: 27 en vez de 18, y 45 en vez de 36.",
+    "en": "The fridge and the storage hold more: 27 instead of 18, and 45 instead of 36."
+  },
+  "description": {
+    "es": "Los pequeños guardan 27 cosas en vez de 18, y los L 45 en vez de 36. Los más grandes (el refrigerador L-Pro y los gabinetes) ya guardan 54, todo lo que cabe en la partida, y la caja de herramientas ya usa todos sus 51 huecos. La partida guarda el número nuevo: si luego apagas el mod, lo que guardaste sigue a la vista.",
+    "en": "The small ones hold 27 things instead of 18, and the L ones 45 instead of 36. The biggest (the L-Pro fridge and the cabinets) already hold 54, all the save has room for, and the tool box already uses all of its 51 slots. The save keeps the new number: if you turn the mod off later, what you stored stays in view."
+  },
+  "settings": []
+}

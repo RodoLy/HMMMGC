@@ -39,7 +39,7 @@ std::unordered_map<uint32_t, HooksAtAddress> g_hooks;
 
 // The mods that can be turned on and off while the game runs (native_mods.h): their hooks are
 // always in place, and are skipped while the mod is off.
-constexpr const char* SWITCHED_WHILE_RUNNING[] = {"player_speed", "carry_speed"};
+constexpr const char* SWITCHED_WHILE_RUNNING[] = {"player_speed", "carry_speed", "quiet_tools"};
 std::vector<std::string> g_switched_off;
 
 bool is_switched_off(const char* mod_id) {

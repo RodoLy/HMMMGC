@@ -364,6 +364,8 @@ std::string mod_name(const std::string& id) {
         {"longer_days", Text::ModNameLongerDays},
         {"gentle_stamina", Text::ModNameGentleStamina},
         {"faster_tools", Text::ModNameFasterTools},
+        {"quiet_tools", Text::ModNameQuietTools},
+        {"bigger_storage", Text::ModNameBiggerStorage},
     };
     for (const auto& [known, name] : names) {
         if (id == known) {
@@ -393,11 +395,33 @@ void draw_player_speed(bool mod_on) {
     ImGui::EndDisabled();
 }
 
+// When the quiet_tools mod silences the character: in the normal use and at each charge level, one
+// switch each, two to a row.
+void draw_quiet_tools_levels(bool mod_on) {
+    ImGui::BeginDisabled(!mod_on);
+    ImGui::Indent();
+    for (int level = 0; level < settings::QUIET_TOOLS_LEVELS; ++level) {
+        bool quiet = player_options::quiet_tools_level(level);
+        const std::string name = level == 0 ? std::string(text(Text::QuietInNormalUse))
+                                            : std::string(text(Text::QuietAtCharge)) + " " + std::to_string(level);
+        const std::string label = name + "###quiet level " + std::to_string(level);
+        if (ImGui::Checkbox(label.c_str(), &quiet)) {
+            player_options::set_quiet_tools_level(level, quiet);  // the mod has it at once
+        }
+        if (level % 2 == 1) {
+            ImGui::SameLine(0.f, theme::px(24));
+        }
+    }
+    ImGui::Unindent();
+    ImGui::EndDisabled();
+}
+
 // The mods that only make the game more comfortable ("category": "quality_of_life" in their
 // mod.json), shown after the others under their own heading, as the launcher shows them.
 bool is_quality_of_life(const std::string& id) {
     for (const char* comfort :
-         {"player_speed", "carry_speed", "far_camera", "longer_days", "gentle_stamina", "faster_tools"}) {
+         {"player_speed", "carry_speed", "far_camera", "longer_days", "gentle_stamina", "faster_tools",
+          "quiet_tools", "bigger_storage"}) {
         if (id == comfort) {
             return true;
         }
@@ -421,6 +445,9 @@ void draw_mod_switch(const settings::Settings& settings, const std::string& id) 
     }
     if (id == "player_speed") {
         draw_player_speed(on);
+    }
+    if (id == "quiet_tools") {
+        draw_quiet_tools_levels(on);
     }
 }
 

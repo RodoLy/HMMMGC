@@ -72,16 +72,18 @@ std::vector<Mod> load(const std::vector<std::string>& ids,
             mod.quality_of_life = text_of(manifest, "category") == "quality_of_life";
             if (const auto settings = manifest.find("settings"); settings != manifest.end() && settings->is_array()) {
                 for (const auto& entry : *settings) {
-                    if (!entry.is_object() || entry.value("type", "") != "percent") {
+                    const std::string type = entry.is_object() ? entry.value("type", "") : "";
+                    if (type != "percent" && type != "switch") {
                         continue;
                     }
                     Setting setting;
                     setting.key = entry.value("key", "");
                     setting.environment = entry.value("environment", "");
-                    setting.minimum = entry.value("minimum", 0);
-                    setting.maximum = entry.value("maximum", 100);
+                    setting.is_switch = type == "switch";
+                    setting.minimum = setting.is_switch ? 0 : entry.value("minimum", 0);
+                    setting.maximum = setting.is_switch ? 1 : entry.value("maximum", 100);
                     setting.fallback = entry.value("default", setting.maximum);
-                    setting.step = entry.value("step", 5);
+                    setting.step = setting.is_switch ? 1 : entry.value("step", 5);
                     setting.label = translated(entry, "label");
                     if (!setting.key.empty() && setting.minimum < setting.maximum) {
                         mod.settings.push_back(std::move(setting));
