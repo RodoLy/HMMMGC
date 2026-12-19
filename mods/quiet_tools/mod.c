@@ -20,7 +20,7 @@
  * HM_MM_QUIET_TOOLS_CHARGE_1 to _4 ("1" silences it, the default; "0" keeps it), which the runtime sets from
  * settings.json and changes while the game runs (in_game_menu.cpp).
  *
- * Lo que hace: guarda el nivel de carga que da fn_8004C230 y calla (con el sonido 21) el grito al llegar a un
+ * Lo que hace: guarda el nivel de carga que da fn_8004C230 y silencia (con el sonido 21) el grito al llegar a un
  * nivel y el grito al soltar la herramienta con ese nivel (también sin cargarla, el uso normal), en los niveles
  * que eligió el jugador.
  */

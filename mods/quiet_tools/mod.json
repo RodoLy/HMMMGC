@@ -14,7 +14,7 @@
     "en": "The character no longer shouts when using a tool, normally or charged, at the levels you choose."
   },
   "description": {
-    "es": "Al usar una herramienta el personaje grita, y al cargarla (mantener A con una herramienta de nivel alto) grita también al subir de nivel. Con este mod eliges cuándo se calla: en el uso normal, sin cargar, y en cada nivel de carga, de la 1 (la primera que se ve) a la 4 (la más alta). El sonido de la herramienta al golpear sigue igual.",
+    "es": "Al usar una herramienta el personaje grita, y al cargarla (mantener A con una herramienta de nivel alto) grita también al subir de nivel. Con este mod eliges cuándo se silencia: en el uso normal, sin cargar, y en cada nivel de carga, de la 1 (la primera que se ve) a la 4 (la más alta). El sonido de la herramienta al golpear sigue igual.",
     "en": "Using a tool makes the character shout, and charging it (holding A with a tool of a higher level) also makes it shout as the charge rises. With this mod you choose when it stays quiet: in the normal use, without a charge, and at each charge level, from 1 (the first one you see) to 4 (the highest). The tool's own sound when it hits stays the same."
   },
   "settings": [
@@ -24,7 +24,7 @@
       "environment": "HM_MM_QUIET_TOOLS_NORMAL",
       "default": 1,
       "label": {
-        "es": "Callar el uso normal",
+        "es": "Silenciar el uso normal",
         "en": "Quiet in the normal use"
       }
     },
@@ -34,7 +34,7 @@
       "environment": "HM_MM_QUIET_TOOLS_CHARGE_1",
       "default": 1,
       "label": {
-        "es": "Callar la carga 1",
+        "es": "Silenciar la carga 1",
         "en": "Quiet at charge 1"
       }
     },
@@ -44,7 +44,7 @@
       "environment": "HM_MM_QUIET_TOOLS_CHARGE_2",
       "default": 1,
       "label": {
-        "es": "Callar la carga 2",
+        "es": "Silenciar la carga 2",
         "en": "Quiet at charge 2"
       }
     },
@@ -54,7 +54,7 @@
       "environment": "HM_MM_QUIET_TOOLS_CHARGE_3",
       "default": 1,
       "label": {
-        "es": "Callar la carga 3",
+        "es": "Silenciar la carga 3",
         "en": "Quiet at charge 3"
       }
     },
@@ -64,7 +64,7 @@
       "environment": "HM_MM_QUIET_TOOLS_CHARGE_4",
       "default": 1,
       "label": {
-        "es": "Callar la carga 4",
+        "es": "Silenciar la carga 4",
         "en": "Quiet at charge 4"
       }
     }
