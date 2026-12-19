@@ -1,0 +1,111 @@
+diff --git a/lib/gx/frame_interpolation.cpp b/lib/gx/frame_interpolation.cpp
+index 002c540..2bb07a0 100644
+--- a/lib/gx/frame_interpolation.cpp
++++ b/lib/gx/frame_interpolation.cpp
+@@ -204,6 +204,25 @@ std::unordered_map<HashType, std::vector<size_t>> s_currentTransformIndices;
+ std::unordered_map<HashType, std::vector<size_t>> s_previousStableTransformIndices;
+ std::unordered_map<HashType, std::vector<size_t>> s_currentStableTransformIndices;
+ 
++// How far this frame's draws are from their constant-velocity prediction, as most draws that are
++// alone of their mesh say (finalize_frame_interpolation): what the camera did differently from the
++// frame before (started, stopped or turned back while zooming, a step that began or ended). The
++// copies of one mesh are matched against their prediction moved by it.
++std::array<float, 3> s_predictionCorrection{};
++
++// The reference a previous entry is matched against: its prediction, moved by the frame's
++// correction, or where it was when it has none.
++Mat3x4<float> matching_reference(const FrameTransformEntry& entry) noexcept {
++  if (!entry.hasPrediction) {
++    return entry.transform.position;
++  }
++  Mat3x4<float> reference = entry.predictedPosition;
++  reference.m0[3] += s_predictionCorrection[0];
++  reference.m1[3] += s_predictionCorrection[1];
++  reference.m2[3] += s_predictionCorrection[2];
++  return reference;
++}
++
+ // Free list for the indexed-matrix snapshots; per-draw heap allocation was the
+ // hottest cost in this path. Unused slots keep stale data, consumers mask first.
+ std::vector<std::unique_ptr<FrameTransformSnapshot::IndexedMatrices>> s_indexedMatricesPool;
+@@ -884,9 +903,7 @@ float snapshot_match_distance_squared(const FrameTransformEntry& previousEntry,
+   if (!current.indexedMatrices) {
+     // Match against the predicted position, falling back to the last known one for
+     // entries with no motion history.
+-    const Mat3x4<float>& reference =
+-        previousEntry.hasPrediction ? previousEntry.predictedPosition : previous.position;
+-    return transform_match_distance_squared(reference, current.position);
++    return transform_match_distance_squared(matching_reference(previousEntry), current.position);
+   }
+ 
+   if (previous.usedMatrixMask == 0 || current.usedMatrixMask == 0) {
+@@ -1222,10 +1239,7 @@ void finalize_frame_interpolation() noexcept {
+           gridCells.clear();
+           for (const size_t previousIndex : groupPreviousIndices) {
+             const auto& previousEntry = s_previousFrameTransforms[previousIndex];
+-            const Mat3x4<float>& reference = previousEntry.hasPrediction
+-                                                 ? previousEntry.predictedPosition
+-                                                 : previousEntry.transform.position;
+-            const uint64_t cell = translation_cell(reference);
++            const uint64_t cell = translation_cell(matching_reference(previousEntry));
+             if (cell == kInvalidCell) {
+               continue;
+             }
+@@ -1282,6 +1296,57 @@ void finalize_frame_interpolation() noexcept {
+       }
+     }
+   };
++  // The prediction's correction: copies of one mesh are matched against where they would be if
++  // they kept moving as they did, and when the camera starts, stops or turns back (zooming in and
++  // out with the D-pad, a step that begins or ends) every one of them is off from it by a frame of
++  // that movement. Copies that stand close together (the farm's stumps) were then nearer to a
++  // neighbour's prediction than to their own, and the frame in between drew them on their way from
++  // the neighbour's place: they flickered. The draws that are alone of their mesh (the ground, a
++  // house) have no such doubt: what most of them moved past their prediction is what the camera
++  // did differently, the same for the scenery around them, and it moves every prediction.
++  {
++    static std::array<std::vector<float>, 3> residuals;
++    for (auto& axis : residuals) {
++      axis.clear();
++    }
++    const auto measure = [&](const auto& currentGroups, const auto& previousGroups) {
++      for (const auto& [signature, currentIndices] : currentGroups) {
++        if (currentIndices.size() != 1) {
++          continue;
++        }
++        const auto previousIt = previousGroups.find(signature);
++        if (previousIt == previousGroups.end() || previousIt->second.size() != 1) {
++          continue;
++        }
++        const auto& previousEntry = s_previousFrameTransforms[previousIt->second.front()];
++        const auto& current = s_currentFrameTransforms[currentIndices.front()].transform;
++        if (!previousEntry.hasPrediction || previousEntry.transform.indexedMatrices || current.indexedMatrices) {
++          continue;
++        }
++        const float residual[3] = {current.position.m0.w() - previousEntry.predictedPosition.m0.w(),
++                                   current.position.m1.w() - previousEntry.predictedPosition.m1.w(),
++                                   current.position.m2.w() - previousEntry.predictedPosition.m2.w()};
++        if (std::isfinite(residual[0]) && std::isfinite(residual[1]) && std::isfinite(residual[2])) {
++          for (size_t axis = 0; axis < 3; ++axis) {
++            residuals[axis].push_back(residual[axis]);
++          }
++        }
++      }
++    };
++    measure(s_currentTransformIndices, s_previousTransformIndices);
++    measure(s_currentStableTransformIndices, s_previousStableTransformIndices);
++    // The median of each axis: the scenery's, past the few things that move on their own.
++    constexpr size_t kMinimumMeasures = 3;
++    s_predictionCorrection = {};
++    if (residuals[0].size() >= kMinimumMeasures) {
++      for (size_t axis = 0; axis < 3; ++axis) {
++        auto& values = residuals[axis];
++        auto middle = values.begin() + static_cast<std::ptrdiff_t>(values.size() / 2);
++        std::nth_element(values.begin(), middle, values.end());
++        s_predictionCorrection[axis] = *middle;
++      }
++    }
++  }
+   matchGroups(s_currentTransformIndices, s_previousTransformIndices, false);
+   matchGroups(s_currentStableTransformIndices, s_previousStableTransformIndices, true);
+ 

@@ -504,6 +504,37 @@ salen tal cual en los cuadros intermedios.
 
 **Licencia:** MIT, como aurora. **Quitar:** `git apply -R`.
 
+### `aurora/update-predictions-with-the-camera.patch`
+
+Para los cuadros intermedios, después de `still-shadow-maps.patch`. aurora empareja cada copia de una
+misma figura con la del cuadro anterior que quede más cerca de donde esa copia estaría si siguiera
+moviéndose igual. Cuando la cámara arranca, se detiene o cambia de sentido (al acercar y alejar con
+la cruceta, al empezar o terminar un paso), todas las copias quedan lejos de esa predicción por un
+cuadro de movimiento, y las que están juntas (los troncos del rancho) podían quedar más cerca de la
+predicción de una vecina que de la suya: el cuadro intermedio las dibujaba a medio camino desde el
+lugar de la vecina, y parpadeaban. A 30 FPS no pasaba. Ahora, antes de emparejar, se mide cuánto se
+apartaron de su predicción los dibujos que son únicos de su figura (el suelo, una casa), que no
+tienen esa duda; la mediana es lo que la cámara hizo distinto, igual para todo el escenario, y
+mueve la predicción de todas las copias. Una primera versión dejaba sin pareja las copias dudosas,
+pero el suelo del rancho se dibuja en varias capas y, cuando una capa salía tal cual y otra a medio
+camino, se veían manchas de colores al hacer zoom.
+
+**Licencia:** MIT, como aurora. **Quitar:** `git apply -R`.
+
+### `aurora/zoom-unpaired-draws-with-their-camera.patch`
+
+Para los cuadros intermedios, después de `update-predictions-with-the-camera.patch`. Un dibujo sin
+pareja en el cuadro anterior (algo que acaba de entrar a la vista, o una malla que cambió, como la
+tierra y los colores del suelo del rancho, que el runtime agranda con el zoom) salía en los cuadros
+intermedios con la proyección del cuadro nuevo, mientras los dibujos de alrededor llevaban la suya a
+medio camino. Con la cámara lejana el zoom cambia la proyección de un cuadro a otro, así que esos
+dibujos se separaban del suelo y los colores del rancho parpadeaban al alejar más allá del límite del
+juego, a 60 FPS o más. Ahora un dibujo así toma la proyección anterior de un dibujo emparejado de la
+misma cámara (la misma proyección en este cuadro) y la lleva a medio camino como los demás; su
+lugar sigue siendo el de este cuadro.
+
+**Licencia:** MIT, como aurora. **Quitar:** `git apply -R`.
+
 ---
 
 ## English
@@ -996,5 +1027,36 @@ ground looks it up with a texture matrix that aurora does not blend between fram
 the map part of the way in the frames in between, so it no longer matched its lookup and the shadows
 trembled while walking. Now the draws of a camera that narrow (under about 9.5 degrees: with the
 farther camera the runtime widens it up to 8) show as they are in the frames in between.
+
+**License:** MIT, like aurora. **Remove:** `git apply -R`.
+
+### `aurora/update-predictions-with-the-camera.patch`
+
+For the frames in between, after `still-shadow-maps.patch`. aurora pairs each copy of one mesh with
+the copy of the frame before that lies nearest to where it would be if it kept moving as it did.
+When the camera starts, stops or turns back (zooming in and out with the D-pad, a step that begins
+or ends), every copy is off from that prediction by one frame of movement, and copies that stand
+close together (the farm's stumps) could be nearer to a neighbour's prediction than to their own:
+the frame in between drew them on their way from the neighbour's place, and they flickered. At 30
+FPS it did not happen. Now, before pairing, it measures how far the draws that are alone of their
+mesh (the ground, a house), which have no such doubt, moved past their prediction; the median is
+what the camera did differently, the same for all the scenery, and it moves every copy's
+prediction. A first version left doubtful copies unpaired, but the farm's ground is drawn in
+several layers, and when one layer showed as it is and another part of the way, coloured patches
+showed while zooming.
+
+**License:** MIT, like aurora. **Remove:** `git apply -R`.
+
+### `aurora/zoom-unpaired-draws-with-their-camera.patch`
+
+For the frames in between, after `update-predictions-with-the-camera.patch`. A draw with no partner
+in the frame before (something that just came into view, or a mesh that changed, like the farm's
+soil and the coloured marks on the ground, which the runtime makes bigger with the zoom) showed in
+the frames in between with the new frame's projection, while the draws around it took theirs part
+of the way. With the farther camera the zoom changes the projection from frame to frame, so those
+draws stood apart from the ground and the farm's colours flickered when zooming out past the
+game's limit, at 60 FPS or more. Now such a draw takes the previous projection of a paired draw of
+the same camera (the same projection in this frame) and takes it part of the way like the others;
+its place stays this frame's.
 
 **License:** MIT, like aurora. **Remove:** `git apply -R`.
